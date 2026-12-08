@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-7';
+const VERSION = 'trial-8';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -272,6 +272,52 @@ function toast(msg) {
   clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), 1800);
 }
 
+/* ================= アイリスの場面転換 ================= */
+const Iris = {
+  busy: false,
+  wait: (ms) => new Promise(r => setTimeout(r, ms)),
+  frame: () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))),
+  center(el) {
+    const a = $('#app').getBoundingClientRect();
+    if (!el || !el.getBoundingClientRect) return [a.width / 2, a.height / 2];
+    const r = el.getBoundingClientRect();
+    if (!r.width) return [a.width / 2, a.height / 2];
+    return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top];
+  },
+  radius([x, y]) { // 画面の四隅まで届く大きさ
+    const a = $('#app').getBoundingClientRect();
+    return Math.ceil(Math.max(Math.hypot(x, y), Math.hypot(a.width - x, y), Math.hypot(x, a.height - y), Math.hypot(a.width - x, a.height - y))) + 12;
+  },
+  place(hole, [x, y], r, ms, ease) {
+    hole.style.transition = ms ? `width ${ms}ms ${ease}, height ${ms}ms ${ease}` : 'none';
+    hole.style.left = x + 'px'; hole.style.top = y + 'px';
+    hole.style.width = hole.style.height = 2 * r + 'px';
+  },
+  // fromEl に向かって閉じる → swap() で画面を切り替える → toEl() から開く
+  async run(fromEl, swap, toEl) {
+    if (this.busy) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return; }
+    this.busy = true;
+    const wrap = $('#iris'), hole = wrap.firstElementChild;
+    const c1 = this.center(fromEl);
+    wrap.classList.add('on');
+    this.place(hole, c1, this.radius(c1), 0);
+    void hole.offsetWidth;
+    this.place(hole, c1, 0, 420, 'cubic-bezier(.55,0,.75,.4)');
+    await this.wait(470);
+    swap();
+    await this.frame();
+    const c2 = this.center(toEl && toEl());
+    this.place(hole, c2, 0, 0);
+    void hole.offsetWidth;
+    await this.wait(80);
+    this.place(hole, c2, this.radius(c2), 480, 'cubic-bezier(.25,.6,.45,1)');
+    await this.wait(500);
+    wrap.classList.remove('on');
+    this.busy = false;
+  },
+};
+
 /* ================= モーダル ================= */
 function modal(html, buttons, onOpen) {
   const card = $('#modalCard');
@@ -279,9 +325,14 @@ function modal(html, buttons, onOpen) {
   const box = card.querySelector('.m-btns');
   buttons.forEach(b => {
     const e = document.createElement('button'); e.className = 'm-btn' + (b.main ? ' main' : ''); e.textContent = b.label;
-    e.onclick = () => { $('#modal').classList.remove('on'); b.fn && b.fn(); };
+    e.onclick = () => {
+      $('#modal').classList.remove('on');
+      if (screen === 'game') Game.clockRun(!document.hidden);
+      b.fn && b.fn();
+    };
     box.appendChild(e);
   });
+  if (screen === 'game') Game.clockRun(false);
   $('#modal').classList.add('on');
   onOpen && onOpen(card);
 }
@@ -316,7 +367,9 @@ const TUT = {
   pond: { title: '池があるよ', lines: ['池には猫を置けないよ。', '池をはさむと並びは切れる。', '池は仲間にも数えないよ。'] },
 };
 function showTutorial(kind, then) {
-  const t = TUT[kind];
+  const t = TUT[kind], t0 = Date.now();
+  const done = then;
+  then = () => { if (Game.q) { const r = rec(Game.q.id); r.tutSec = (r.tutSec || 0) + Math.round((Date.now() - t0) / 1000); save(); } done && done(); };
   modal(`<img class="m-hachi" src="${IMG}${t.hachi || 'hachi_idea'}.png" alt=""><p class="m-title">${t.title}</p>
     <div class="demo">${DEMO[kind]()}</div>${t.lines.map(l => `<div class="m-line">${l}</div>`).join('')}`,
     [{ label: 'わかった', main: true, fn: then }]);
@@ -385,7 +438,7 @@ const Game = {
         if (k + 1 < cards.length) { save(); setTimeout(() => next(k + 1), 150); }
         else { S.seen[tut] = 1; save(); this.demoGlow(tut); }
       });
-      setTimeout(() => next(0), 250);
+      setTimeout(() => next(0), 700); // アイリスが開ききってから
     }
   },
   leave() {
@@ -632,7 +685,7 @@ const Game = {
     this.render();
     $('#gTime').textContent = fmt(t);
     Snd.play(Math.random() < 0.5 ? 'clear1' : 'clear2', 0.9);
-    setTimeout(() => showClear(this), 1500);
+    setTimeout(() => Iris.run(this.board.el, () => showClear(this), () => $('#cBoard')), 1400);
   },
 };
 function hintLines(d) {
@@ -651,7 +704,7 @@ $$('.pal').forEach(b => b.addEventListener('click', () => Game.setTool(b.dataset
 $('#gUndo').onclick = () => Game.undo();
 $('#gHint').onclick = () => Game.hint();
 $('#gRestart').onclick = () => Game.restart();
-$('#gRule').onclick = () => showRules();
+$('#gRule').onclick = () => { if (Game.q) { const r = rec(Game.q.id); r.rules = (r.rules || 0) + 1; save(); } showRules(); };
 $('#gHome').onclick = () => goHome();
 
 /* ================= クリア画面 ================= */
@@ -678,7 +731,10 @@ function showClear(G) {
   $('#cNext').textContent = G.idx + 1 < P.length ? 'つぎへ' : 'おわり';
   show('clear');
 }
-$('#cNext').onclick = () => { if (S.cur < P.length) Game.open(S.cur); else goHome(); };
+$('#cNext').onclick = () => {
+  if (S.cur < P.length) Iris.run($('#cBoard'), () => Game.open(S.cur), () => $('#gBoard'));
+  else goHome();
+};
 $('#cHome').onclick = () => goHome();
 
 /* ================= ホーム ================= */
@@ -697,7 +753,7 @@ function buildHomeBoard() {
 $('#btnPlay').onclick = () => {
   Snd.unlock(); Snd.meow();
   if (S.cur >= P.length) { toast('全問クリア！ ログを送ってね'); return; }
-  Game.open(S.cur);
+  Iris.run($('#btnPlay img'), () => Game.open(S.cur), () => $('#gBoard'));
 };
 $$('.h-nav button').forEach(b => b.onclick = () => {
   Snd.unlock(); Snd.meow();
@@ -739,7 +795,8 @@ function buildLog() {
     else t = `とちゅう ${sec(Math.round((pl && pl.start != null ? pl.tc - pl.start : 0) / 1000))}`;
     out.push(`■第${k + 1}問 ${size} ${t}${r.cleared && r.nomiss ? ' ノーミス' : ''}`);
     out.push(`  ヒント${r.hints} 違反${r.viols}(並び${r.red}/ぼっち${r.blue}) 戻す${r.undos} 最初から${r.restarts}` +
-      (r.firstWait != null && r.firstWait >= 10 ? ` 最初の一手まで${r.firstWait}秒` : ''));
+      (r.firstWait != null && r.firstWait >= 10 ? ` 最初の一手まで${r.firstWait}秒` : '') +
+      (r.tutSec ? ` 案内${r.tutSec}秒` : '') + (r.rules ? ` ？${r.rules}回` : ''));
     if (r.hintKinds.length) out.push(`  ヒント内容: ${r.hintKinds.join('、')}`);
     r.stalls.forEach(s => out.push(`  止まった: ${sec(s.at)}から${s.gap}秒 (${s.filled}/${s.total}マス) → ${s.next}  盤面 ${s.board}`));
   });
@@ -749,7 +806,7 @@ function buildLog() {
 
 /* ================= アプリの裏表 ================= */
 document.addEventListener('visibilitychange', () => {
-  if (screen === 'game') Game.clockRun(!document.hidden);
+  if (screen === 'game') Game.clockRun(!document.hidden && !$('#modal.on'));
   Snd.updateBgm();
   if (document.hidden) save();
 });
