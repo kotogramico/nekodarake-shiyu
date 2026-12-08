@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-6';
+const VERSION = 'trial-7';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -759,6 +759,10 @@ addEventListener('pagehide', () => { if (screen === 'game') Game.clockRun(false)
 (function boot() {
   buildHomeBoard();
   syncSwitches();
+  if (/[?&]reset/.test(location.search)) { // 作者の確認用: ?reset で記録を消して第1問から（案内も最初から）
+    const keep = S.settings; localStorage.removeItem(KEY); S = load(); S.settings = keep; save();
+    history.replaceState(null, '', location.pathname); setTimeout(() => toast('記録を消して第1問からにしたよ'), 300);
+  }
   const m = location.search.match(/[?&]q=(\d+)/); // 作者の確認用: ?q=5 で第5問へ
   if (m) { const k = Math.max(1, Math.min(P.length, +m[1])) - 1; S.cur = k; save(); history.replaceState(null, '', location.pathname); }
   goHome();
