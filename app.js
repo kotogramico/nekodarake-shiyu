@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-4';
+const VERSION = 'trial-5';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -286,9 +286,10 @@ function modal(html, buttons, onOpen) {
   onOpen && onOpen(card);
 }
 const mc = (v, face = 'normal') => v ? `<img src="${catSrc(v, face)}">` : '';
-function mini(cols, cells) { // cells: [[cls, v, face], ...]
-  return `<div class="mini" style="grid-template-columns:repeat(${cols},34px)">` +
-    cells.map(([cls, v, face]) => `<i class="${cls || ''}">${mc(v, face)}</i>`).join('') + '</div>';
+function mini(cols, cells, px = 34) { // cells: [[cls, v, face], ...]
+  const sz = px === 34 ? '' : ` style="width:${px}px;height:${px}px"`;
+  return `<div class="mini" style="grid-template-columns:repeat(${cols},${px}px)">` +
+    cells.map(([cls, v, face]) => `<i class="${cls || ''}"${sz}>${mc(v, face)}</i>`).join('') + '</div>';
 }
 const DEMO = {
   line: () => {
@@ -299,7 +300,9 @@ const DEMO = {
       ${ng(mini(1, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']]))}${ng(mini(3, [['r', 2, 'angry'], ['r', 2, 'angry'], ['r', 2, 'angry']]))}
       ${ok(mini(1, [['', 1], ['', 1], ['', 2]]))}${ok(mini(3, [['', 2], ['', 2], ['', 1]]))}</div>`;
   },
-  diag: () => `<div class="demo-row">${mini(3, [['r', 2, 'angry'], ['', 1], ['', 1], ['', 1], ['r', 2, 'angry'], ['', 2], ['', 1], ['', 2], ['r', 2, 'angry']])}<span class="mark ng">✕</span></div>`,
+  diag1: () => `<div class="demo-row">${mini(2, [['g', 1], ['', 2], ['', 2], ['g', 1]])}<span class="mark ok">○</span></div>`,
+  diag: () => `<div class="demo-row">${mini(3, [['r', 2, 'angry'], [], [], [], ['r', 2, 'angry'], [], [], [], ['r', 2, 'angry']], 28)}<span class="mark ng">✕</span>
+    <span style="width:6px"></span>${mini(3, [['', 2], [], [], [], ['', 2], [], [], [], ['', 1]], 28)}<span class="mark ok">○</span></div>`,
   bocchi: () => `<div class="demo-row">${mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]])}<span class="mark ng">✕</span></div>`,
   intro: () => `<div class="demo-row">${mini(3, [['', 1], ['g'], ['', 2], ['g'], ['', 2], ['g'], ['', 1], ['g'], ['', 2]])}<span class="mark">→</span>${mini(3, [['', 1], ['', 1], ['', 2], ['', 2], ['', 2], ['', 1], ['', 1], ['', 1], ['', 2]])}</div>`,
   pond: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['p'], ['', 1], ['', 1]])}<span class="mark ok">○</span></div>`,
@@ -307,7 +310,8 @@ const DEMO = {
 const TUT = {
   intro: { title: 'マスを猫でうめよう', hachi: 'hachi_point', lines: ['空いているマスぜんぶに、', '白猫か黒猫を置いていくパズルだよ。', '下のボタンで猫をえらんで、マスをタッチ。', 'ルールを守ってうめたらクリア！'] },
   line: { title: '3匹並ぶとケンカ！', lines: ['同じ色の猫がタテに3匹並ぶとケンカ。', 'ヨコに3匹並んでもケンカだよ。', '2匹までならなかよし！'] },
-  diag: { title: 'ナナメもケンカ！', lines: ['ナナメに3匹並んでもケンカになるよ。', 'ナナメの並びも見てね。'] },
+  diag1: { title: 'ナナメもなかよし', lines: ['同じ色の猫がナナメにとなり合うのも、', 'なかよしのペアだよ。'] },
+  diag: { title: 'ナナメ3匹もケンカ！', lines: ['でも、ナナメに3匹並ぶとケンカ。', 'ナナメの並びも見てね。'] },
   bocchi: { title: 'ぼっちはさみしい', lines: ['まわり8マスに同じ色の猫がいないと、', 'ひとりぼっちでさみしくなっちゃう。', '角の猫に気をつけて！'] },
   pond: { title: '池があるよ', lines: ['池には猫を置けないよ。', '池をはさむと並びは切れる。', '池は仲間にも数えないよ。'] },
 };
@@ -373,10 +377,15 @@ const Game = {
     clearInterval(this.timerTm); this.timerTm = setInterval(() => this.tick(), 250); this.tick();
     const tut = this.q.tut;
     if (tut && !S.seen[tut]) {
-      const rule = () => showTutorial(tut, () => { S.seen[tut] = 1; save(); this.demoGlow(tut); });
-      // いちばん最初は、何をするゲームかを先に説明する
-      const first = () => S.seen.intro ? rule() : showTutorial('intro', () => { S.seen.intro = 1; save(); setTimeout(rule, 150); });
-      setTimeout(first, 250);
+      // 何枚かの案内を順に出す（第1問は「何をするゲームか」から、第2問は「ナナメのペア」→「ナナメ3匹」）
+      const pre = { line: S.seen.intro ? [] : ['intro'], diag: ['diag1'] }[tut] || [];
+      const cards = [...pre, tut];
+      const next = (k) => showTutorial(cards[k], () => {
+        if (cards[k] === 'intro') S.seen.intro = 1;
+        if (k + 1 < cards.length) { save(); setTimeout(() => next(k + 1), 150); }
+        else { S.seen[tut] = 1; save(); this.demoGlow(tut); }
+      });
+      setTimeout(() => next(0), 250);
     }
   },
   leave() {
