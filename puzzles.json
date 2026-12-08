@@ -34,26 +34,26 @@
 "stage": "練習",
 "tut": "diag",
 "rows": [
-"BBW.",
-"WWBB",
-"B...",
+"...W",
+"W...",
+".BWB",
 ".W.."
 ],
 "sol": [
-"BBWW",
-"WWBB",
-"BBWW",
-"WWBB"
+"BWBW",
+"WBWB",
+"WBWB",
+"BWBW"
 ],
 "m": {
-"steps": 7,
-"diag": 4,
+"steps": 10,
+"diag": 3,
 "bocchi": 0,
-"onepath": 1,
-"first": "orth",
+"onepath": 5,
+"first": "diag",
 "corner_bocchi": 0,
-"empty": 7,
-"givens": 9,
+"empty": 10,
+"givens": 6,
 "ponds": 0
 }
 },

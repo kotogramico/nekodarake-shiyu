@@ -184,6 +184,59 @@ def make(n, npond, rng, allowed=('orth', 'diag', 'bocchi'), min_empty=0, max_emp
     return None
 
 
+def orth_pairs(b, v):
+    n = b.n
+    cnt = 0
+    for i in b.cells:
+        r, c = divmod(i, n)
+        for j in ((r, c + 1), (r + 1, c)):
+            if j[0] < n and j[1] < n:
+                k = j[0] * n + j[1]
+                if k in b.nb[i] and v[i] and v[i] == v[k]:
+                    cnt += 1
+    return cnt
+
+
+def diag_pairs(b, v):
+    n = b.n
+    cnt = 0
+    for i in b.cells:
+        r, c = divmod(i, n)
+        for j in ((r + 1, c + 1), (r + 1, c - 1)):
+            if 0 <= j[0] < n and 0 <= j[1] < n:
+                k = j[0] * n + j[1]
+                if v[i] and v[i] == v[k]:
+                    cnt += 1
+    return cnt
+
+
+def make_diag_intro(rng):
+    """第2問用：最初の猫にタテヨコの同色ペアがなく、ナナメのペアがある。
+    最初の一手はナナメでしか決まらず、タテヨコだけでは解けない。ぼっちは使わない。"""
+    best = None
+    for _ in range(4000):
+        b = Board(4, [])
+        sol = b.random_solution(rng)
+        k = rng.randint(5, 7)
+        cells = rng.sample(b.cells, k)
+        g = [0] * 16
+        for i in cells:
+            g[i] = sol[i]
+        if orth_pairs(b, g) or diag_pairs(b, g) != 1:
+            continue
+        ok, m = b.solve(g, ('orth', 'diag'))
+        if not ok or m['first'] != 'diag' or b.solve(g, ('orth',))[0]:
+            continue
+        ok2, m2 = b.solve(g)
+        if m2['bocchi']:
+            continue
+        m['empty'] = 16 - k; m['givens'] = k; m['ponds'] = 0
+        score = (m['steps'] > 11, m['diag'], -k)  # 短めで、ナナメ手数が少ない（=ナナメが決め手の場面がはっきり）
+        if best is None or score < best[0]:
+            best = (score, b, sol, g, m)
+    return best[1:]
+
+
 def encode(b, sol, givens):
     n = b.n
     ch = {0: '.', 1: 'W', 2: 'B'}
@@ -273,6 +326,12 @@ def main():
     easy.sort(key=lambda r: (r[3]['diag'], r[3]['onepath']))
     add(easy[0], None, '6×6')
     for k in (3, 8, 15): add(p[k], None, '6×6')
+
+    # 第2問を差し替え：最初の猫にタテヨコの同色ペアを置かず、ナナメのペアだけが目立つ問題にする
+    # （ほかの問題が変わらないよう、別の乱数で作る）
+    b, sol, g, m = make_diag_intro(random.Random(seed * 1000 + 2))
+    rows, srows = encode(b, sol, g)
+    out[1] = dict(id=2, n=4, stage='練習', tut='diag', rows=rows, sol=srows, m=m)
 
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'puzzles.json')
     with open(path, 'w') as f:
