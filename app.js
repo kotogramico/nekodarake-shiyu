@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-2';
+const VERSION = 'trial-3';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -165,6 +165,14 @@ function setCat(cell, v, face) {
 }
 
 /* ================= ルール（判定・推理） ================= */
+const ALL_KINDS = new Set(['orth', 'diag', 'bocchi']);
+// これまでに案内したルール（ヒントや？の絵は、まだ習っていないルールを使わない）
+function learned() {
+  const k = new Set(['orth']);
+  if (S.seen.diag) k.add('diag');
+  if (S.seen.bocchi) k.add('bocchi');
+  return k;
+}
 class Geo {
   constructor(q) {
     this.q = q; this.n = q.n; const n = q.n;
@@ -204,16 +212,18 @@ class Geo {
     return { red, blue, redKeys, blueKeys };
   }
   // i に col を置くと即違反になる理由
-  whyBad(v, i, col) {
+  whyBad(v, i, col, allow = ALL_KINDS) {
     let best = null;
     for (const t of this.triOf[i]) {
       const o = [t[0], t[1], t[2]].filter(x => x !== i);
       if (v[o[0]] === col && v[o[1]] === col) {
         const cand = { kind: t[3] ? 'diag' : 'orth', sub: t[1] === i ? 'sandwich' : 'pair', src: o };
+        if (!allow.has(cand.kind)) continue;
         if (!best || (best.kind === 'diag' && cand.kind === 'orth')) best = cand;
       }
     }
     if (best) return best;
+    if (!allow.has('bocchi')) return null;
     for (const x of this.nb[i]) {
       if (v[x] && v[x] !== col && !this.nb[x].some(k => v[k] === v[x]) && this.nb[x].every(k => k === i || v[k]))
         return { kind: 'bocchi', sub: 'other', src: [x] };
@@ -222,11 +232,11 @@ class Geo {
       return { kind: 'bocchi', sub: 'self', src: this.nb[i].slice() };
     return null;
   }
-  deductions(v) {
+  deductions(v, allow = ALL_KINDS) {
     const out = [];
     for (const i of this.cells) {
       if (v[i]) continue;
-      const bw = this.whyBad(v, i, 1), bb = this.whyBad(v, i, 2);
+      const bw = this.whyBad(v, i, 1, allow), bb = this.whyBad(v, i, 2, allow);
       if (bw && !bb) out.push({ i, col: 2, why: bw });
       else if (bb && !bw) out.push({ i, col: 1, why: bb });
     }
@@ -281,7 +291,8 @@ function mini(cols, cells) { // cells: [[cls, v, face], ...]
     cells.map(([cls, v, face]) => `<i class="${cls || ''}">${mc(v, face)}</i>`).join('') + '</div>';
 }
 const DEMO = {
-  line: () => `<div class="demo-row">${mini(3, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<span class="mark ng">✕</span></div>
+  line: () => `<div class="demo-row">${mini(1, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<span class="mark ng">✕</span>
+    <span style="width:8px"></span>${mini(3, [['r', 2, 'angry'], ['r', 2, 'angry'], ['r', 2, 'angry']])}<span class="mark ng">✕</span></div>
     <div class="demo-row">${mini(3, [['', 1], ['', 1], ['', 2]])}<span class="mark ok">○</span></div>`,
   diag: () => `<div class="demo-row">${mini(3, [['r', 2, 'angry'], ['', 1], ['', 1], ['', 1], ['r', 2, 'angry'], ['', 2], ['', 1], ['', 2], ['r', 2, 'angry']])}<span class="mark ng">✕</span></div>`,
   bocchi: () => `<div class="demo-row">${mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]])}<span class="mark ng">✕</span></div>`,
@@ -290,7 +301,7 @@ const DEMO = {
 };
 const TUT = {
   intro: { title: 'マスを猫でうめよう', hachi: 'hachi_point', lines: ['空いているマスぜんぶに、', '白猫か黒猫を置いていくパズルだよ。', '下のボタンで猫をえらんで、マスをタッチ。', 'ルールを守ってうめたらクリア！'] },
-  line: { title: '3匹並ぶとケンカ！', lines: ['同じ色の猫が3匹並ぶとケンカになるよ。', 'タテ・ヨコに3匹並べないように置こう。'] },
+  line: { title: '3匹並ぶとケンカ！', lines: ['同じ色の猫がタテに3匹並ぶとケンカ。', 'ヨコに3匹並んでもケンカだよ。', '2匹までならなかよし！'] },
   diag: { title: 'ナナメもケンカ！', lines: ['ナナメに3匹並んでもケンカになるよ。', 'ナナメの並びも見てね。'] },
   bocchi: { title: 'ぼっちはさみしい', lines: ['まわり8マスに同じ色の猫がいないと、', 'ひとりぼっちでさみしくなっちゃう。', '角の猫に気をつけて！'] },
   pond: { title: '池があるよ', lines: ['池には猫を置けないよ。', '池をはさむと並びは切れる。', '池は仲間にも数えないよ。'] },
@@ -302,11 +313,13 @@ function showTutorial(kind, then) {
     [{ label: 'わかった', main: true, fn: then }]);
 }
 function showRules() {
+  const k = learned(), pond = S.seen.pond || (Game.q && Game.q.rows.some(r => r.includes('P')));
+  const sm = (h) => h.replace(/34px/g, '22px').replace('class="mini"', 'class="mini sm"');
+  let items = `<div class="rule-item">${mini(3, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<div class="txt"><span class="t1">3匹並ぶとケンカ</span><span class="t2">${k.has('diag') ? 'タテ・ヨコ・ナナメ' : 'タテ・ヨコ'}</span></div></div>`;
+  if (k.has('bocchi')) items += `<div class="rule-item">${sm(mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]]))}<div class="txt"><span class="t1">ぼっちはさみしい</span><span class="t2">まわり8マスに仲間を</span></div></div>`;
+  if (pond) items += `<div class="rule-item">${mini(3, [['', 1], ['p'], ['', 1]])}<div class="txt"><span class="t1">池には置けない</span><span class="t2">並びを切る・仲間じゃない</span></div></div>`;
   modal(`<p class="m-title">ルール</p>
-    <div class="m-line" style="margin-bottom:6px">空いているマスに白猫か黒猫を置こう</div>
-    <div class="rule-item">${mini(3, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<div class="txt"><span class="t1">3匹並ぶとケンカ</span><span class="t2">タテ・ヨコ・ナナメ</span></div></div>
-    <div class="rule-item">${mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]]).replace(/34px/g, '22px').replace('class="mini"', 'class="mini sm"')}<div class="txt"><span class="t1">ぼっちはさみしい</span><span class="t2">まわり8マスに仲間を</span></div></div>
-    <div class="rule-item">${mini(3, [['', 1], ['p'], ['', 1]])}<div class="txt"><span class="t1">池には置けない</span><span class="t2">並びを切る・仲間じゃない</span></div></div>`,
+    <div class="m-line" style="margin-bottom:6px">空いているマスに白猫か黒猫を置こう</div>${items}`,
     [{ label: 'とじる', main: true }], (card) => card.querySelectorAll('.mini.sm i').forEach(i => { i.style.width = i.style.height = '22px'; }));
 }
 function confirmBox(title, line, okLabel, fn) {
@@ -510,14 +523,16 @@ const Game = {
       this.render(); return;
     }
     // 3. 1回目：手がかりを光らせる
-    const ds = g.deductions(v);
+    const known = learned();
+    let ds = g.deductions(v, known);
+    if (!ds.length) ds = g.deductions(v);
     let pick = null;
     if (ds.length) {
       const rank = { orth: 0, bocchi: 1, diag: 2 };
       let best = -1;
       for (const d of ds) {
         const v2 = v.slice(); v2[d.i] = d.col;
-        const score = g.deductions(v2).length * 10 - rank[d.why.kind];
+        const score = g.deductions(v2, known).length * 10 - rank[d.why.kind];
         if (score > best) { best = score; pick = d; }
       }
     } else {
