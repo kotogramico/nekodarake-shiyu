@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-8';
+const VERSION = 'trial-9';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];

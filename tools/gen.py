@@ -231,7 +231,7 @@ def make_diag_intro(rng):
         if m2['bocchi']:
             continue
         m['empty'] = 16 - k; m['givens'] = k; m['ponds'] = 0
-        score = (m['steps'] > 11, m['diag'], -k)  # 短めで、ナナメ手数が少ない（=ナナメが決め手の場面がはっきり）
+        score = (m['onepath'], m['steps'] > 10, m['diag'], -k)  # 練習なので一本道が少なく、短めで、ナナメ手数が少ない
         if best is None or score < best[0]:
             best = (score, b, sol, g, m)
     return best[1:]
@@ -296,36 +296,40 @@ def main():
                 res.append(r)
         return res
 
-    # 4×4（池あり）×5：一本道の少ないものを、手数の少ない順に
-    p = pool(4, (1, 3), 60)
-    p = [r for r in p if r[3]['ponds'] > 0]
-    p.sort(key=lambda r: (r[3]['onepath'], r[3]['diag']))
-    p = p[:12]
-    seen = set()
-    pick = []
-    for r in sorted(p, key=lambda r: r[3]['steps']):
-        k = tuple(sorted(r[0].ponds))
-        if k in seen: continue
-        seen.add(k); pick.append(r)
-        if len(pick) == 5: break
-    for r in pick: add(r, None, '4×4')
+    # 難しさの目安（試遊ログより：止まる原因は「一本道」と「ぼっち」が大きく、ナナメは小さい）
+    def score(m):
+        return 2 * m['onepath'] + 2 * m['bocchi'] + 0.5 * m['diag'] + 0.1 * m['steps']
 
-    # 5×5 ×8：ナナメ手数を少なめからだんだん増やす
-    p = pool(5, (2, 4), 120)
-    p.sort(key=lambda r: (r[3]['diag'], r[3]['onepath']))
-    idx = [int(k * (len(p) - 1) / 7 * 0.8) for k in range(8)]
-    easy = pool(5, (2, 3), 30, allowed=('orth', 'bocchi'), max_empty=11)
-    easy.sort(key=lambda r: (r[3]['diag'], r[3]['onepath']))
-    add(easy[0], None, '5×5'); add(easy[1], None, '5×5')
-    for k in idx[2:]: add(p[k], None, '5×5')
+    def spread(cands, cnt, lo, hi):
+        """やさしい順に並べ、lo〜hi の位置から等間隔に cnt 問選ぶ（盤面がかぶるものは飛ばす）"""
+        cands = sorted(cands, key=lambda r: score(r[3]))
+        res, used = [], set()
+        for k in range(cnt):
+            j = int((lo + (hi - lo) * k / max(1, cnt - 1)) * (len(cands) - 1))
+            while j < len(cands) and (tuple(sorted(cands[j][0].ponds)), tuple(cands[j][2])) in used:
+                j += 1
+            r = cands[min(j, len(cands) - 1)]
+            used.add((tuple(sorted(r[0].ponds)), tuple(r[2])))
+            res.append(r)
+        return res
 
-    # 6×6 ×4：のこぎり歯（最初はやさしく）
-    p = pool(6, (3, 6), 50)
-    p.sort(key=lambda r: (r[3]['diag'] + r[3]['onepath']))
-    easy = pool(6, (3, 5), 20, allowed=('orth', 'bocchi'), max_empty=18)
-    easy.sort(key=lambda r: (r[3]['diag'], r[3]['onepath']))
-    add(easy[0], None, '6×6')
-    for k in (3, 8, 15): add(p[k], None, '6×6')
+    # 4×4（池あり）×5：最初の2問はぼっちなし・一本道少なめ。そこから少しずつ
+    p = [r for r in pool(4, (1, 3), 200) if r[3]['ponds'] > 0]
+    first = spread([r for r in p if r[3]['bocchi'] == 0 and r[3]['onepath'] <= 2], 2, 0.0, 0.3)
+    rest = spread([r for r in p if r[3]['bocchi'] <= 2 and r[3]['onepath'] <= 3 and r not in first], 3, 0.4, 0.8)
+    for r in first + rest: add(r, None, '4×4')
+
+    # 5×5 ×8：最初の2問は最初の猫を多めにしてやさしく（ぼっち1手まで）。そのあと6問を難しさ順に
+    easy = pool(5, (2, 3), 40, allowed=('orth', 'bocchi'), max_empty=11)
+    easy = spread([r for r in easy if r[3]['bocchi'] <= 1], 2, 0.0, 0.2)
+    p = [r for r in pool(5, (2, 4), 200) if r[3]['onepath'] <= 6]
+    for r in easy + spread(p, 6, 0.15, 0.85): add(r, None, '5×5')
+
+    # 6×6 ×4：のこぎり歯。最初はやさしく戻し、そこから上げる
+    easy = pool(6, (3, 5), 30, allowed=('orth', 'bocchi'), max_empty=18)
+    easy = spread([r for r in easy if r[3]['bocchi'] <= 1], 1, 0.0, 0.0)
+    p = [r for r in pool(6, (3, 6), 80) if r[3]['onepath'] <= 6]
+    for r in easy + spread(p, 3, 0.15, 0.8): add(r, None, '6×6')
 
     # 第2問を差し替え：最初の猫にタテヨコの同色ペアを置かず、ナナメのペアだけが目立つ問題にする
     # （ほかの問題が変わらないよう、別の乱数で作る）
@@ -334,11 +338,14 @@ def main():
     out[1] = dict(id=2, n=4, stage='練習', tut='diag', rows=rows, sol=srows, m=m)
 
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'puzzles.json')
+    for q in out:
+        m = q['m']; m['score'] = round(2 * m['onepath'] + 2 * m['bocchi'] + 0.5 * m['diag'] + 0.1 * m['steps'], 1)
     with open(path, 'w') as f:
         json.dump(out, f, ensure_ascii=False, indent=0)
     with open(path.replace('.json', '.js'), 'w') as f:
         f.write('window.PUZZLES = ' + json.dumps(out, ensure_ascii=False) + ';\n')
     for q in out:
+        q['m']['score'] = round(2 * q['m']['onepath'] + 2 * q['m']['bocchi'] + 0.5 * q['m']['diag'] + 0.1 * q['m']['steps'], 1)
         print(q['id'], q['stage'], q['tut'], q['m'])
         print('   ', ' '.join(q['rows']))
 
