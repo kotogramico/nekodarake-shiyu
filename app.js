@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-3';
+const VERSION = 'trial-4';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -291,9 +291,14 @@ function mini(cols, cells) { // cells: [[cls, v, face], ...]
     cells.map(([cls, v, face]) => `<i class="${cls || ''}">${mc(v, face)}</i>`).join('') + '</div>';
 }
 const DEMO = {
-  line: () => `<div class="demo-row">${mini(1, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<span class="mark ng">✕</span>
-    <span style="width:8px"></span>${mini(3, [['r', 2, 'angry'], ['r', 2, 'angry'], ['r', 2, 'angry']])}<span class="mark ng">✕</span></div>
-    <div class="demo-row">${mini(3, [['', 1], ['', 1], ['', 2]])}<span class="mark ok">○</span></div>`,
+  line: () => {
+    const ng = (m) => `<div class="demo-row">${m}<span class="mark ng">✕</span></div>`;
+    const ok = (m) => `<div class="demo-row">${m}<span class="mark ok">○</span></div>`;
+    return `<div class="demo-grid">
+      <span class="demo-h">タテ</span><span class="demo-h">ヨコ</span>
+      ${ng(mini(1, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']]))}${ng(mini(3, [['r', 2, 'angry'], ['r', 2, 'angry'], ['r', 2, 'angry']]))}
+      ${ok(mini(1, [['', 1], ['', 1], ['', 2]]))}${ok(mini(3, [['', 2], ['', 2], ['', 1]]))}</div>`;
+  },
   diag: () => `<div class="demo-row">${mini(3, [['r', 2, 'angry'], ['', 1], ['', 1], ['', 1], ['r', 2, 'angry'], ['', 2], ['', 1], ['', 2], ['r', 2, 'angry']])}<span class="mark ng">✕</span></div>`,
   bocchi: () => `<div class="demo-row">${mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]])}<span class="mark ng">✕</span></div>`,
   intro: () => `<div class="demo-row">${mini(3, [['', 1], ['g'], ['', 2], ['g'], ['', 2], ['g'], ['', 1], ['g'], ['', 2]])}<span class="mark">→</span>${mini(3, [['', 1], ['', 1], ['', 2], ['', 2], ['', 2], ['', 1], ['', 1], ['', 1], ['', 2]])}</div>`,

@@ -173,6 +173,8 @@ img{-webkit-user-drag:none}
 .mini i.b{background:#9CC7EE}
 .mini i.g{background:#FBE59C}
 .mini i img{position:absolute; left:10%; width:80%; bottom:17%}
+.demo-grid{display:grid; grid-template-columns:auto auto; column-gap:30px; row-gap:10px; align-items:center; justify-items:start}
+.demo-h{font-size:13px; font-weight:900; color:var(--sub); justify-self:center; margin-right:30px}
 .mark{font-size:26px; font-weight:900}
 .mark.ng{color:var(--accent)}
 .mark.ok{color:#5E9A3A}
