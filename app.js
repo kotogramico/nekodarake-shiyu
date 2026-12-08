@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-1';
+const VERSION = 'trial-2';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -285,9 +285,11 @@ const DEMO = {
     <div class="demo-row">${mini(3, [['', 1], ['', 1], ['', 2]])}<span class="mark ok">○</span></div>`,
   diag: () => `<div class="demo-row">${mini(3, [['r', 2, 'angry'], ['', 1], ['', 1], ['', 1], ['r', 2, 'angry'], ['', 2], ['', 1], ['', 2], ['r', 2, 'angry']])}<span class="mark ng">✕</span></div>`,
   bocchi: () => `<div class="demo-row">${mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]])}<span class="mark ng">✕</span></div>`,
+  intro: () => `<div class="demo-row">${mini(3, [['', 1], ['g'], ['', 2], ['g'], ['', 2], ['g'], ['', 1], ['g'], ['', 2]])}<span class="mark">→</span>${mini(3, [['', 1], ['', 1], ['', 2], ['', 2], ['', 2], ['', 1], ['', 1], ['', 1], ['', 2]])}</div>`,
   pond: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['p'], ['', 1], ['', 1]])}<span class="mark ok">○</span></div>`,
 };
 const TUT = {
+  intro: { title: 'マスを猫でうめよう', hachi: 'hachi_point', lines: ['空いているマスぜんぶに、', '白猫か黒猫を置いていくパズルだよ。', '下のボタンで猫をえらんで、マスをタッチ。', 'ルールを守ってうめたらクリア！'] },
   line: { title: '3匹並ぶとケンカ！', lines: ['同じ色の猫が3匹並ぶとケンカになるよ。', 'タテ・ヨコに3匹並べないように置こう。'] },
   diag: { title: 'ナナメもケンカ！', lines: ['ナナメに3匹並んでもケンカになるよ。', 'ナナメの並びも見てね。'] },
   bocchi: { title: 'ぼっちはさみしい', lines: ['まわり8マスに同じ色の猫がいないと、', 'ひとりぼっちでさみしくなっちゃう。', '角の猫に気をつけて！'] },
@@ -295,7 +297,7 @@ const TUT = {
 };
 function showTutorial(kind, then) {
   const t = TUT[kind];
-  modal(`<img class="m-hachi" src="${IMG}hachi_idea.png" alt=""><p class="m-title">${t.title}</p>
+  modal(`<img class="m-hachi" src="${IMG}${t.hachi || 'hachi_idea'}.png" alt=""><p class="m-title">${t.title}</p>
     <div class="demo">${DEMO[kind]()}</div>${t.lines.map(l => `<div class="m-line">${l}</div>`).join('')}`,
     [{ label: 'わかった', main: true, fn: then }]);
 }
@@ -353,7 +355,10 @@ const Game = {
     clearInterval(this.timerTm); this.timerTm = setInterval(() => this.tick(), 250); this.tick();
     const tut = this.q.tut;
     if (tut && !S.seen[tut]) {
-      setTimeout(() => showTutorial(tut, () => { S.seen[tut] = 1; save(); this.demoGlow(tut); }), 250);
+      const rule = () => showTutorial(tut, () => { S.seen[tut] = 1; save(); this.demoGlow(tut); });
+      // いちばん最初は、何をするゲームかを先に説明する
+      const first = () => S.seen.intro ? rule() : showTutorial('intro', () => { S.seen.intro = 1; save(); setTimeout(rule, 150); });
+      setTimeout(first, 250);
     }
   },
   leave() {
