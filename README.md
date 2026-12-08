@@ -1,0 +1,16 @@
+# ネコだらけ 試遊版
+
+白猫・黒猫パズル「ネコだらけ」の試遊版（Web / iPhone Safari 向け）。
+練習4問＋4×4を5問＋5×5を8問＋6×6を4問＝21問。
+
+## ファイル
+- `index.html` `style.css` `app.js` … 本体
+- `puzzles.js`（アプリが読む）/ `puzzles.json`（同じ中身）… 問題データ
+- `tools/gen.py` … 問題の生成器。`python3 tools/gen.py [seed]` で作り直し
+- `sw.js` `manifest.webmanifest` … ホーム画面に追加したとき・オフライン用
+- `assets/` … アプリ用フォルダからコピーした画像と音
+
+## 作者用
+- `?q=5` を付けて開くと第5問へ飛べる（例 `https://…/?q=5`）
+- ログは せってい → ログを見る → ぜんぶコピー
+- 中身を更新したら `sw.js` の VERSION と、index.html の `?v=` を上げる（古いキャッシュが残らないように）

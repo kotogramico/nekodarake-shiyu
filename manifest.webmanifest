@@ -1,0 +1,14 @@
+{
+  "name": "ネコだらけ 試遊版",
+  "short_name": "ネコだらけ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECE8DF",
+  "theme_color": "#ECE8DF",
+  "icons": [
+    { "src": "assets/img/appicon_192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/appicon_512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

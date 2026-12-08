@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>ネコだらけ 試遊版</title>
+<meta name="theme-color" content="#ECE8DF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ネコだらけ">
+<link rel="apple-touch-icon" href="assets/img/appicon_180.png">
+<link rel="icon" href="assets/img/appicon_192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- ホーム -->
+  <section id="home" class="screen">
+    <div class="fit" id="homeFit">
+      <img class="h-sub" src="assets/img/subtitle.png" alt="3匹並ぶとケンカ、でもぼっちはさみしい。">
+      <h1 class="h-title"><img src="assets/img/title.png" alt="ネコだらけ"></h1>
+      <div class="h-board" id="homeBoard"></div>
+      <button class="h-play" id="btnPlay">
+        <img src="assets/img/btn_play.png" alt="あそぶ">
+        <span id="playSub">第1問から</span>
+      </button>
+      <nav class="h-nav">
+        <button data-act="howto"><img src="assets/img/btn_howto.png" alt="あそびかた" style="width:70px"></button>
+        <button data-act="records"><img src="assets/img/btn_records.png" alt="きろく" style="width:66px"></button>
+        <button data-act="settings"><img src="assets/img/btn_settings.png" alt="せってい" style="width:70px"></button>
+      </nav>
+      <p class="h-trial">試遊版</p>
+    </div>
+  </section>
+
+  <!-- ゲーム -->
+  <section id="game" class="screen">
+    <header class="g-top">
+      <button class="ic" id="gHome"><img src="assets/img/icon_home.png" alt="ホーム"></button>
+      <div class="g-title"><span id="gNo">第1問</span><span id="gSize">4×4</span><span id="gTime">0:00</span></div>
+      <button class="ic" id="gRule"><img src="assets/img/icon_rule.png" alt="ルール"></button>
+      <button class="ic" id="gSound"><img src="assets/img/icon_sound.png" alt="音"></button>
+    </header>
+    <div class="g-boardwrap"><div id="gBoard"></div></div>
+    <div class="g-msg" id="gMsg"></div>
+    <div class="g-palette">
+      <button class="pal" data-tool="W"><img src="assets/img/cat_w_normal.png" alt=""><span>白猫</span></button>
+      <button class="pal" data-tool="B"><img src="assets/img/cat_b_normal.png" alt=""><span>黒猫</span></button>
+      <button class="pal" data-tool="E"><span class="erase">✕</span><span>けす</span></button>
+    </div>
+    <div class="g-tools">
+      <button class="tool" id="gUndo"><img src="assets/img/icon_undo.png" alt=""><span>もどす</span></button>
+      <button class="tool" id="gHint"><img src="assets/img/icon_hint.png" alt=""><span>ヒント</span></button>
+      <button class="tool" id="gRestart"><img src="assets/img/icon_restart.png" alt=""><span>さいしょから</span></button>
+    </div>
+  </section>
+
+  <!-- クリア -->
+  <section id="clear" class="screen">
+    <div class="fit" id="clearFit">
+      <header class="c-top">
+        <button class="ic" id="cHome"><img src="assets/img/icon_home.png" alt="ホーム"></button>
+        <span id="cNo">4×4　第1問</span>
+        <span style="width:40px"></span>
+      </header>
+      <h1 class="c-h1">クリア！</h1>
+      <span class="c-badge" id="cBadge">お手付きなし・ヒントなし</span>
+      <div class="c-board" id="cBoard"></div>
+      <section class="page c-stats">
+        <div class="c-grid">
+          <div><span class="lbl">タイム</span><span class="val" id="cTime">0:00</span></div>
+          <div><span class="lbl">お手付き</span><span class="val red" id="cViol">0</span></div>
+          <div><span class="lbl">ヒント</span><span class="val red" id="cHints">0</span></div>
+        </div>
+        <div class="c-rule"></div>
+        <div class="c-pt">
+          <div class="c-ptl"><span class="pt" id="cPt">+25 pt</span><span class="sub" id="cPtSub">ごうけい 25 pt</span></div>
+          <div class="c-koban" id="cKoban"><img src="assets/img/koban.png" alt="小判"><span>+1</span></div>
+        </div>
+      </section>
+      <div class="c-btns">
+        <button class="btn-next" id="cNext">つぎへ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- せってい -->
+  <section id="settings" class="screen">
+    <header class="s-top">
+      <button class="ic" id="sHome"><img src="assets/img/icon_home.png" alt="ホーム"></button>
+      <span class="s-title">せってい</span>
+      <span style="width:40px"></span>
+    </header>
+    <section class="page s-page">
+      <label class="row"><span>BGM</span><input type="checkbox" class="sw" data-set="bgm"></label>
+      <label class="row"><span>こうかおん</span><input type="checkbox" class="sw" data-set="se"></label>
+    </section>
+    <section class="page s-page">
+      <button class="row link" id="sLog"><span>ログを見る</span><span class="arr">›</span></button>
+      <button class="row link" id="sReset"><span>記録をぜんぶ消す</span><span class="arr">›</span></button>
+    </section>
+    <p class="s-note">iPhoneのマナーモード中は音が出ません</p>
+  </section>
+
+  <!-- ログ -->
+  <section id="log" class="screen">
+    <header class="s-top">
+      <button class="ic" id="lBack"><img src="assets/img/icon_home.png" alt="もどる"></button>
+      <span class="s-title">ログ</span>
+      <span style="width:40px"></span>
+    </header>
+    <textarea id="logText" readonly></textarea>
+    <button class="btn-next" id="lCopy">ぜんぶコピー</button>
+    <p class="s-note">コピーしてLINEに貼りつけてね</p>
+  </section>
+
+  <!-- 重ねて出すもの -->
+  <div id="soundPanel" class="panel">
+    <label class="row"><span>BGM</span><input type="checkbox" class="sw" data-set="bgm"></label>
+    <label class="row"><span>こうかおん</span><input type="checkbox" class="sw" data-set="se"></label>
+  </div>
+  <div id="modal" class="modal"><div class="modal-card page" id="modalCard"></div></div>
+  <div id="toast"></div>
+</div>
+<script src="puzzles.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
