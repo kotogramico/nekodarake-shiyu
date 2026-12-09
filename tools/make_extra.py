@@ -48,15 +48,17 @@ def hidden_q(n, nh, nponds, rng, want, tries=200):
         b = board(n, rng.choice(nponds) + nh, rng)
         keep = rng.randint(0, int(len(b.cells) * 0.7))
         r = core.make_hidden(b, nh, rng, keep=keep)
-        if not r or r[3]['pond'] < 1 or not want(r[3]):
+        if not r or r[3]['pond'] < nh or not want(r[3]):  # 池はぜんぶ「両方ダメ」で見つかる
             continue
         hb, sol, g, m = r
         if hb.count_solutions(g) != 1:
             continue
         q = dict(rows=hb.encode(g), sol=hb.encode(sol), m=m, hidden=nh)
-        if best is None or m['score'] < best['m']['score']:
-            best = q
-    return best
+        # 「池にもできない」まで考える手が少ないものを優先
+        key = (m['nopond'], m['score'])
+        if best is None or key < best[0]:
+            best = (key, q)
+    return best[1] if best else None
 
 
 def main():
@@ -68,15 +70,15 @@ def main():
     out.append(dict(stage='ハート稲妻', tut=None, **marks_q(5, 0.2, [1, 2], rng)))
     # 隠れた池：1問目は「白も黒も置けない」がはっきりした、ごくやさしい問題（最初の一手が池）
     out.append(dict(stage='隠れた池', tut='hidden', **hidden_q(4, 1, [1], rng, lambda m: m['first'] == 'pond' and m['bocchi'] == 0)))
-    out.append(dict(stage='隠れた池', tut=None, **hidden_q(5, 1, [1, 2], rng, lambda m: m['bocchi'] <= 1 and m['steps'] >= 8)))
-    out.append(dict(stage='隠れた池', tut=None, **hidden_q(5, 2, [1], rng, lambda m: m['bocchi'] <= 1 and m['steps'] >= 8)))
+    out.append(dict(stage='隠れた池', tut=None, **hidden_q(5, 1, [1, 2], rng, lambda m: m['bocchi'] <= 1 and m['steps'] >= 8, tries=400)))
+    out.append(dict(stage='隠れた池', tut=None, **hidden_q(5, 2, [1], rng, lambda m: m['bocchi'] <= 1 and m['steps'] >= 8, tries=600)))
     out[1:3] = sorted(out[1:3], key=lambda q: q['m']['score'])  # 案内のあとの2問は、やさしい順
     out[4:6] = sorted(out[4:6], key=lambda q: q['m']['score'])
     for q in out:
         q['n'] = max(len(q['rows']), len(q['rows'][0]))
         e = verify.check(q)
         assert not e, e
-        print(q['stage'], q['m']['score'], len(q.get('marks', [])), q.get('hidden'), ' '.join(q['rows']))
+        print(q['stage'], q['m']['score'], len(q.get('marks', [])), q.get('hidden'), q['m'].get('pond'), q['m'].get('pondcount'), q['m'].get('nopond'), ' '.join(q['rows']))
     with open(os.path.join(HERE, 'extra.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=0)
 

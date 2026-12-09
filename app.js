@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-12';
+const VERSION = 'trial-13';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -476,7 +476,13 @@ const Game = {
   open(idx) {
     this.idx = idx; this.q = P[idx]; this.geo = new Geo(this.q); this.cleared = false;
     const id = this.q.id;
-    if (!S.play[id]) S.play[id] = { v: this.geo.given.slice(), fixed: [], hist: [], tc: 0, start: null, last: 0, chain: 0, hint: null };
+    // 問題を作り直したとき、前の問題のとちゅうの盤面を持ち込まない
+    const sig = this.q.rows.join('/'), old = S.play[id];
+    if (old && old.sig !== sig) {
+      const same = !old.sig && old.v.length === this.geo.given.length && this.geo.given.every((x, i) => !x || old.v[i] === x);
+      if (same) old.sig = sig; else delete S.play[id];
+    }
+    if (!S.play[id]) S.play[id] = { v: this.geo.given.slice(), fixed: [], hist: [], tc: 0, start: null, last: 0, chain: 0, hint: null, sig };
     this.st = S.play[id]; rec(id);
     if (this.st.flip) this.geo.flipSol(); // 猫0匹の問題で、白黒入れ替えた答えを選んでいる
     S.cur = idx; save();
