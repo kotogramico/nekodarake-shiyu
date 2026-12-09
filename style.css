@@ -83,9 +83,11 @@ img{-webkit-user-drag:none}
 .bubble::before{content:''; position:absolute; left:-9px; bottom:12px; border:8px solid transparent;
   border-right-color:#E6D6C0; border-left:0}
 .bubble div{font-size:14px; font-weight:700; line-height:1.45}
+.why-btn{margin-top:4px; font-size:13px; font-weight:900; color:var(--accent); padding:3px 12px; border-radius:12px;
+  background:#FFF4EC; outline:1.5px dashed var(--accent); outline-offset:-3px}
 .bubble b{color:var(--accent)}
 .g-palette{display:flex; gap:10px; width:100%; flex:none; justify-content:center}
-.pal{flex:1; max-width:118px; height:58px; border-radius:16px; background:var(--paper);
+.pal{flex:1; max-width:160px; height:58px; border-radius:16px; background:var(--paper);
   box-shadow:0 2px 0 rgba(74,51,38,.18); outline:2px dashed var(--dash); outline-offset:-6px;
   display:flex; align-items:center; justify-content:center; gap:6px; font-size:16px; font-weight:900;
   border:3px solid transparent}

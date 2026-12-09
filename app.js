@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-10';
+const VERSION = 'trial-11';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -573,7 +573,7 @@ const Game = {
     if (wrong.length) {
       r.wrongHint++; r.hintKinds.push('ちがう');
       this.glow = { wrong };
-      this.msg = { hachi: 'hachi_point', lines: ['オレンジのマスの猫、ちがうみたい。', 'けしてから考えてみよう！'] };
+      this.msg = { hachi: 'hachi_point', lines: ['オレンジのマスの猫、ちがうみたい。'] };
       save(); this.render(); return;
     }
     // 2. 2回目：猫を座らせる
@@ -609,8 +609,10 @@ const Game = {
     }
     this.st.hint = { i: pick.i, col: pick.col };
     r.hintKinds.push(pick.why ? (pick.why.kind === 'bocchi' ? 'ぼっち' : pick.why.kind === 'diag' ? 'ナナメ' : pick.why.sub === 'pair' ? '2匹並び' : 'はさみ') : 'その他');
-    this.glow = { tgt: [pick.i], src: pick.why ? pick.why.src : [] };
-    this.msg = { hachi: 'hachi_point', lines: hintLines(pick) };
+    // まずは「どこが決まるか」だけ。理由は「どうして？」を押した人にだけ見せる
+    this.glow = { tgt: [pick.i] };
+    this.msg = { hachi: 'hachi_point', lines: ['光っているマスは、もう決まるよ。'],
+      why: { lines: hintLines(pick), src: pick.why ? pick.why.src : [] } };
     save(); this.render();
   },
   demoGlow(kind) {
@@ -652,9 +654,14 @@ const Game = {
     const box = $('#gMsg');
     if (this.cleared) box.innerHTML = '<span class="line red" style="font-size:24px">できた！</span>';
     else if (this.msg) {
-      box.innerHTML = `<div class="hachi"><img src="${IMG}${this.msg.hachi}.png" alt=""><div class="bubble">${this.msg.lines.map(l => `<div>${l}</div>`).join('')}</div></div>`;
+      box.innerHTML = `<div class="hachi"><img src="${IMG}${this.msg.hachi}.png" alt=""><div class="bubble">${this.msg.lines.map(l => `<div>${l}</div>`).join('')}` +
+        (this.msg.why ? '<button class="why-btn">どうして？</button>' : '') + '</div></div>';
     } else if (vio.red.size) box.innerHTML = '<span class="line red">シャーッ！ 赤いマスで3匹並んでるよ</span>';
-    else if (vio.blue.size) box.innerHTML = '<span class="line blue">さみしい… 青いマスの猫がひとりぼっち</span>';
+    else if (vio.blue.size) {
+      const cols = new Set([...vio.blue].map(i => v[i]));
+      const who = cols.size === 1 ? ([...cols][0] === 1 ? '白猫' : '黒猫') : '同じ色の猫';
+      box.innerHTML = `<span class="line blue">さみしい… まわり8マスに${who}がいないよ</span>`;
+    }
     else if (this.st.chain >= 3) box.innerHTML = `<span class="chain">連鎖 ${this.st.chain}</span>`;
     else box.innerHTML = '';
   },
@@ -702,6 +709,15 @@ function fmt(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + 
 
 $$('.pal').forEach(b => b.addEventListener('click', () => Game.setTool(b.dataset.tool)));
 $('#gUndo').onclick = () => Game.undo();
+$('#gMsg').addEventListener('click', (e) => {
+  if (!e.target.closest('.why-btn') || !Game.msg || !Game.msg.why) return;
+  const r = rec(Game.q.id), w = Game.msg.why;
+  r.whys = (r.whys || 0) + 1;
+  if (r.hintKinds.length) r.hintKinds[r.hintKinds.length - 1] += '(理由)';
+  Game.glow = { tgt: (Game.glow && Game.glow.tgt) || [], src: w.src };
+  Game.msg = { hachi: Game.msg.hachi, lines: w.lines };
+  save(); Game.render();
+});
 $('#gHint').onclick = () => Game.hint();
 $('#gRestart').onclick = () => Game.restart();
 $('#gRule').onclick = () => { if (Game.q) { const r = rec(Game.q.id); r.rules = (r.rules || 0) + 1; save(); } showRules(); };

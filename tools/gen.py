@@ -237,6 +237,25 @@ def make_diag_intro(rng):
     return best[1:]
 
 
+def make_bocchi_practice(rng):
+    """ぼっちの2問目の練習：池なし4×4。ぼっちが決め手の手が2つ以上あり、できれば最初の一手もぼっち。
+    ナナメは使わない（タテヨコとぼっちだけで解ける）。短く、一本道は少なく。"""
+    best = None
+    for _ in range(3000):
+        r = make(4, 0, rng, allowed=('orth', 'bocchi'), min_empty=6, max_empty=9)
+        if not r:
+            continue
+        b, sol, g, m = r
+        if m['bocchi'] < 2 or m['diag']:
+            continue
+        if b.solve(g, ('orth',))[0]:
+            continue
+        score = (m['onepath'], m['first'] != 'bocchi', -m['bocchi'], m['steps'])
+        if best is None or score < best[0]:
+            best = (score, r)
+    return best[1]
+
+
 def encode(b, sol, givens):
     n = b.n
     ch = {0: '.', 1: 'W', 2: 'B'}
@@ -336,6 +355,13 @@ def main():
     b, sol, g, m = make_diag_intro(random.Random(seed * 1000 + 2))
     rows, srows = encode(b, sol, g)
     out[1] = dict(id=2, n=4, stage='練習', tut='diag', rows=rows, sol=srows, m=m)
+
+    # ぼっちの練習をもう1問（第3問のあと）。試遊でぼっちの違反が多かったため
+    b, sol, g, m = make_bocchi_practice(random.Random(seed * 1000 + 4))
+    rows, srows = encode(b, sol, g)
+    out.insert(3, dict(id=0, n=4, stage='練習', tut=None, rows=rows, sol=srows, m=m))
+    for k, q in enumerate(out):
+        q['id'] = k + 1
 
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'puzzles.json')
     for q in out:
