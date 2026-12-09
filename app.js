@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-11';
+const VERSION = 'trial-12';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -20,7 +20,7 @@ function load() {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function rec(id) {
   return (S.rec[id] ||= { time: 0, hints: 0, viols: 0, red: 0, blue: 0, undos: 0, restarts: 0, wrongHint: 0,
-    cleared: false, nomiss: true, stalls: [], hintKinds: [], firstWait: null, clears: 0 });
+    cleared: false, nomiss: true, stalls: [], hintKinds: [], firstWait: null, clears: 0, mk: 0 });
 }
 
 /* ================= 音 ================= */
@@ -75,6 +75,7 @@ const Snd = {
   ponW() { this.tone(1046, 784, 0.12); },
   ponB() { this.tone(587, 440, 0.13); },
   pu() { this.tone(220, 140, 0.09, 'triangle', 0.18); },
+  pocha() { this.tone(900, 260, 0.16, 'sine', 0.22); setTimeout(() => this.tone(520, 300, 0.1, 'sine', 0.1), 70); },
 };
 document.addEventListener('pointerdown', () => Snd.unlock(), { capture: true });
 
@@ -155,22 +156,41 @@ function buildBoard(rows, width) {
   }
   return { el, cells, s };
 }
+/* ハートと稲妻の印（マスの境目に置く） */
+const MARK_SVG = {
+  H: '<svg viewBox="0 0 24 24"><path d="M12 21.3s-7.6-4.7-9.7-9.3C.8 8.4 3 4.4 6.7 4.4c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.7 0 5.9 4 4.4 7.6-2.1 4.6-7.9 9.3-7.9 9.3z" fill="#E0627A" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  L: '<svg viewBox="0 0 24 24"><path d="M14.2 1.5 4.6 13.6h6.1L9.2 22.5 19.6 9.6h-6.2l2.3-8.1z" fill="#F2B632" stroke="#7A5A10" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+};
+function addMarks(board, marks, C) {
+  board.marks = (marks || []).map(([r1, c1, r2, c2, t], k) => {
+    const a = board.cells[r1 * C + c1], b = board.cells[r2 * C + c2];
+    const d = document.createElement('div'); d.className = 'mk ' + t; d.innerHTML = MARK_SVG[t];
+    const sz = Math.max(16, board.s * 0.38);
+    const x = (parseFloat(a.style.left) + parseFloat(b.style.left)) / 2 + board.s / 2;
+    const y = (parseFloat(a.style.top) + parseFloat(b.style.top)) / 2 + board.s / 2;
+    Object.assign(d.style, { left: x - sz / 2 + 'px', top: y - sz / 2 + 'px', width: sz + 'px', height: sz + 'px' });
+    board.el.appendChild(d);
+    return d;
+  });
+}
 function catSrc(v, face) { return IMG + 'cat_' + (v === 1 ? 'w' : 'b') + '_' + face + '.png'; }
 function setCat(cell, v, face) {
   let img = cell.firstElementChild;
-  if (!v) { if (img) img.remove(); return; }
+  if (!v || v === 3) { if (img) img.remove(); return; } // 3 = 見つけた隠れた池（猫なし）
   const src = catSrc(v, face);
   if (!img) { img = document.createElement('img'); img.alt = v === 1 ? '白猫' : '黒猫'; cell.appendChild(img); }
   if (img.getAttribute('src') !== src) img.setAttribute('src', src);
 }
 
 /* ================= ルール（判定・推理） ================= */
-const ALL_KINDS = new Set(['orth', 'diag', 'bocchi']);
+const ALL_KINDS = new Set(['orth', 'diag', 'bocchi', 'mark']);
+const isCat = (x) => x === 1 || x === 2;
 // これまでに案内したルール（ヒントや？の絵は、まだ習っていないルールを使わない）
 function learned() {
   const k = new Set(['orth']);
   if (S.seen.diag) k.add('diag');
   if (S.seen.bocchi) k.add('bocchi');
+  if (S.seen.marks) k.add('mark');
   return k;
 }
 class Geo {
@@ -195,24 +215,40 @@ class Geo {
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++)
         if ((dr || dc) && inb(r + dr, c + dc)) this.nb[i].push((r + dr) * this.C + c + dc);
     }
-    this.sol = []; const ch = { W: 1, B: 2 };
+    // 答えの P は、問題では空き（.）なら隠れた池（値 3）
+    this.sol = []; const ch = { W: 1, B: 2, P: 3 };
     q.sol.forEach((row, r) => [...row].forEach((x, c) => this.sol[r * this.C + c] = ch[x] || 0));
-    this.given = []; q.rows.forEach((row, r) => [...row].forEach((x, c) => this.given[r * this.C + c] = ch[x] || 0));
+    this.given = []; q.rows.forEach((row, r) => [...row].forEach((x, c) => this.given[r * this.C + c] = x === 'W' ? 1 : x === 'B' ? 2 : 0));
+    this.hidden = q.hidden || 0;
+    // ハート（同じ色）と稲妻（違う色）
+    this.marks = (q.marks || []).map(([r1, c1, r2, c2, t], k) => ({ k, a: r1 * this.C + c1, b: r2 * this.C + c2, same: t === 'H' }));
+    this.mk = this.isCell.map(() => []);
+    for (const m of this.marks) { this.mk[m.a].push({ j: m.b, same: m.same, k: m.k }); this.mk[m.b].push({ j: m.a, same: m.same, k: m.k }); }
   }
+  pondsLeft(v) { return this.hidden - this.cells.filter(i => v[i] === 3).length; }
+  flipSol() { this.sol = this.sol.map(x => isCat(x) ? 3 - x : x); }
   violations(v) {
     const red = new Set(), blue = new Set(), redKeys = [], blueKeys = [];
-    for (const t of this.triples) if (v[t[0]] && v[t[0]] === v[t[1]] && v[t[1]] === v[t[2]]) {
-      red.add(t[0]); red.add(t[1]); red.add(t[2]); redKeys.push('t' + t.k);
+    let tri = false;
+    for (const t of this.triples) if (isCat(v[t[0]]) && v[t[0]] === v[t[1]] && v[t[1]] === v[t[2]]) {
+      red.add(t[0]); red.add(t[1]); red.add(t[2]); redKeys.push('t' + t.k); tri = true;
+    }
+    const markBad = new Set();
+    for (const m of this.marks) if (isCat(v[m.a]) && isCat(v[m.b]) && (v[m.a] === v[m.b]) !== m.same) {
+      markBad.add(m.k); red.add(m.a); red.add(m.b); redKeys.push('m' + m.k);
     }
     for (const i of this.cells) {
-      if (!v[i]) continue;
+      if (!isCat(v[i])) continue;
       const nb = this.nb[i];
       if (nb.every(k => v[k]) && !nb.some(k => v[k] === v[i])) { blue.add(i); blueKeys.push('b' + i); }
     }
-    return { red, blue, redKeys, blueKeys };
+    return { red, blue, redKeys, blueKeys, tri, markBad };
   }
   // i に col を置くと即違反になる理由
   whyBad(v, i, col, allow = ALL_KINDS) {
+    if (allow.has('mark')) for (const m of this.mk[i]) {
+      if (isCat(v[m.j]) && (v[m.j] === col) !== m.same) return { kind: 'mark', sub: m.same ? 'heart' : 'bolt', src: [m.j], mark: m.k };
+    }
     let best = null;
     for (const t of this.triOf[i]) {
       const o = [t[0], t[1], t[2]].filter(x => x !== i);
@@ -225,21 +261,33 @@ class Geo {
     if (best) return best;
     if (!allow.has('bocchi')) return null;
     for (const x of this.nb[i]) {
-      if (v[x] && v[x] !== col && !this.nb[x].some(k => v[k] === v[x]) && this.nb[x].every(k => k === i || v[k]))
+      if (isCat(v[x]) && v[x] !== col && !this.nb[x].some(k => v[k] === v[x]) && this.nb[x].every(k => k === i || v[k]))
         return { kind: 'bocchi', sub: 'other', src: [x] };
     }
     if (this.nb[i].every(k => v[k]) && !this.nb[i].some(k => v[k] === col))
       return { kind: 'bocchi', sub: 'self', src: this.nb[i].slice() };
     return null;
   }
+  // i を池にすると、となりの猫がひとりぼっちになる
+  pondBad(v, i) {
+    for (const x of this.nb[i])
+      if (isCat(v[x]) && !this.nb[x].some(k => v[k] === v[x]) && this.nb[x].every(k => k === i || v[k])) return [x];
+    return null;
+  }
   deductions(v, allow = ALL_KINDS) {
-    const out = [];
+    const out = [], H = this.hidden ? this.pondsLeft(v) : 0;
+    let cand = [];
     for (const i of this.cells) {
       if (v[i]) continue;
       const bw = this.whyBad(v, i, 1, allow), bb = this.whyBad(v, i, 2, allow);
-      if (bw && !bb) out.push({ i, col: 2, why: bw });
-      else if (bb && !bw) out.push({ i, col: 1, why: bb });
+      const pb = H > 0 ? this.pondBad(v, i) : true; // 池にできない理由（隠れた池が残っていなければ true）
+      if (H > 0 && !pb) cand.push(i);
+      if (bw && bb) { if (H > 0 && !pb) out.push({ i, col: 3, why: { kind: 'pond', sub: 'both', src: [...bw.src, ...bb.src], bw, bb } }); }
+      else if (bw && pb) out.push({ i, col: 2, why: bw, nopond: H > 0 ? pb : null });
+      else if (bb && pb) out.push({ i, col: 1, why: bb, nopond: H > 0 ? pb : null });
     }
+    if (H > 0 && cand.length === H) // 池になれるマスの数 ＝ 残りの隠れた池の数
+      for (const i of cand) if (!out.some(d => d.i === i)) out.push({ i, col: 3, why: { kind: 'pondcount', sub: 'count', src: [] } });
     return out;
   }
 }
@@ -357,6 +405,14 @@ const DEMO = {
   bocchi: () => `<div class="demo-row">${mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]])}<span class="mark ng">✕</span></div>`,
   intro: () => `<div class="demo-row">${mini(3, [['', 1], ['g'], ['', 2], ['g'], ['', 2], ['g'], ['', 1], ['g'], ['', 2]])}<span class="mark">→</span>${mini(3, [['', 1], ['', 1], ['', 2], ['', 2], ['', 2], ['', 1], ['', 1], ['', 1], ['', 2]])}</div>`,
   pond: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['p'], ['', 1], ['', 1]])}<span class="mark ok">○</span></div>`,
+  // 2マスとそのあいだの印
+  marks: () => {
+    const pair = (a, t, b) => `<div class="mk-pair">${mini(1, [['', a]])}<span class="mk-demo">${MARK_SVG[t]}</span>${mini(1, [['', b]])}</div>`;
+    return `<div class="demo-grid">${pair(1, 'H', 1)}${pair(2, 'L', 1)}
+      <span class="demo-h" style="margin-right:0">同じ色</span><span class="demo-h" style="margin-right:0">ちがう色</span></div>`;
+  },
+  hidden1: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['p'], ['', 2], ['', 2]], 30)}</div>`,
+  hidden: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['g'], ['', 2], ['', 2]], 30)}<span class="mark">→</span>${mini(1, [['p']], 30)}</div>`,
 };
 const TUT = {
   intro: { title: 'マスを猫でうめよう', hachi: 'hachi_point', lines: ['空いているマスぜんぶに、', '白猫か黒猫を置いていくパズルだよ。', '下のボタンで猫をえらんで、マスをタッチ。', 'ルールを守ってうめたらクリア！'] },
@@ -365,6 +421,9 @@ const TUT = {
   diag: { title: 'ナナメ3匹もケンカ！', lines: ['でも、ナナメに3匹並ぶとケンカ。', 'ナナメの並びも見てね。'] },
   bocchi: { title: 'ぼっちはさみしい', lines: ['まわり8マスに同じ色の猫がいないと、', 'ひとりぼっちでさみしくなっちゃう。', '角の猫に気をつけて！'] },
   pond: { title: '池があるよ', lines: ['池には猫を置けないよ。', '池をはさむと並びは切れる。', '池は仲間にも数えないよ。'] },
+  marks: { title: 'ハートと稲妻', lines: ['ハートでつながったマスは同じ色。', '稲妻でつながったマスはちがう色。', 'ほかのルールはいつもどおりだよ。'] },
+  hidden1: { title: '池が隠れているよ', lines: ['この問題には、見えない池があるよ。', '下の「池」ボタンで池を置いて、', '隠れた池をぜんぶ見つけよう。'] },
+  hidden: { title: '白も黒もダメなら池', lines: ['白猫でも黒猫でもケンカになるマスは、', '隠れた池！', '残りの数は「池」ボタンに出るよ。'] },
 };
 function showTutorial(kind, then) {
   const t = TUT[kind], t0 = Date.now();
@@ -380,6 +439,8 @@ function showRules() {
   let items = `<div class="rule-item">${mini(3, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<div class="txt"><span class="t1">3匹並ぶとケンカ</span><span class="t2">${k.has('diag') ? 'タテ・ヨコ・ナナメ' : 'タテ・ヨコ'}</span></div></div>`;
   if (k.has('bocchi')) items += `<div class="rule-item">${sm(mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]]))}<div class="txt"><span class="t1">ぼっちはさみしい</span><span class="t2">まわり8マスに仲間を</span></div></div>`;
   if (pond) items += `<div class="rule-item">${mini(3, [['', 1], ['p'], ['', 1]])}<div class="txt"><span class="t1">池には置けない</span><span class="t2">並びを切る・仲間じゃない</span></div></div>`;
+  if (S.seen.marks || (Game.q && Game.q.marks)) items += `<div class="rule-item"><div class="mk-pair">${mini(1, [['', 1]], 26)}<span class="mk-demo">${MARK_SVG.H}</span>${mini(1, [['', 1]], 26)}<span class="mk-demo">${MARK_SVG.L}</span>${mini(1, [['', 2]], 26)}</div><div class="txt"><span class="t1">ハートと稲妻</span><span class="t2">ハート同じ色・稲妻ちがう色</span></div></div>`;
+  if (S.seen.hidden || (Game.q && Game.q.hidden)) items += `<div class="rule-item">${mini(3, [['', 1], ['p'], ['', 2]])}<div class="txt"><span class="t1">隠れた池</span><span class="t2">白も黒もダメなマスは池</span></div></div>`;
   modal(`<p class="m-title">ルール</p>
     <div class="m-line" style="margin-bottom:6px">空いているマスに白猫か黒猫を置こう</div>${items}`,
     [{ label: 'とじる', main: true }], (card) => card.querySelectorAll('.mini.sm i').forEach(i => { i.style.width = i.style.height = '22px'; }));
@@ -417,7 +478,11 @@ const Game = {
     const id = this.q.id;
     if (!S.play[id]) S.play[id] = { v: this.geo.given.slice(), fixed: [], hist: [], tc: 0, start: null, last: 0, chain: 0, hint: null };
     this.st = S.play[id]; rec(id);
+    if (this.st.flip) this.geo.flipSol(); // 猫0匹の問題で、白黒入れ替えた答えを選んでいる
     S.cur = idx; save();
+    // 隠れた池の問題だけ「池」ボタンを出す
+    $('#palP').hidden = !this.geo.hidden;
+    if (this.tool === 'P' && !this.geo.hidden) this.tool = 'W';
     $('#gNo').textContent = `第${idx + 1}問`;
     $('#gSize').textContent = `${this.geo.R}×${this.geo.C}`;
     this.msg = null; this.glow = null; this.board = null;
@@ -431,7 +496,7 @@ const Game = {
     const tut = this.q.tut;
     if (tut && !S.seen[tut]) {
       // 何枚かの案内を順に出す（第1問は「何をするゲームか」から、第2問は「ナナメのペア」→「ナナメ3匹」）
-      const pre = { line: S.seen.intro ? [] : ['intro'], diag: ['diag1'] }[tut] || [];
+      const pre = { line: S.seen.intro ? [] : ['intro'], diag: ['diag1'], hidden: ['hidden1'] }[tut] || [];
       const cards = [...pre, tut];
       const next = (k) => showTutorial(cards[k], () => {
         if (cards[k] === 'intro') S.seen.intro = 1;
@@ -454,6 +519,7 @@ const Game = {
     const size = Math.max(200, Math.min(w, h * C / R));
     if (this.board && this.board.w === size) return;
     this.board = buildBoard(this.q.rows, size); this.board.w = size;
+    addMarks(this.board, this.q.marks, C);
     const host = $('#gBoard'); host.innerHTML = ''; host.appendChild(this.board.el);
     this.board.cells.forEach((c, i) => c && c.addEventListener('pointerdown', (e) => { e.preventDefault(); this.tap(i); }));
     this.render();
@@ -487,7 +553,7 @@ const Game = {
   },
   filled() { return this.geo.cells.filter(i => this.st.v[i]).length; },
   snap() {
-    const ch = ['.', 'W', 'B'];
+    const ch = ['.', 'W', 'B', 'p']; // p = 見つけた隠れた池
     return this.q.rows.map((row, r) => [...row].map((x, c) => x === 'P' ? 'P' : ch[this.st.v[r * this.geo.C + c]]).join('')).join('/');
   },
   isFixed(i) { return this.geo.given[i] || this.st.fixed.includes(i); },
@@ -500,14 +566,15 @@ const Game = {
     const cur = this.st.v[i];
     let nv;
     if (this.tool === 'E') { if (!cur) return; nv = 0; }
-    else { const t = this.tool === 'W' ? 1 : 2; nv = cur === t ? 0 : t; }
-    this.act((nv === 1 ? '白' : nv === 2 ? '黒' : 'けす') + ' ' + this.cellName(i));
+    else { const t = { W: 1, B: 2, P: 3 }[this.tool]; nv = cur === t ? 0 : t; }
+    this.act((['けす', '白', '黒', '池'][nv]) + ' ' + this.cellName(i));
     this.st.hist.push([i, cur, nv]);
     this.set(i, nv, true);
   },
   set(i, nv, byUser) {
     const r = rec(this.q.id);
     this.st.v[i] = nv;
+    this.syncSwap();
     if (nv && nv !== this.geo.sol[i]) r.nomiss = false;
     this.glow = null; this.msg = null;
     if (this.st.hint && this.st.hint.i === i) this.st.hint = null;
@@ -515,25 +582,36 @@ const Game = {
     const vio = this.geo.violations(this.st.v);
     const keys = new Set([...vio.redKeys, ...vio.blueKeys]);
     const newRed = vio.redKeys.some(k => !this.prevV.has(k)), newBlue = vio.blueKeys.some(k => !this.prevV.has(k));
+    const newMark = vio.redKeys.some(k => k[0] === 'm' && !this.prevV.has(k));
     this.prevV = keys;
     if (byUser) {
       if (newRed || newBlue) {
-        r.viols++; if (newRed) r.red++; if (newBlue) r.blue++;
+        r.viols++; if (newMark) r.mk++; else if (newRed) r.red++; if (newBlue) r.blue++;
         this.st.chain = 0;
         if (newRed) Snd.play('angry_soft', 0.8); else Snd.play('lonely', 0.8);
-      } else if (nv) {
+      } else if (isCat(nv)) {
         this.st.chain++;
         this.wink(i);
       }
-      if (nv === 1) Snd.ponW(); else if (nv === 2) Snd.ponB(); else Snd.pu();
+      if (nv === 1) Snd.ponW(); else if (nv === 2) Snd.ponB(); else if (nv === 3) Snd.pocha(); else Snd.pu();
     }
-    if (nv && this.board.cells[i]) { const c = this.board.cells[i]; c.classList.remove('justput'); void c.offsetWidth; c.classList.add('justput'); }
+    if (isCat(nv) && this.board.cells[i]) { const c = this.board.cells[i]; c.classList.remove('justput'); void c.offsetWidth; c.classList.add('justput'); }
     save();
     this.render();
     this.checkClear();
   },
+  // 猫0匹の問題：最初に置いた猫の色で、どちらの答え（そのまま／白黒入れ替え）かを決める
+  syncSwap() {
+    if (!this.q.swap) return;
+    const g = this.geo, v = this.st.v;
+    const cats = g.cells.filter(i => isCat(v[i]));
+    if (cats.length !== 1) return;
+    const want = v[cats[0]] !== g.sol[cats[0]];
+    if (want) { g.flipSol(); this.st.flip = !this.st.flip; }
+  },
   wink(i) {
     const col = this.st.v[i];
+    if (!isCat(col)) return;
     for (const k of this.geo.nb[i]) if (this.st.v[k] === col) {
       this.winkTm[k] = Date.now() + 700;
     }
@@ -547,6 +625,7 @@ const Game = {
     rec(this.q.id).undos++;
     const [i, prev] = h;
     this.st.v[i] = prev; this.glow = null; this.msg = null;
+    this.syncSwap();
     const vio = this.geo.violations(this.st.v);
     this.prevV = new Set([...vio.redKeys, ...vio.blueKeys]);
     Snd.pu(); save(); this.render();
@@ -573,7 +652,7 @@ const Game = {
     if (wrong.length) {
       r.wrongHint++; r.hintKinds.push('ちがう');
       this.glow = { wrong };
-      this.msg = { hachi: 'hachi_point', lines: ['オレンジのマスの猫、ちがうみたい。'] };
+      this.msg = { hachi: 'hachi_point', lines: [wrong.some(i => v[i] === 3) ? 'オレンジのマス、ちがうみたい。' : 'オレンジのマスの猫、ちがうみたい。'] };
       save(); this.render(); return;
     }
     // 2. 2回目：猫を座らせる
@@ -584,8 +663,8 @@ const Game = {
       this.st.hint = null;
       r.hintKinds.push('置く');
       this.set(h.i, h.col, false);
-      (h.col === 1 ? Snd.ponW() : Snd.ponB());
-      this.msg = { hachi: 'hachi_arms', lines: [`ここは<b>${h.col === 1 ? '白' : '黒'}猫</b>！ 座らせたよ。`] };
+      (h.col === 1 ? Snd.ponW() : h.col === 2 ? Snd.ponB() : Snd.pocha());
+      this.msg = { hachi: 'hachi_arms', lines: [h.col === 3 ? 'ここは<b>隠れた池</b>！ 見つけたよ。' : `ここは<b>${h.col === 1 ? '白' : '黒'}猫</b>！ 座らせたよ。`] };
       this.glow = { tgt: [h.i] };
       this.render(); return;
     }
@@ -595,7 +674,7 @@ const Game = {
     if (!ds.length) ds = g.deductions(v);
     let pick = null;
     if (ds.length) {
-      const rank = { orth: 0, bocchi: 1, diag: 2 };
+      const rank = { mark: 0, orth: 0, bocchi: 1, diag: 2, pond: 1, pondcount: 2 };
       let best = -Infinity; // 残りがナナメ・ぼっちだけで決まる場面でも必ず1つ選ぶ
       for (const d of ds) {
         const v2 = v.slice(); v2[d.i] = d.col;
@@ -608,16 +687,24 @@ const Game = {
       pick = { i, col: g.sol[i], why: null };
     }
     this.st.hint = { i: pick.i, col: pick.col };
-    r.hintKinds.push(pick.why ? (pick.why.kind === 'bocchi' ? 'ぼっち' : pick.why.kind === 'diag' ? 'ナナメ' : pick.why.sub === 'pair' ? '2匹並び' : 'はさみ') : 'その他');
+    const KN = { bocchi: 'ぼっち', diag: 'ナナメ', pond: '両方ダメ', pondcount: '池の数' };
+    r.hintKinds.push(!pick.why ? 'その他' : KN[pick.why.kind] || (pick.why.kind === 'mark' ? (pick.why.sub === 'heart' ? 'ハート' : '稲妻')
+      : pick.why.sub === 'pair' ? '2匹並び' : 'はさみ'));
     // まずは「どこが決まるか」だけ。理由は「どうして？」を押した人にだけ見せる
     this.glow = { tgt: [pick.i] };
     this.msg = { hachi: 'hachi_point', lines: ['光っているマスは、もう決まるよ。'],
-      why: { lines: hintLines(pick), src: pick.why ? pick.why.src : [] } };
+      why: { lines: hintLines(pick), src: pick.why ? pick.why.src.concat(pick.nopond || []) : [], mark: pick.why && pick.why.mark } };
     save(); this.render();
   },
   demoGlow(kind) {
     const g = this.geo, v = this.st.v;
-    if (kind === 'pond') {
+    if (kind === 'marks') {
+      this.glow = { marks: g.marks.map(m => m.k) };
+    } else if (kind === 'hidden') {
+      const d = g.deductions(v).find(d => d.why.kind === 'pond');
+      if (!d) return;
+      this.glow = { tgt: [d.i], src: d.why.src };
+    } else if (kind === 'pond') {
       this.glow = { pond: g.q.rows.flatMap((row, r) => [...row].map((x, c) => x === 'P' ? r * g.C + c : -1)).filter(x => x >= 0) };
     } else {
       const want = { line: 'orth', diag: 'diag', bocchi: 'bocchi' }[kind];
@@ -645,18 +732,31 @@ const Game = {
       cell.classList.toggle('wrong', !!(gl.wrong && gl.wrong.includes(i)));
       cell.classList.toggle('gsrc', !!(gl.src && gl.src.includes(i)) && !red && !blue);
       cell.classList.toggle('gtgt', !!(gl.tgt && gl.tgt.includes(i)));
+      cell.classList.toggle('pond', v[i] === 3);   // 見つけた隠れた池
+      cell.classList.toggle('found', v[i] === 3);
       const face = this.cleared ? 'happy' : red ? 'angry' : blue ? 'sad' : (this.winkTm[i] > now ? 'wink' : 'normal');
       setCat(cell, v[i], face);
     });
     if (gl.pond) this.board.cells.forEach((cell, i) => cell && cell.classList.toggle('gpond', gl.pond.includes(i)));
     else this.board.cells.forEach(cell => cell && cell.classList.remove('gpond'));
+    (this.board.marks || []).forEach((m, k) => {
+      m.classList.toggle('bad', vio.markBad.has(k));
+      m.classList.toggle('glow', !!(gl.marks && gl.marks.includes(k)) || gl.mark === k);
+    });
+    // 隠れた池：あと何こ
+    if (g.hidden) {
+      const left = g.pondsLeft(v);
+      $('#palPn').textContent = left >= 0 ? `あと${left}` : '多すぎ';
+      $('#palP').classList.toggle('over', left < 0);
+    }
     // メッセージ
     const box = $('#gMsg');
     if (this.cleared) box.innerHTML = '<span class="line red" style="font-size:24px">できた！</span>';
     else if (this.msg) {
       box.innerHTML = `<div class="hachi"><img src="${IMG}${this.msg.hachi}.png" alt=""><div class="bubble">${this.msg.lines.map(l => `<div>${l}</div>`).join('')}` +
         (this.msg.why ? '<button class="why-btn">どうして？</button>' : '') + '</div></div>';
-    } else if (vio.red.size) box.innerHTML = '<span class="line red">シャーッ！ 赤いマスで3匹並んでるよ</span>';
+    } else if (vio.markBad.size && !vio.tri) box.innerHTML = '<span class="line red">シャーッ！ ハートは同じ色、稲妻はちがう色</span>';
+    else if (vio.red.size) box.innerHTML = '<span class="line red">シャーッ！ 赤いマスで3匹並んでるよ</span>';
     else if (vio.blue.size) {
       const cols = new Set([...vio.blue].map(i => v[i]));
       const who = cols.size === 1 ? ([...cols][0] === 1 ? '白猫' : '黒猫') : '同じ色の猫';
@@ -672,6 +772,7 @@ const Game = {
     if (!g.cells.every(i => v[i])) return;
     const vio = g.violations(v);
     if (vio.red.size || vio.blue.size) return;
+    if (g.hidden && g.pondsLeft(v) !== 0) return; // 隠れた池をぜんぶ見つけたら
     this.cleared = true;
     const t = this.elapsed();
     this.st.final = t;
@@ -697,8 +798,18 @@ const Game = {
 };
 function hintLines(d) {
   const c = d.col === 1 ? '白' : '黒', o = d.col === 1 ? '黒' : '白';
-  if (!d.why) return [`ここは<b>${c}猫</b>だよ。`];
+  if (!d.why) return [d.col === 3 ? 'ここは<b>隠れた池</b>だよ。' : `ここは<b>${c}猫</b>だよ。`];
   const w = d.why;
+  if (w.kind === 'pond') return ['白猫を置いても黒猫を置いてもダメ。', 'だからここは<b>隠れた池</b>！'];
+  if (w.kind === 'pondcount') return ['池にできるマスは、もうここだけ。', '残りの隠れた池と同じ数だから<b>池</b>！'];
+  const lines = hintLines2(d, c, o);
+  if (d.nopond) lines.push('池にすると、となりの猫がひとりぼっち。');
+  return lines;
+}
+function hintLines2(d, c, o) {
+  const w = d.why;
+  if (w.kind === 'mark' && w.sub === 'heart') return ['ハートでつながったマスは同じ色。', `となりが${c}猫だから<b>${c}猫</b>！`];
+  if (w.kind === 'mark') return ['稲妻でつながったマスはちがう色。', `となりが${o}猫だから<b>${c}猫</b>！`];
   if (w.kind === 'orth' && w.sub === 'pair') return [`${o}猫が2匹並んでるよ。`, `${o}猫だとケンカだから<b>${c}猫</b>！`];
   if (w.kind === 'orth') return [`${o}猫と${o}猫のあいだ。`, `${o}猫だと3匹並ぶから<b>${c}猫</b>！`];
   if (w.kind === 'diag') return ['ナナメも見て。', `${o}猫がナナメに並んでるから<b>${c}猫</b>！`];
@@ -714,7 +825,7 @@ $('#gMsg').addEventListener('click', (e) => {
   const r = rec(Game.q.id), w = Game.msg.why;
   r.whys = (r.whys || 0) + 1;
   if (r.hintKinds.length) r.hintKinds[r.hintKinds.length - 1] += '(理由)';
-  Game.glow = { tgt: (Game.glow && Game.glow.tgt) || [], src: w.src };
+  Game.glow = { tgt: (Game.glow && Game.glow.tgt) || [], src: w.src, mark: w.mark };
   Game.msg = { hachi: Game.msg.hachi, lines: w.lines };
   save(); Game.render();
 });
@@ -743,6 +854,7 @@ function showClear(G) {
     const cell = b.cells[r * row.length + c];
     if (cell && vals[ch]) setCat(cell, vals[ch], Math.random() < 0.12 ? 'wink' : 'happy');
   }));
+  addMarks(b, q.marks, q.sol[0].length);
   $('#cBoard').innerHTML = ''; $('#cBoard').appendChild(b.el);
   $('#cNext').textContent = G.idx + 1 < P.length ? 'つぎへ' : 'おわり';
   show('clear');
@@ -810,13 +922,13 @@ function buildLog() {
     if (r.cleared) t = `クリア ${sec(r.time)}`;
     else t = `とちゅう ${sec(Math.round((pl && pl.start != null ? pl.tc - pl.start : 0) / 1000))}`;
     out.push(`■第${k + 1}問 ${size} ${t}${r.cleared && r.nomiss ? ' ノーミス' : ''}`);
-    out.push(`  ヒント${r.hints} 違反${r.viols}(並び${r.red}/ぼっち${r.blue}) 戻す${r.undos} 最初から${r.restarts}` +
+    out.push(`  ヒント${r.hints} 違反${r.viols}(並び${r.red}/ぼっち${r.blue}${r.mk ? '/印' + r.mk : ''}) 戻す${r.undos} 最初から${r.restarts}` +
       (r.firstWait != null && r.firstWait >= 10 ? ` 最初の一手まで${r.firstWait}秒` : '') +
       (r.tutSec ? ` 案内${r.tutSec}秒` : '') + (r.rules ? ` ？${r.rules}回` : ''));
     if (r.hintKinds.length) out.push(`  ヒント内容: ${r.hintKinds.join('、')}`);
     r.stalls.forEach(s => out.push(`  止まった: ${sec(s.at)}から${s.gap}秒 (${s.filled}/${s.total}マス) → ${s.next}  盤面 ${s.board}`));
   });
-  out.push('', '盤面の見方: W=白 B=黒 P=池 .=空き（行を/で区切り）');
+  out.push('', '盤面の見方: W=白 B=黒 P=池 p=見つけた隠れた池 .=空き（行を/で区切り）');
   return out.join('\n');
 }
 

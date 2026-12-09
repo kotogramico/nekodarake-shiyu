@@ -363,15 +363,23 @@ def main():
     for k, q in enumerate(out):
         q['id'] = k + 1
 
+    # 追加問題（ハートと稲妻・隠れた池）：make_extra.py が作った extra.json を後ろにつなげる
+    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.json')
+    if os.path.exists(extra):
+        for q in json.load(open(extra, encoding='utf-8')):
+            q['id'] = len(out) + 1
+            out.append(q)
+
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'puzzles.json')
     for q in out:
-        m = q['m']; m['score'] = round(2 * m['onepath'] + 2 * m['bocchi'] + 0.5 * m['diag'] + 0.1 * m['steps'], 1)
+        m = q['m']
+        if 'score' not in m:
+            m['score'] = round(2 * m['onepath'] + 2 * m['bocchi'] + 0.5 * m['diag'] + 0.1 * m['steps'], 1)
     with open(path, 'w') as f:
         json.dump(out, f, ensure_ascii=False, indent=0)
     with open(path.replace('.json', '.js'), 'w') as f:
         f.write('window.PUZZLES = ' + json.dumps(out, ensure_ascii=False) + ';\n')
     for q in out:
-        q['m']['score'] = round(2 * q['m']['onepath'] + 2 * q['m']['bocchi'] + 0.5 * q['m']['diag'] + 0.1 * q['m']['steps'], 1)
         print(q['id'], q['stage'], q['tut'], q['m'])
         print('   ', ' '.join(q['rows']))
 

@@ -1,0 +1,322 @@
+[
+{
+"stage": "ハート稲妻",
+"tut": "marks",
+"rows": [
+"....",
+"....",
+"....",
+"..W."
+],
+"sol": [
+"WWBB",
+"BBWW",
+"WWBB",
+"BBWW"
+],
+"m": {
+"steps": 15,
+"diag": 6,
+"bocchi": 1,
+"onepath": 1,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"givens": 1,
+"empty": 15,
+"ponds": 0,
+"marks": 4,
+"hearts": 1,
+"starts": 0,
+"score": 8.5
+},
+"marks": [
+[
+2,
+2,
+3,
+2,
+"L"
+],
+[
+2,
+1,
+2,
+2,
+"L"
+],
+[
+3,
+2,
+3,
+3,
+"H"
+],
+[
+1,
+1,
+2,
+1,
+"L"
+]
+],
+"n": 4
+},
+{
+"stage": "ハート稲妻",
+"tut": null,
+"rows": [
+".....",
+".....",
+"..P..",
+".....",
+"B...."
+],
+"sol": [
+"BBWBW",
+"WWBBW",
+"BWPWB",
+"WBBWB",
+"BBWBW"
+],
+"m": {
+"steps": 23,
+"diag": 3,
+"bocchi": 0,
+"onepath": 3,
+"first": "mark",
+"mark": 8,
+"pond": 0,
+"pondcount": 0,
+"givens": 1,
+"empty": 23,
+"ponds": 1,
+"marks": 8,
+"hearts": 5,
+"starts": 0,
+"score": 9.8
+},
+"marks": [
+[
+3,
+0,
+4,
+0,
+"L"
+],
+[
+4,
+0,
+4,
+1,
+"H"
+],
+[
+3,
+0,
+3,
+1,
+"L"
+],
+[
+0,
+2,
+1,
+2,
+"L"
+],
+[
+3,
+1,
+3,
+2,
+"H"
+],
+[
+2,
+4,
+3,
+4,
+"H"
+],
+[
+0,
+0,
+0,
+1,
+"H"
+],
+[
+0,
+4,
+1,
+4,
+"H"
+]
+],
+"n": 5
+},
+{
+"stage": "ハート稲妻",
+"tut": null,
+"rows": [
+".....",
+"P....",
+"...BP",
+".....",
+"....."
+],
+"sol": [
+"BWWBB",
+"PBBWW",
+"BWWBP",
+"WBBWW",
+"BWWBB"
+],
+"m": {
+"steps": 22,
+"diag": 10,
+"bocchi": 0,
+"onepath": 2,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"givens": 1,
+"empty": 22,
+"ponds": 2,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 11.2
+},
+"marks": [
+[
+2,
+3,
+3,
+3,
+"L"
+],
+[
+2,
+2,
+2,
+3,
+"L"
+],
+[
+2,
+1,
+2,
+2,
+"H"
+]
+],
+"n": 5
+},
+{
+"stage": "隠れた池",
+"tut": "hidden",
+"rows": [
+"BB.P",
+".BWB",
+"..W.",
+"B.B."
+],
+"sol": [
+"BBPP",
+"WBWB",
+"BWWB",
+"BWBW"
+],
+"m": {
+"steps": 7,
+"diag": 0,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"givens": 8,
+"empty": 7,
+"ponds": 1,
+"hidden": 1,
+"score": 5.7
+},
+"hidden": 1,
+"n": 4
+},
+{
+"stage": "隠れた池",
+"tut": null,
+"rows": [
+"BWW.B",
+"W.BW.",
+"WPW..",
+".BBW.",
+"BWW.B"
+],
+"sol": [
+"BWWBB",
+"WBBWW",
+"WPWBB",
+"PBBWW",
+"BWWBB"
+],
+"m": {
+"steps": 8,
+"diag": 3,
+"bocchi": 0,
+"onepath": 1,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"givens": 16,
+"empty": 8,
+"ponds": 1,
+"hidden": 1,
+"score": 5.3
+},
+"hidden": 1,
+"n": 5
+},
+{
+"stage": "隠れた池",
+"tut": null,
+"rows": [
+"BWBPB",
+"BB..W",
+"W.WB.",
+"B.BW.",
+".W.WB"
+],
+"sol": [
+"BWBPB",
+"BBWBW",
+"WPWBW",
+"BWBWB",
+"BWPWB"
+],
+"m": {
+"steps": 8,
+"diag": 1,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 1,
+"givens": 16,
+"empty": 8,
+"ponds": 1,
+"hidden": 2,
+"score": 8.3
+},
+"hidden": 2,
+"n": 5
+}
+]

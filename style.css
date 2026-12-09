@@ -196,3 +196,21 @@ img{-webkit-user-drag:none}
 #iris .hole{position:absolute; left:50%; top:50%; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%);
   box-shadow:0 0 0 300vmax #4A3326}
 #iris .hole::after{content:''; position:absolute; inset:-7px; border-radius:50%; border:2.5px dashed rgba(247,241,230,.75)}
+
+/* ---- ハートと稲妻・隠れた池 ---- */
+.mk{position:absolute; z-index:3; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(74,51,38,.35))}
+.mk svg{width:100%; height:100%; display:block}
+.mk.bad{animation:shake .32s linear infinite}
+.mk.bad::before{content:''; position:absolute; inset:-5px; border-radius:50%; background:rgba(226,82,60,.55); z-index:-1}
+.mk.glow::before{content:''; position:absolute; inset:-5px; border-radius:50%; background:rgba(251,229,156,.95); z-index:-1; animation:pulse 1s ease-in-out infinite}
+.cell.found{box-shadow:inset 0 0 0 2px rgba(62,127,181,.55)}
+.pal[hidden]{display:none}
+.pal-p .pond-ic{width:30px; height:24px; border-radius:7px; background:var(--pond); position:relative}
+.pal-p .pond-ic::after{content:''; position:absolute; left:22%; right:22%; top:42%; height:12%; border-radius:4px; background:rgba(255,255,255,.7)}
+.pal-p small{font-size:12px}
+.pal-p.over small{color:var(--accent)}
+.mk-pair{display:flex; align-items:center; justify-content:center; gap:2px}
+.mk-demo{width:22px; height:22px; margin:0 -9px; position:relative; z-index:2}
+.mk-demo svg{width:100%; height:100%}
+.mk-pair.sm svg{width:20px; height:20px}
+.mk-pair.sm{width:48px}
