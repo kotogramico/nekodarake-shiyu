@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-9';
+const VERSION = 'trial-10';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -596,7 +596,7 @@ const Game = {
     let pick = null;
     if (ds.length) {
       const rank = { orth: 0, bocchi: 1, diag: 2 };
-      let best = -1;
+      let best = -Infinity; // 残りがナナメ・ぼっちだけで決まる場面でも必ず1つ選ぶ
       for (const d of ds) {
         const v2 = v.slice(); v2[d.i] = d.col;
         const score = g.deductions(v2, known).length * 10 - rank[d.why.kind];
