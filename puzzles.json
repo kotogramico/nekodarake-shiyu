@@ -1022,5 +1022,8057 @@
 "hidden": 2,
 "n": 5,
 "id": 28
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"..B.B.",
+".B.B..",
+"..W..B",
+".W....",
+"B...B.",
+"WB..PP"
+],
+"sol": [
+"BWBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWBW",
+"WBWBPP"
+],
+"m": {
+"steps": 23,
+"diag": 7,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 11,
+"empty": 23,
+"ponds": 2,
+"score": 9.8
+},
+"n": 6,
+"id": 29
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"B.....",
+"P.W...",
+"..W...",
+"B.....",
+"......",
+"..P..."
+],
+"sol": [
+"BWBWBW",
+"PBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWBW",
+"WBPBWB"
+],
+"m": {
+"steps": 30,
+"diag": 13,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 30,
+"ponds": 2,
+"score": 15.5
+},
+"n": 6,
+"id": 30
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".BBPBB",
+"BW.PPB",
+".WB.W.",
+"BB.WBB",
+"WW.B.W",
+"BB..BB"
+],
+"sol": [
+"WBBPBB",
+"BWWPPB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB"
+],
+"m": {
+"steps": 10,
+"diag": 0,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 23,
+"empty": 10,
+"ponds": 3,
+"score": 3.0
+},
+"n": 6,
+"id": 31
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".W.BWW",
+"B...B.",
+".W...W",
+"B....B",
+"..BBWW",
+"..WPB."
+],
+"sol": [
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWPBB"
+],
+"m": {
+"steps": 19,
+"diag": 5,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 16,
+"empty": 19,
+"ponds": 1,
+"score": 8.4
+},
+"n": 6,
+"id": 32
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"......",
+"....P.",
+"..WPPB",
+"......",
+"WB.B.."
+],
+"sol": [
+"WBBWWB",
+"BWWBBW",
+"WBBWPW",
+"BWWPPB",
+"WBBWWB",
+"WBWBBW"
+],
+"m": {
+"steps": 28,
+"diag": 10,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 28,
+"ponds": 3,
+"score": 9.8
+},
+"n": 6,
+"id": 33
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".W..PW",
+".....W",
+".BW.P.",
+"BW.W..",
+"BW..B.",
+"WB.BW."
+],
+"sol": [
+"BWBWPW",
+"WBWBWW",
+"WBWBPB",
+"BWBWBW",
+"BWBWBW",
+"WBWBWB"
+],
+"m": {
+"steps": 19,
+"diag": 9,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 19,
+"ponds": 2,
+"score": 10.4
+},
+"n": 6,
+"id": 34
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"...W..",
+".WW..W",
+"....WB",
+"P...B.",
+"....W.",
+"B....W"
+],
+"sol": [
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"PWWBBW",
+"WBBWWB",
+"BWWBBW"
+],
+"m": {
+"steps": 25,
+"diag": 11,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 25,
+"ponds": 1,
+"score": 12.0
+},
+"n": 6,
+"id": 35
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"B..P..",
+"...W..",
+".BW...",
+".B.B..",
+"BW....",
+"..B.BW"
+],
+"sol": [
+"BWBPBW",
+"BWBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWBW"
+],
+"m": {
+"steps": 24,
+"diag": 9,
+"bocchi": 3,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 11,
+"empty": 24,
+"ponds": 1,
+"score": 14.9
+},
+"n": 6,
+"id": 36
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".B...B",
+".P..W.",
+"B.....",
+".W.B..",
+"..W...",
+"W....."
+],
+"sol": [
+"WBWWBB",
+"WPBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW"
+],
+"m": {
+"steps": 27,
+"diag": 12,
+"bocchi": 2,
+"onepath": 4,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 27,
+"ponds": 1,
+"score": 20.7
+},
+"n": 6,
+"id": 37
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"P....",
+"..B.B",
+"..B..",
+"...P.",
+"....."
+],
+"sol": [
+"PBWBW",
+"BWBWB",
+"BWBWB",
+"WBWPW",
+"WBWBB"
+],
+"m": {
+"steps": 20,
+"diag": 8,
+"bocchi": 1,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 3,
+"empty": 20,
+"ponds": 2,
+"score": 14.0
+},
+"n": 5,
+"id": 38
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"W.P.W",
+"B..P.",
+"PW.W.",
+"...B.",
+"....W"
+],
+"sol": [
+"WBPWW",
+"BWBPB",
+"PWBWB",
+"WBWBW",
+"WBWBW"
+],
+"m": {
+"steps": 15,
+"diag": 6,
+"bocchi": 3,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 15,
+"ponds": 3,
+"score": 18.5
+},
+"n": 5,
+"id": 39
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"BW..W",
+".PWP.",
+"...P.",
+"....B",
+"..BB."
+],
+"sol": [
+"BWBBW",
+"BPWPW",
+"WWBPB",
+"BBWWB",
+"WWBBW"
+],
+"m": {
+"steps": 15,
+"diag": 3,
+"bocchi": 5,
+"onepath": 10,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 15,
+"ponds": 3,
+"score": 33.0
+},
+"n": 5,
+"id": 40
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"WBW..W",
+"..BWBP",
+"..B.BW",
+"WBWBWB",
+"WB.BWB",
+"...WP."
+],
+"sol": [
+"WBWBWW",
+"BWBWBP",
+"BWBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWPW"
+],
+"m": {
+"steps": 12,
+"diag": 1,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 22,
+"empty": 12,
+"ponds": 2,
+"score": 3.7
+},
+"n": 6,
+"id": 41
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".W..BW",
+"..B...",
+".W....",
+"...W..",
+"BW.B..",
+".BB.PB"
+],
+"sol": [
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWPB"
+],
+"m": {
+"steps": 23,
+"diag": 6,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 12,
+"empty": 23,
+"ponds": 1,
+"score": 7.3
+},
+"n": 6,
+"id": 42
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"BWWBB.",
+"WB.W.B",
+".WWB..",
+"WB...B",
+"B....W",
+"BPP.WB"
+],
+"sol": [
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"BPPWWB"
+],
+"m": {
+"steps": 14,
+"diag": 5,
+"bocchi": 2,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 20,
+"empty": 14,
+"ponds": 2,
+"score": 9.9
+},
+"n": 6,
+"id": 43
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"....BB",
+"W.PB..",
+".B...B",
+"P.BBWW",
+"..W...",
+"W....."
+],
+"sol": [
+"BBWWBB",
+"WWPBWW",
+"BBWWBB",
+"PWBBWW",
+"BBWWBB",
+"WWBBWW"
+],
+"m": {
+"steps": 22,
+"diag": 8,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 12,
+"empty": 22,
+"ponds": 2,
+"score": 10.2
+},
+"n": 6,
+"id": 44
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"W.B...",
+"BBWW.B",
+".W..WW",
+"...WBB",
+"......",
+"..P.B."
+],
+"sol": [
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBPWBB"
+],
+"m": {
+"steps": 21,
+"diag": 12,
+"bocchi": 2,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 14,
+"empty": 21,
+"ponds": 1,
+"score": 14.1
+},
+"n": 6,
+"id": 45
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".WB..",
+".BW..",
+"....W",
+"BWP..",
+"...PW"
+],
+"sol": [
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"BWPWB",
+"WBBPW"
+],
+"m": {
+"steps": 15,
+"diag": 6,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 15,
+"ponds": 2,
+"score": 10.5
+},
+"n": 5,
+"id": 46
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"W...B",
+"...PP",
+"P....",
+".BW.W",
+"..W.."
+],
+"sol": [
+"WBWBB",
+"BWBPP",
+"PWBWB",
+"WBWBW",
+"WBWBW"
+],
+"m": {
+"steps": 16,
+"diag": 7,
+"bocchi": 2,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 16,
+"ponds": 3,
+"score": 13.1
+},
+"n": 5,
+"id": 47
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"...B.",
+"P....",
+"...B.",
+"P...B",
+"P.B.."
+],
+"sol": [
+"WWBBW",
+"PBWWB",
+"WWBBW",
+"PBWWB",
+"PWBBW"
+],
+"m": {
+"steps": 18,
+"diag": 7,
+"bocchi": 0,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 18,
+"ponds": 3,
+"score": 13.3
+},
+"n": 5,
+"id": 48
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".BP...",
+"......",
+".P....",
+"....BB",
+"..P...",
+"....B."
+],
+"sol": [
+"WBPBWW",
+"WBWWBB",
+"BPBBWW",
+"BBWWBB",
+"WWPBWW",
+"BBWWBB"
+],
+"m": {
+"steps": 29,
+"diag": 12,
+"bocchi": 2,
+"onepath": 6,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 29,
+"ponds": 3,
+"score": 24.9
+},
+"n": 6,
+"id": 49
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"...B.",
+"...P.",
+"...W.",
+".BW..",
+".PP.W"
+],
+"sol": [
+"WBWBB",
+"BWBPB",
+"BWBWW",
+"WBWWB",
+"WPPBW"
+],
+"m": {
+"steps": 17,
+"diag": 5,
+"bocchi": 4,
+"onepath": 9,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 17,
+"ponds": 3,
+"score": 30.2
+},
+"n": 5,
+"id": 50
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"WWBBWW.",
+"PBWWBB.",
+".WB.W..",
+"...W.BW",
+"WWB.WWB",
+"BB.W.BP",
+".W.PWW."
+],
+"sol": [
+"WWBBWWB",
+"PBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBP",
+"WWBPWWB"
+],
+"m": {
+"steps": 16,
+"diag": 2,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 30,
+"empty": 16,
+"ponds": 3,
+"score": 4.6
+},
+"n": 7,
+"id": 51
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"BWBWB.P",
+"BW....B",
+"WBWB...",
+"...BWBP",
+"BW.WB..",
+".WBWBW.",
+"P.WB..."
+],
+"sol": [
+"BWBWBWP",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBP",
+"BWBWBWB",
+"BWBWBWB",
+"PBWBWBW"
+],
+"m": {
+"steps": 20,
+"diag": 7,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 26,
+"empty": 20,
+"ponds": 3,
+"score": 9.5
+},
+"n": 7,
+"id": 52
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+".W..BWW",
+"..B.WBP",
+"..W.BWW",
+".BB....",
+"..WB.W.",
+"W......",
+"B.....P"
+],
+"sol": [
+"BWWBBWW",
+"WBBWWBP",
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWP"
+],
+"m": {
+"steps": 29,
+"diag": 14,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 18,
+"empty": 29,
+"ponds": 2,
+"score": 13.9
+},
+"n": 7,
+"id": 53
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"BBW.PW",
+"...W..",
+"...P.W",
+".BBW..",
+"...B.W",
+"P....B"
+],
+"sol": [
+"BBWBPW",
+"WBBWWB",
+"BWWPBW",
+"WBBWWB",
+"BWWBBW",
+"PBBWWB"
+],
+"m": {
+"steps": 21,
+"diag": 8,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 12,
+"empty": 21,
+"ponds": 3,
+"score": 10.1
+},
+"n": 6,
+"id": 54
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".WBW.W",
+"WPWB..",
+".BW..B",
+".B.WBW",
+"..PPB.",
+"BWB.W."
+],
+"sol": [
+"WWBWBW",
+"WPWBWB",
+"BBWBWB",
+"WBBWBW",
+"BWPPBW",
+"BWBBWB"
+],
+"m": {
+"steps": 14,
+"diag": 3,
+"bocchi": 3,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 19,
+"empty": 14,
+"ponds": 3,
+"score": 12.9
+},
+"n": 6,
+"id": 55
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".BP...",
+".W...W",
+"......",
+"..W..B",
+"..W..B",
+"BW...W"
+],
+"sol": [
+"WBPBWB",
+"BWBWBW",
+"BWBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW"
+],
+"m": {
+"steps": 25,
+"diag": 8,
+"bocchi": 0,
+"onepath": 5,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 25,
+"ponds": 1,
+"score": 16.5
+},
+"n": 6,
+"id": 56
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"...W..",
+".W.B..",
+"B...BB",
+"..B..P",
+"...WBP",
+"..P..W"
+],
+"sol": [
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWP",
+"BBWWBP",
+"WWPBWW"
+],
+"m": {
+"steps": 23,
+"diag": 6,
+"bocchi": 3,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 23,
+"ponds": 3,
+"score": 19.3
+},
+"n": 6,
+"id": 57
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".W..B",
+"..P..",
+".....",
+"PW.B.",
+"....B"
+],
+"sol": [
+"BWWBB",
+"WBPBW",
+"BBWWB",
+"PWBBW",
+"BBWWB"
+],
+"m": {
+"steps": 18,
+"diag": 8,
+"bocchi": 2,
+"onepath": 2,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 18,
+"ponds": 2,
+"score": 13.8
+},
+"n": 5,
+"id": 58
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"WP.....",
+".......",
+"..W....",
+".......",
+"......P",
+"......P",
+"......."
+],
+"sol": [
+"WPWBBWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWP",
+"WBBWWBP",
+"BWWBBWW"
+],
+"m": {
+"steps": 44,
+"diag": 23,
+"bocchi": 2,
+"onepath": 7,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 2,
+"empty": 44,
+"ponds": 3,
+"score": 33.9
+},
+"n": 7,
+"id": 59
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+"...P.",
+"..W..",
+"WP..P",
+"....W"
+],
+"sol": [
+"BWWBB",
+"WBBPW",
+"BWWBW",
+"WPBBP",
+"WWBWW"
+],
+"m": {
+"steps": 19,
+"diag": 6,
+"bocchi": 4,
+"onepath": 14,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 3,
+"empty": 19,
+"ponds": 3,
+"score": 40.9
+},
+"n": 5,
+"id": 60
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"W.BBP.B",
+"BBWWB..",
+".WB.WWB",
+".B..BB.",
+"WWBBW.B",
+"B.W.BBW",
+"WW..WWB"
+],
+"sol": [
+"WWBBPWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB"
+],
+"m": {
+"steps": 15,
+"diag": 2,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 33,
+"empty": 15,
+"ponds": 1,
+"score": 4.5
+},
+"n": 7,
+"id": 61
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"W.WB.PW",
+".......",
+".PBW.W.",
+".W....B",
+"W..BWBW",
+".B..W.W",
+".W...W."
+],
+"sol": [
+"WBWBWPW",
+"WBWBWBW",
+"BPBWBWB",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW",
+"BWBWBWB"
+],
+"m": {
+"steps": 28,
+"diag": 5,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 19,
+"empty": 28,
+"ponds": 2,
+"score": 9.3
+},
+"n": 7,
+"id": 62
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"BW.P..B",
+"WBB..B.",
+"....P..",
+"W.BWW..",
+"B...B..",
+"W...W.B",
+"..WPB.W"
+],
+"sol": [
+"BWWPBWB",
+"WBBWWBB",
+"BWWBPWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB",
+"BWWPBWW"
+],
+"m": {
+"steps": 27,
+"diag": 10,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 19,
+"empty": 27,
+"ponds": 3,
+"score": 13.7
+},
+"n": 7,
+"id": 63
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"B..B..",
+".WP.B.",
+"..B.P.",
+".W.BB.",
+"W.BW.B"
+],
+"sol": [
+"WBWWBB",
+"BWBBWW",
+"BWPWBB",
+"WBBWPW",
+"BWWBBW",
+"WBBWWB"
+],
+"m": {
+"steps": 22,
+"diag": 8,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 12,
+"empty": 22,
+"ponds": 2,
+"score": 10.2
+},
+"n": 6,
+"id": 64
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"BBWW.",
+".W...",
+"BB...",
+"WW...",
+"....P"
+],
+"sol": [
+"BBWWB",
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"BBWWP"
+],
+"m": {
+"steps": 15,
+"diag": 5,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 9,
+"empty": 15,
+"ponds": 1,
+"score": 8.0
+},
+"n": 5,
+"id": 65
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"....P.W",
+".B...B.",
+"......B",
+"BB..BPP",
+"W....W.",
+"B.W....",
+"....W.."
+],
+"sol": [
+"WWBBPWW",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBPP",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB"
+],
+"m": {
+"steps": 34,
+"diag": 14,
+"bocchi": 2,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 12,
+"empty": 34,
+"ponds": 3,
+"score": 20.4
+},
+"n": 7,
+"id": 66
+},
+{
+"stage": "かさね",
+"tut": "shape",
+"rows": [
+"######.W",
+".....#WW",
+"B...P#..",
+".W..W#B.",
+"B....#..",
+"###..WB#",
+"###....#"
+],
+"sol": [
+"######WW",
+"WWBBW#WW",
+"BBWWP#BB",
+"WWBBW#BB",
+"BBWWB#WW",
+"###BWWB#",
+"###WBBW#"
+],
+"m": {
+"steps": 27,
+"diag": 10,
+"bocchi": 3,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 27,
+"ponds": 1,
+"score": 21.7
+},
+"n": 8,
+"id": 67
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"W..WP",
+"PWW..",
+"..B..",
+"...P.",
+"..B.."
+],
+"sol": [
+"WBBWP",
+"PWWBB",
+"WBBWW",
+"BWWPB",
+"WBBWB"
+],
+"m": {
+"steps": 16,
+"diag": 8,
+"bocchi": 1,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 16,
+"ponds": 3,
+"score": 13.6
+},
+"n": 5,
+"id": 68
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".B..W",
+"P..BP",
+"W....",
+"BW...",
+"...WW"
+],
+"sol": [
+"WBBWW",
+"PWWBP",
+"WBBWW",
+"BWWBB",
+"WBBWW"
+],
+"m": {
+"steps": 15,
+"diag": 4,
+"bocchi": 2,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 15,
+"ponds": 2,
+"score": 15.5
+},
+"n": 5,
+"id": 69
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"W..BB",
+"...W.",
+".P...",
+"BP...",
+"P...W"
+],
+"sol": [
+"WBWBB",
+"WBBWW",
+"BPWWB",
+"BPBBW",
+"PWWBW"
+],
+"m": {
+"steps": 16,
+"diag": 5,
+"bocchi": 1,
+"onepath": 8,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 16,
+"ponds": 3,
+"score": 22.1
+},
+"n": 5,
+"id": 70
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+".BWBWBW",
+"WB.B.BW",
+"BWBWB..",
+".W..BWP",
+"W.W.WBW",
+"PBWBWBP",
+"W.....B"
+],
+"sol": [
+"WBWBWBW",
+"WBWBWBW",
+"BWBWBWB",
+"BWBWBWP",
+"WBWBWBW",
+"PBWBWBP",
+"WWBWBWB"
+],
+"m": {
+"steps": 15,
+"diag": 2,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 31,
+"empty": 15,
+"ponds": 3,
+"score": 4.5
+},
+"n": 7,
+"id": 71
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"BB....W",
+"W..P..P",
+"...WBB.",
+"WWB..W.",
+"B.W....",
+"WW.BWW.",
+".B.W..."
+],
+"sol": [
+"BBWWBBW",
+"WWBPWWP",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW"
+],
+"m": {
+"steps": 27,
+"diag": 6,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 20,
+"empty": 27,
+"ponds": 2,
+"score": 9.7
+},
+"n": 7,
+"id": 72
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"P.BBW",
+".BW.B",
+"WWBB.",
+"BB..B",
+".WB.."
+],
+"sol": [
+"PWBBW",
+"BBWWB",
+"WWBBW",
+"BBWWB",
+"WWBBW"
+],
+"m": {
+"steps": 9,
+"diag": 4,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 9,
+"ponds": 1,
+"score": 6.9
+},
+"n": 5,
+"id": 73
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"BW..B..",
+".WBWB.W",
+"P..BWPW",
+"WB...BB",
+"...WB..",
+".WBWP..",
+"WB.BB.B"
+],
+"sol": [
+"BWBWBWB",
+"BWBWBBW",
+"PBWBWPW",
+"WBWBWBB",
+"BWBWBBW",
+"BWBWPWB",
+"WBWBBWB"
+],
+"m": {
+"steps": 21,
+"diag": 4,
+"bocchi": 3,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 25,
+"empty": 21,
+"ponds": 3,
+"score": 14.1
+},
+"n": 7,
+"id": 74
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"WB...",
+"PWW.B",
+"W...W",
+"....P",
+"P.BWW"
+],
+"sol": [
+"WBBWW",
+"PWWBB",
+"WBBWW",
+"BWWBP",
+"PBBWW"
+],
+"m": {
+"steps": 12,
+"diag": 6,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 12,
+"ponds": 3,
+"score": 8.2
+},
+"n": 5,
+"id": 75
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"P..BB.",
+"W.....",
+"..W...",
+".B....",
+"......",
+"......"
+],
+"sol": [
+"PWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB"
+],
+"m": {
+"steps": 30,
+"diag": 11,
+"bocchi": 0,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 30,
+"ponds": 1,
+"score": 16.5
+},
+"n": 6,
+"id": 76
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"BB.WB",
+".....",
+"...PP",
+".B..B",
+"BB.B."
+],
+"sol": [
+"BBWWB",
+"WBBWB",
+"BWWPP",
+"WBBWB",
+"BBWBB"
+],
+"m": {
+"steps": 14,
+"diag": 4,
+"bocchi": 1,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 9,
+"empty": 14,
+"ponds": 2,
+"score": 13.4
+},
+"n": 5,
+"id": 77
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"PB.B",
+"...W",
+"BP##",
+"B.##",
+"..##",
+"..B.",
+"W..."
+],
+"sol": [
+"PBWB",
+"WWBW",
+"BP##",
+"BB##",
+"WW##",
+"BWBW",
+"WBBW"
+],
+"m": {
+"steps": 13,
+"diag": 2,
+"bocchi": 2,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 13,
+"ponds": 2,
+"score": 12.3
+},
+"n": 7,
+"id": 78
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"P...B",
+"W...W",
+".....",
+"...WB",
+"....B"
+],
+"sol": [
+"PWBWB",
+"WBWBW",
+"WBWBW",
+"BWBWB",
+"BWBWB"
+],
+"m": {
+"steps": 18,
+"diag": 5,
+"bocchi": 0,
+"onepath": 7,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 18,
+"ponds": 1,
+"score": 18.3
+},
+"n": 5,
+"id": 79
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+"W....",
+"..PW.",
+".B.WB"
+],
+"sol": [
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"BWPWB",
+"WBBWB"
+],
+"m": {
+"steps": 19,
+"diag": 5,
+"bocchi": 3,
+"onepath": 9,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 19,
+"ponds": 1,
+"score": 28.4
+},
+"n": 5,
+"id": 80
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"BWWBB.W",
+"WBB.W.B",
+"BW...W.",
+"..BW.B.",
+"B...BWW",
+"WB.WW.B",
+"WPW.BWW"
+],
+"sol": [
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB",
+"WPWBBWW"
+],
+"m": {
+"steps": 17,
+"diag": 4,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 31,
+"empty": 17,
+"ponds": 1,
+"score": 5.7
+},
+"n": 7,
+"id": 81
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+".WPWBWB",
+"BW.WB.B",
+"W.W...W",
+".B..WB.",
+"B..W...",
+"B...BW.",
+"..WBW.."
+],
+"sol": [
+"BWPWBWB",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW",
+"BWBWBWB",
+"BWBWBWB",
+"WBWBWBW"
+],
+"m": {
+"steps": 24,
+"diag": 5,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 24,
+"empty": 24,
+"ponds": 1,
+"score": 10.9
+},
+"n": 7,
+"id": 82
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"..B....",
+"B.B.B..",
+"W......",
+".BWBW..",
+"....BP.",
+"B..W.W.",
+"....W.B"
+],
+"sol": [
+"BWBWBWB",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW",
+"BWBWBPB",
+"BWBWBWW",
+"WBWBWBB"
+],
+"m": {
+"steps": 33,
+"diag": 10,
+"bocchi": 2,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 33,
+"ponds": 1,
+"score": 14.3
+},
+"n": 7,
+"id": 83
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"BP..B.",
+"W....B",
+"....B.",
+".B...B",
+"...P..",
+".BB.W."
+],
+"sol": [
+"BPWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWPBW",
+"WBBWWB"
+],
+"m": {
+"steps": 24,
+"diag": 4,
+"bocchi": 2,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 24,
+"ponds": 2,
+"score": 10.4
+},
+"n": 6,
+"id": 84
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"####B..B",
+"####W.BB",
+"..####B.",
+"..B.....",
+"..BB..B."
+],
+"sol": [
+"####BBWB",
+"####WWBB",
+"WW####BW",
+"WBBWBWWB",
+"BWBBWBBW"
+],
+"m": {
+"steps": 18,
+"diag": 4,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 18,
+"ponds": 0,
+"score": 9.8
+},
+"n": 8,
+"id": 85
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"WW....",
+"..PB..",
+"......",
+"...B..",
+"......",
+"......"
+],
+"sol": [
+"WWBWWB",
+"BWPBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW"
+],
+"m": {
+"steps": 31,
+"diag": 12,
+"bocchi": 0,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 31,
+"ponds": 1,
+"score": 15.1
+},
+"n": 6,
+"id": 86
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"W...B.",
+"P..B..",
+"......",
+"......",
+"......",
+"......"
+],
+"sol": [
+"WWBWBW",
+"PBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWBW",
+"WBWBWB"
+],
+"m": {
+"steps": 32,
+"diag": 15,
+"bocchi": 1,
+"onepath": 4,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 3,
+"empty": 32,
+"ponds": 1,
+"score": 20.7
+},
+"n": 6,
+"id": 87
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".WB..",
+"..W..",
+".....",
+".P.W.",
+"....W"
+],
+"sol": [
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"BPWWB",
+"BWBBW"
+],
+"m": {
+"steps": 19,
+"diag": 9,
+"bocchi": 1,
+"onepath": 4,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 19,
+"ponds": 1,
+"score": 16.4
+},
+"n": 5,
+"id": 88
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+".....",
+"P...P",
+"..BB."
+],
+"sol": [
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"PBWWP",
+"WWBBW"
+],
+"m": {
+"steps": 21,
+"diag": 8,
+"bocchi": 1,
+"onepath": 5,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 2,
+"empty": 21,
+"ponds": 2,
+"score": 18.1
+},
+"n": 5,
+"id": 89
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"W....",
+"P....",
+"P.W..",
+"...W.",
+".PB.."
+],
+"sol": [
+"WWBWB",
+"PBWBW",
+"PBWBW",
+"BWBWB",
+"BPBWB"
+],
+"m": {
+"steps": 18,
+"diag": 6,
+"bocchi": 3,
+"onepath": 10,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 18,
+"ponds": 3,
+"score": 30.8
+},
+"n": 5,
+"id": 90
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"B..BPB",
+"WBB.WB",
+".W...W",
+"WBBWWB",
+"BWW..W",
+"PBB.W."
+],
+"sol": [
+"BWWBPB",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"PBBWWB"
+],
+"m": {
+"steps": 11,
+"diag": 2,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 23,
+"empty": 11,
+"ponds": 2,
+"score": 4.1
+},
+"n": 6,
+"id": 91
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"BP..W.##",
+"WBWWB.##",
+"W.##WB##",
+"####B..W",
+"####BWBW"
+],
+"sol": [
+"BPBWWB##",
+"WBWWBW##",
+"WB##WB##",
+"####BBWW",
+"####BWBW"
+],
+"m": {
+"steps": 7,
+"diag": 4,
+"bocchi": 0,
+"onepath": 1,
+"first": "diag",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 16,
+"empty": 7,
+"ponds": 1,
+"score": 4.7
+},
+"n": 8,
+"id": 92
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"BP.B..",
+".BB..P",
+"P..BB.",
+"...W..",
+".WW...",
+"W....."
+],
+"sol": [
+"BPWBBW",
+"WBBWWP",
+"PWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB"
+],
+"m": {
+"steps": 23,
+"diag": 7,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 23,
+"ponds": 3,
+"score": 9.8
+},
+"n": 6,
+"id": 93
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"B.WBBP",
+"..B.PW",
+"..W.B.",
+"W.BWW.",
+".WWB..",
+"W...W."
+],
+"sol": [
+"BWWBBP",
+"WBBWPW",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB"
+],
+"m": {
+"steps": 17,
+"diag": 5,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 17,
+"empty": 17,
+"ponds": 2,
+"score": 10.2
+},
+"n": 6,
+"id": 94
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"......W",
+"......P",
+".B.....",
+"......B",
+"...W...",
+"..WB.B.",
+"......."
+],
+"sol": [
+"BWBWBWW",
+"WBWBWBP",
+"WBWBWBW",
+"BWBWBWB",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW"
+],
+"m": {
+"steps": 41,
+"diag": 24,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 41,
+"ponds": 1,
+"score": 20.1
+},
+"n": 7,
+"id": 95
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"....B.B",
+".....W.",
+"P..B...",
+".......",
+".......",
+"...P...",
+"......."
+],
+"sol": [
+"BWBWBWB",
+"BWBWBWB",
+"PBWBWBW",
+"WBWBWBW",
+"BWBWBWB",
+"BWBPBWB",
+"WBWBWBW"
+],
+"m": {
+"steps": 43,
+"diag": 17,
+"bocchi": 2,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 43,
+"ponds": 2,
+"score": 22.8
+},
+"n": 7,
+"id": 96
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+".W.#####",
+"BW..BB.B",
+".B..BWBW",
+"W.W#####",
+"...#####"
+],
+"sol": [
+"BWB#####",
+"BWBWBBWB",
+"WBWBBWBW",
+"WBW#####",
+"BWB#####"
+],
+"m": {
+"steps": 12,
+"diag": 3,
+"bocchi": 0,
+"onepath": 6,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 13,
+"empty": 12,
+"ponds": 0,
+"score": 14.7
+},
+"n": 8,
+"id": 97
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"W.P...",
+".W....",
+"..B...",
+"..W...",
+"W.P...",
+"W....."
+],
+"sol": [
+"WBPWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBPWWB",
+"WBWBBW"
+],
+"m": {
+"steps": 28,
+"diag": 12,
+"bocchi": 0,
+"onepath": 6,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 28,
+"ponds": 2,
+"score": 20.8
+},
+"n": 6,
+"id": 98
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"#..WW###",
+"BBP....#",
+"...B..B#",
+"###.P#BW",
+"#######."
+],
+"sol": [
+"#BBWW###",
+"BBPWBBW#",
+"WWBBWWB#",
+"###WP#BW",
+"#######W"
+],
+"m": {
+"steps": 13,
+"diag": 4,
+"bocchi": 2,
+"onepath": 5,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 13,
+"ponds": 2,
+"score": 17.3
+},
+"n": 8,
+"id": 99
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"##BW",
+"#...",
+"#.B.",
+"W...",
+"....",
+"..P#",
+"P.B#"
+],
+"sol": [
+"##BW",
+"#WWB",
+"#BBW",
+"WWBB",
+"BBWW",
+"WWP#",
+"PBB#"
+],
+"m": {
+"steps": 15,
+"diag": 6,
+"bocchi": 1,
+"onepath": 11,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 15,
+"ponds": 2,
+"score": 28.5
+},
+"n": 7,
+"id": 100
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"##...",
+"##...",
+"###W.",
+"###..",
+"###..",
+"###..",
+".....",
+"....."
+],
+"sol": [
+"##WWB",
+"##WBW",
+"###WB",
+"###BB",
+"###WW",
+"###WB",
+"WWBBW",
+"WBWBB"
+],
+"m": {
+"steps": 23,
+"diag": 3,
+"bocchi": 0,
+"onepath": 1,
+"first": "mark",
+"mark": 13,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 23,
+"ponds": 0,
+"marks": 13,
+"hearts": 4,
+"starts": 0,
+"score": 5.8
+},
+"marks": [
+[
+2,
+3,
+3,
+3,
+"L"
+],
+[
+2,
+4,
+3,
+4,
+"H"
+],
+[
+1,
+3,
+2,
+3,
+"L"
+],
+[
+3,
+3,
+4,
+3,
+"L"
+],
+[
+4,
+4,
+5,
+4,
+"L"
+],
+[
+1,
+2,
+1,
+3,
+"L"
+],
+[
+6,
+4,
+7,
+4,
+"L"
+],
+[
+5,
+3,
+5,
+4,
+"L"
+],
+[
+0,
+3,
+1,
+3,
+"L"
+],
+[
+6,
+3,
+7,
+3,
+"H"
+],
+[
+6,
+1,
+7,
+1,
+"L"
+],
+[
+6,
+0,
+6,
+1,
+"H"
+],
+[
+6,
+0,
+7,
+0,
+"H"
+]
+],
+"n": 8,
+"id": 101
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"......",
+"......",
+"......",
+"......",
+"....W."
+],
+"sol": [
+"BWBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWBW",
+"WBWBWB"
+],
+"m": {
+"steps": 35,
+"diag": 10,
+"bocchi": 0,
+"onepath": 1,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 35,
+"ponds": 0,
+"marks": 4,
+"hearts": 1,
+"starts": 0,
+"score": 10.5
+},
+"marks": [
+[
+4,
+4,
+5,
+4,
+"L"
+],
+[
+3,
+4,
+4,
+4,
+"H"
+],
+[
+4,
+4,
+4,
+5,
+"L"
+],
+[
+3,
+4,
+3,
+5,
+"L"
+]
+],
+"n": 6,
+"id": 102
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"........",
+"........",
+"..####..",
+"######W.",
+"######.."
+],
+"sol": [
+"WBWWBWWB",
+"WBBWBWBB",
+"BW####BW",
+"######WB",
+"######WW"
+],
+"m": {
+"steps": 23,
+"diag": 2,
+"bocchi": 0,
+"onepath": 2,
+"first": "mark",
+"mark": 15,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 23,
+"ponds": 0,
+"marks": 15,
+"hearts": 7,
+"starts": 0,
+"score": 7.3
+},
+"marks": [
+[
+3,
+6,
+3,
+7,
+"L"
+],
+[
+1,
+4,
+1,
+5,
+"L"
+],
+[
+1,
+3,
+1,
+4,
+"L"
+],
+[
+3,
+6,
+4,
+6,
+"H"
+],
+[
+1,
+5,
+1,
+6,
+"L"
+],
+[
+0,
+6,
+0,
+7,
+"L"
+],
+[
+0,
+4,
+1,
+4,
+"H"
+],
+[
+0,
+7,
+1,
+7,
+"H"
+],
+[
+1,
+2,
+1,
+3,
+"L"
+],
+[
+3,
+7,
+4,
+7,
+"L"
+],
+[
+0,
+5,
+0,
+6,
+"H"
+],
+[
+1,
+1,
+1,
+2,
+"H"
+],
+[
+1,
+1,
+2,
+1,
+"L"
+],
+[
+0,
+2,
+0,
+3,
+"H"
+],
+[
+0,
+0,
+1,
+0,
+"H"
+]
+],
+"n": 8,
+"id": 103
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"......",
+".....B",
+"......",
+"......",
+"......"
+],
+"sol": [
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW"
+],
+"m": {
+"steps": 35,
+"diag": 15,
+"bocchi": 2,
+"onepath": 1,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 35,
+"ponds": 0,
+"marks": 4,
+"hearts": 2,
+"starts": 0,
+"score": 17.0
+},
+"marks": [
+[
+2,
+5,
+3,
+5,
+"L"
+],
+[
+2,
+4,
+2,
+5,
+"H"
+],
+[
+1,
+3,
+2,
+3,
+"L"
+],
+[
+3,
+4,
+3,
+5,
+"H"
+]
+],
+"n": 6,
+"id": 104
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"#####...",
+"#####...",
+"W.####..",
+"........",
+"...P...."
+],
+"sol": [
+"#####BBW",
+"#####WWB",
+"WB####BB",
+"WBBWBWBW",
+"BWWPBWWB"
+],
+"m": {
+"steps": 24,
+"diag": 2,
+"bocchi": 1,
+"onepath": 4,
+"first": "mark",
+"mark": 14,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 1,
+"marks": 14,
+"hearts": 5,
+"starts": 0,
+"score": 13.4
+},
+"marks": [
+[
+2,
+0,
+3,
+0,
+"H"
+],
+[
+4,
+0,
+4,
+1,
+"L"
+],
+[
+4,
+1,
+4,
+2,
+"H"
+],
+[
+2,
+0,
+2,
+1,
+"L"
+],
+[
+3,
+2,
+4,
+2,
+"L"
+],
+[
+3,
+3,
+3,
+4,
+"L"
+],
+[
+3,
+4,
+3,
+5,
+"L"
+],
+[
+3,
+5,
+3,
+6,
+"L"
+],
+[
+2,
+6,
+3,
+6,
+"H"
+],
+[
+4,
+6,
+4,
+7,
+"L"
+],
+[
+4,
+4,
+4,
+5,
+"L"
+],
+[
+2,
+6,
+2,
+7,
+"H"
+],
+[
+1,
+5,
+1,
+6,
+"H"
+],
+[
+0,
+5,
+1,
+5,
+"L"
+]
+],
+"n": 8,
+"id": 105
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"...B.",
+"..P..",
+"....P",
+".....",
+"....."
+],
+"sol": [
+"BWWBW",
+"WBPBW",
+"WBWWP",
+"BWBBW",
+"BWBWW"
+],
+"m": {
+"steps": 22,
+"diag": 6,
+"bocchi": 1,
+"onepath": 3,
+"first": "mark",
+"mark": 7,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 22,
+"ponds": 2,
+"marks": 7,
+"hearts": 4,
+"starts": 0,
+"score": 13.2
+},
+"marks": [
+[
+0,
+2,
+0,
+3,
+"L"
+],
+[
+0,
+3,
+1,
+3,
+"H"
+],
+[
+2,
+3,
+3,
+3,
+"L"
+],
+[
+0,
+3,
+0,
+4,
+"L"
+],
+[
+2,
+2,
+2,
+3,
+"H"
+],
+[
+3,
+0,
+4,
+0,
+"H"
+],
+[
+4,
+3,
+4,
+4,
+"H"
+]
+],
+"n": 5,
+"id": 106
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+"####..",
+"......",
+"......",
+"...P.#",
+"...B.#",
+".....#",
+"....##"
+],
+"sol": [
+"####WW",
+"BWBBWB",
+"BWWBBW",
+"WBBPW#",
+"BWWBB#",
+"WBBWW#",
+"BWWB##"
+],
+"m": {
+"steps": 31,
+"diag": 8,
+"bocchi": 0,
+"onepath": 6,
+"first": "mark",
+"mark": 8,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 31,
+"ponds": 1,
+"marks": 8,
+"hearts": 2,
+"starts": 0,
+"score": 19.1
+},
+"marks": [
+[
+4,
+3,
+5,
+3,
+"L"
+],
+[
+5,
+3,
+6,
+3,
+"L"
+],
+[
+5,
+2,
+5,
+3,
+"L"
+],
+[
+1,
+2,
+1,
+3,
+"H"
+],
+[
+1,
+0,
+1,
+1,
+"L"
+],
+[
+1,
+4,
+1,
+5,
+"L"
+],
+[
+0,
+5,
+1,
+5,
+"L"
+],
+[
+0,
+4,
+0,
+5,
+"H"
+]
+],
+"n": 7,
+"id": 107
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"...B..",
+"......",
+"......",
+"....P.",
+"......",
+"......"
+],
+"sol": [
+"WBWBWB",
+"BWBWBW",
+"BWBWBW",
+"WBWBPB",
+"WBWBWW",
+"BWBWBW"
+],
+"m": {
+"steps": 34,
+"diag": 12,
+"bocchi": 1,
+"onepath": 5,
+"first": "mark",
+"mark": 6,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 34,
+"ponds": 1,
+"marks": 6,
+"hearts": 2,
+"starts": 0,
+"score": 21.4
+},
+"marks": [
+[
+0,
+3,
+0,
+4,
+"L"
+],
+[
+0,
+4,
+0,
+5,
+"L"
+],
+[
+0,
+5,
+1,
+5,
+"L"
+],
+[
+4,
+4,
+4,
+5,
+"H"
+],
+[
+4,
+4,
+5,
+4,
+"L"
+],
+[
+4,
+5,
+5,
+5,
+"H"
+]
+],
+"n": 6,
+"id": 108
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+".....",
+"....B",
+"....."
+],
+"sol": [
+"WBWBW",
+"WBWBW",
+"BWBWB",
+"BWBWB",
+"WBWBW"
+],
+"m": {
+"steps": 24,
+"diag": 8,
+"bocchi": 1,
+"onepath": 6,
+"first": "mark",
+"mark": 2,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 0,
+"marks": 2,
+"hearts": 1,
+"starts": 0,
+"score": 20.4
+},
+"marks": [
+[
+2,
+4,
+3,
+4,
+"H"
+],
+[
+2,
+3,
+2,
+4,
+"L"
+]
+],
+"n": 5,
+"id": 109
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"....B",
+"....P",
+".....",
+".....",
+"....."
+],
+"sol": [
+"BBWWB",
+"WWBBP",
+"BBWWB",
+"WWBBW",
+"BBWWB"
+],
+"m": {
+"steps": 23,
+"diag": 9,
+"bocchi": 2,
+"onepath": 9,
+"first": "mark",
+"mark": 2,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 23,
+"ponds": 1,
+"marks": 2,
+"hearts": 0,
+"starts": 0,
+"score": 28.8
+},
+"marks": [
+[
+0,
+3,
+0,
+4,
+"L"
+],
+[
+1,
+3,
+2,
+3,
+"L"
+]
+],
+"n": 5,
+"id": 110
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"######..",
+"######..",
+"######..",
+"######..",
+"######..",
+".....P..",
+"..B....."
+],
+"sol": [
+"######BB",
+"######BW",
+"######WW",
+"######BB",
+"######WB",
+"WBBWBPBW",
+"BWBBWWBW"
+],
+"m": {
+"steps": 24,
+"diag": 0,
+"bocchi": 0,
+"onepath": 2,
+"first": "mark",
+"mark": 15,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 1,
+"marks": 15,
+"hearts": 7,
+"starts": 0,
+"score": 6.4
+},
+"marks": [
+[
+6,
+2,
+6,
+3,
+"H"
+],
+[
+5,
+2,
+6,
+2,
+"H"
+],
+[
+5,
+1,
+6,
+1,
+"L"
+],
+[
+5,
+0,
+6,
+0,
+"L"
+],
+[
+5,
+4,
+6,
+4,
+"L"
+],
+[
+6,
+4,
+6,
+5,
+"H"
+],
+[
+5,
+6,
+6,
+6,
+"H"
+],
+[
+4,
+6,
+4,
+7,
+"L"
+],
+[
+6,
+6,
+6,
+7,
+"L"
+],
+[
+3,
+6,
+4,
+6,
+"L"
+],
+[
+3,
+6,
+3,
+7,
+"H"
+],
+[
+2,
+6,
+3,
+6,
+"L"
+],
+[
+1,
+7,
+2,
+7,
+"H"
+],
+[
+0,
+6,
+0,
+7,
+"H"
+],
+[
+1,
+6,
+1,
+7,
+"L"
+]
+],
+"n": 8,
+"id": 111
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"#...",
+"#P..",
+"##..",
+"##..",
+"##..",
+"..W.",
+"...."
+],
+"sol": [
+"#WWB",
+"#PBB",
+"##WW",
+"##BW",
+"##WB",
+"BBWB",
+"BWBW"
+],
+"m": {
+"steps": 18,
+"diag": 0,
+"bocchi": 1,
+"onepath": 1,
+"first": "mark",
+"mark": 12,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 18,
+"ponds": 1,
+"marks": 12,
+"hearts": 4,
+"starts": 0,
+"score": 5.8
+},
+"marks": [
+[
+5,
+2,
+5,
+3,
+"L"
+],
+[
+5,
+1,
+5,
+2,
+"L"
+],
+[
+4,
+2,
+5,
+2,
+"H"
+],
+[
+3,
+2,
+3,
+3,
+"L"
+],
+[
+5,
+1,
+6,
+1,
+"L"
+],
+[
+6,
+0,
+6,
+1,
+"L"
+],
+[
+5,
+0,
+6,
+0,
+"H"
+],
+[
+2,
+2,
+3,
+2,
+"L"
+],
+[
+2,
+3,
+3,
+3,
+"H"
+],
+[
+1,
+2,
+2,
+2,
+"L"
+],
+[
+0,
+3,
+1,
+3,
+"H"
+],
+[
+0,
+2,
+1,
+2,
+"L"
+]
+],
+"n": 7,
+"id": 112
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"P...P",
+".....",
+"....W",
+".....",
+"....."
+],
+"sol": [
+"PBBWP",
+"BWWBB",
+"WBBWW",
+"BWWBB",
+"WBBWW"
+],
+"m": {
+"steps": 22,
+"diag": 9,
+"bocchi": 0,
+"onepath": 2,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 22,
+"ponds": 2,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 10.7
+},
+"marks": [
+[
+2,
+3,
+2,
+4,
+"H"
+],
+[
+2,
+2,
+3,
+2,
+"L"
+],
+[
+1,
+3,
+2,
+3,
+"L"
+]
+],
+"n": 5,
+"id": 113
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"###..###",
+".B......",
+"#......#",
+"#.P....#",
+"#......#",
+"#......#",
+"#.####.#"
+],
+"sol": [
+"###WB###",
+"WBBWBWBB",
+"#WWBWBW#",
+"#BPBWBW#",
+"#BWWBWB#",
+"#WBWBWB#",
+"#W####W#"
+],
+"m": {
+"steps": 34,
+"diag": 14,
+"bocchi": 1,
+"onepath": 3,
+"first": "mark",
+"mark": 8,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 34,
+"ponds": 1,
+"marks": 8,
+"hearts": 6,
+"starts": 0,
+"score": 18.4
+},
+"marks": [
+[
+1,
+0,
+1,
+1,
+"L"
+],
+[
+3,
+1,
+4,
+1,
+"H"
+],
+[
+1,
+1,
+1,
+2,
+"H"
+],
+[
+5,
+1,
+6,
+1,
+"H"
+],
+[
+2,
+1,
+2,
+2,
+"H"
+],
+[
+2,
+4,
+3,
+4,
+"H"
+],
+[
+4,
+1,
+4,
+2,
+"L"
+],
+[
+1,
+6,
+1,
+7,
+"H"
+]
+],
+"n": 8,
+"id": 114
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"..B...",
+"P.....",
+"......",
+"......",
+"......"
+],
+"sol": [
+"WBWBWB",
+"BWBWBW",
+"PWBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW"
+],
+"m": {
+"steps": 34,
+"diag": 14,
+"bocchi": 0,
+"onepath": 4,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 34,
+"ponds": 1,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 18.4
+},
+"marks": [
+[
+1,
+2,
+1,
+3,
+"L"
+],
+[
+1,
+2,
+2,
+2,
+"H"
+],
+[
+0,
+0,
+1,
+0,
+"L"
+]
+],
+"n": 6,
+"id": 115
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+"W....",
+".....",
+"....."
+],
+"sol": [
+"WBBWW",
+"BWWBB",
+"WBBWW",
+"BWWBB",
+"WBBWW"
+],
+"m": {
+"steps": 24,
+"diag": 10,
+"bocchi": 0,
+"onepath": 3,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 0,
+"marks": 4,
+"hearts": 1,
+"starts": 0,
+"score": 13.4
+},
+"marks": [
+[
+2,
+0,
+2,
+1,
+"L"
+],
+[
+1,
+0,
+2,
+0,
+"L"
+],
+[
+1,
+1,
+2,
+1,
+"L"
+],
+[
+1,
+1,
+1,
+2,
+"H"
+]
+],
+"n": 5,
+"id": 116
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"#.#####",
+"#.....#",
+"#......",
+"##.....",
+"W....##",
+"#.....#",
+"#.....#"
+],
+"sol": [
+"#W#####",
+"#WBWBW#",
+"#BBWBWW",
+"##WBWBB",
+"WBWBW##",
+"#WBWBW#",
+"#WBWBW#"
+],
+"m": {
+"steps": 31,
+"diag": 12,
+"bocchi": 2,
+"onepath": 3,
+"first": "mark",
+"mark": 7,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 31,
+"ponds": 0,
+"marks": 7,
+"hearts": 5,
+"starts": 0,
+"score": 19.1
+},
+"marks": [
+[
+4,
+0,
+4,
+1,
+"L"
+],
+[
+5,
+1,
+5,
+2,
+"L"
+],
+[
+3,
+2,
+4,
+2,
+"H"
+],
+[
+0,
+1,
+1,
+1,
+"H"
+],
+[
+1,
+5,
+2,
+5,
+"H"
+],
+[
+3,
+5,
+3,
+6,
+"H"
+],
+[
+2,
+5,
+2,
+6,
+"H"
+]
+],
+"n": 7,
+"id": 117
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".W....",
+"......",
+"......",
+"......",
+"......",
+"...P.."
+],
+"sol": [
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWPBB"
+],
+"m": {
+"steps": 34,
+"diag": 16,
+"bocchi": 2,
+"onepath": 3,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 34,
+"ponds": 1,
+"marks": 3,
+"hearts": 0,
+"starts": 0,
+"score": 21.4
+},
+"marks": [
+[
+0,
+1,
+0,
+2,
+"L"
+],
+[
+0,
+2,
+1,
+2,
+"L"
+],
+[
+1,
+2,
+2,
+2,
+"L"
+]
+],
+"n": 6,
+"id": 118
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"..W..",
+".....",
+".....",
+".....",
+"....."
+],
+"sol": [
+"WBWBW",
+"WBWBW",
+"BWBWB",
+"BWBWB",
+"WBWBW"
+],
+"m": {
+"steps": 24,
+"diag": 8,
+"bocchi": 2,
+"onepath": 4,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 0,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 18.4
+},
+"marks": [
+[
+0,
+2,
+1,
+2,
+"H"
+],
+[
+2,
+1,
+2,
+2,
+"L"
+],
+[
+3,
+0,
+3,
+1,
+"L"
+]
+],
+"n": 5,
+"id": 119
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".P...",
+".....",
+"W....",
+"....."
+],
+"sol": [
+"WWBWB",
+"BPBWB",
+"WBWBW",
+"WBWBW",
+"BWBWB"
+],
+"m": {
+"steps": 23,
+"diag": 7,
+"bocchi": 3,
+"onepath": 9,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 23,
+"ponds": 1,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 29.8
+},
+"marks": [
+[
+3,
+0,
+4,
+0,
+"L"
+],
+[
+2,
+0,
+3,
+0,
+"H"
+],
+[
+4,
+0,
+4,
+1,
+"L"
+]
+],
+"n": 5,
+"id": 120
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+".....",
+".B...",
+"....."
+],
+"sol": [
+"BWWBB",
+"WBBWW",
+"BWWBB",
+"WBBWW",
+"BWWBB"
+],
+"m": {
+"steps": 24,
+"diag": 9,
+"bocchi": 0,
+"onepath": 1,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 0,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 8.9
+},
+"marks": [
+[
+3,
+1,
+4,
+1,
+"L"
+],
+[
+3,
+1,
+3,
+2,
+"H"
+],
+[
+3,
+2,
+4,
+2,
+"L"
+]
+],
+"n": 5,
+"id": 121
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"......",
+".B....",
+"......",
+"......",
+"......"
+],
+"sol": [
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW"
+],
+"m": {
+"steps": 35,
+"diag": 14,
+"bocchi": 0,
+"onepath": 3,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 35,
+"ponds": 0,
+"marks": 3,
+"hearts": 0,
+"starts": 0,
+"score": 16.5
+},
+"marks": [
+[
+1,
+1,
+2,
+1,
+"L"
+],
+[
+2,
+1,
+3,
+1,
+"L"
+],
+[
+1,
+0,
+1,
+1,
+"L"
+]
+],
+"n": 6,
+"id": 122
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+".....B",
+"......",
+"......",
+"......",
+"......"
+],
+"sol": [
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB"
+],
+"m": {
+"steps": 35,
+"diag": 14,
+"bocchi": 0,
+"onepath": 4,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 35,
+"ponds": 0,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 18.5
+},
+"marks": [
+[
+1,
+4,
+1,
+5,
+"L"
+],
+[
+1,
+4,
+2,
+4,
+"L"
+],
+[
+3,
+3,
+3,
+4,
+"H"
+]
+],
+"n": 6,
+"id": 123
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"......",
+".....P",
+"......",
+"......",
+".B...."
+],
+"sol": [
+"WWBBWW",
+"BBWWBB",
+"WWBBWP",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB"
+],
+"m": {
+"steps": 34,
+"diag": 14,
+"bocchi": 0,
+"onepath": 4,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 34,
+"ponds": 1,
+"marks": 4,
+"hearts": 2,
+"starts": 0,
+"score": 18.4
+},
+"marks": [
+[
+5,
+1,
+5,
+2,
+"L"
+],
+[
+5,
+0,
+5,
+1,
+"H"
+],
+[
+5,
+2,
+5,
+3,
+"H"
+],
+[
+4,
+3,
+5,
+3,
+"L"
+]
+],
+"n": 6,
+"id": 124
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".P...",
+"W.P..",
+".....",
+".....",
+"....."
+],
+"sol": [
+"BPWWB",
+"WBPBW",
+"BWWBB",
+"WBBWW",
+"BWWBB"
+],
+"m": {
+"steps": 22,
+"diag": 8,
+"bocchi": 1,
+"onepath": 2,
+"first": "mark",
+"mark": 5,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 22,
+"ponds": 2,
+"marks": 5,
+"hearts": 1,
+"starts": 0,
+"score": 12.2
+},
+"marks": [
+[
+1,
+0,
+2,
+0,
+"L"
+],
+[
+2,
+0,
+3,
+0,
+"L"
+],
+[
+3,
+0,
+3,
+1,
+"L"
+],
+[
+0,
+0,
+1,
+0,
+"L"
+],
+[
+1,
+3,
+2,
+3,
+"H"
+]
+],
+"n": 5,
+"id": 125
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"..WP..",
+"......",
+"......",
+"....P.",
+"......"
+],
+"sol": [
+"BWBBWB",
+"WBWPWB",
+"WBWBBW",
+"BWBWBB",
+"BWBWPW",
+"WBWBBW"
+],
+"m": {
+"steps": 33,
+"diag": 11,
+"bocchi": 1,
+"onepath": 4,
+"first": "mark",
+"mark": 5,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 33,
+"ponds": 2,
+"marks": 5,
+"hearts": 3,
+"starts": 0,
+"score": 18.8
+},
+"marks": [
+[
+1,
+2,
+2,
+2,
+"H"
+],
+[
+1,
+1,
+1,
+2,
+"L"
+],
+[
+5,
+3,
+5,
+4,
+"H"
+],
+[
+1,
+4,
+1,
+5,
+"L"
+],
+[
+0,
+5,
+1,
+5,
+"H"
+]
+],
+"n": 6,
+"id": 126
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+".....W",
+"......",
+".P....",
+"......",
+"....P."
+],
+"sol": [
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BPWBBW",
+"WBBWWB",
+"BWWBPB"
+],
+"m": {
+"steps": 33,
+"diag": 14,
+"bocchi": 0,
+"onepath": 5,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 33,
+"ponds": 2,
+"marks": 4,
+"hearts": 1,
+"starts": 0,
+"score": 20.3
+},
+"marks": [
+[
+1,
+5,
+2,
+5,
+"L"
+],
+[
+2,
+5,
+3,
+5,
+"L"
+],
+[
+2,
+4,
+2,
+5,
+"L"
+],
+[
+4,
+5,
+5,
+5,
+"H"
+]
+],
+"n": 6,
+"id": 127
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+"W.....",
+"......",
+"......",
+"......",
+"......"
+],
+"sol": [
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB"
+],
+"m": {
+"steps": 35,
+"diag": 14,
+"bocchi": 1,
+"onepath": 5,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 35,
+"ponds": 0,
+"marks": 3,
+"hearts": 0,
+"starts": 0,
+"score": 22.5
+},
+"marks": [
+[
+0,
+0,
+1,
+0,
+"L"
+],
+[
+1,
+0,
+2,
+0,
+"L"
+],
+[
+0,
+0,
+0,
+1,
+"L"
+]
+],
+"n": 6,
+"id": 128
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+"P...W",
+"P....",
+".....",
+"....."
+],
+"sol": [
+"WWBWB",
+"PBWBW",
+"PBWBW",
+"BWBWB",
+"BWBWB"
+],
+"m": {
+"steps": 22,
+"diag": 7,
+"bocchi": 1,
+"onepath": 4,
+"first": "mark",
+"mark": 4,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 22,
+"ponds": 2,
+"marks": 4,
+"hearts": 2,
+"starts": 0,
+"score": 15.7
+},
+"marks": [
+[
+1,
+4,
+2,
+4,
+"H"
+],
+[
+3,
+3,
+3,
+4,
+"L"
+],
+[
+3,
+2,
+3,
+3,
+"L"
+],
+[
+0,
+0,
+0,
+1,
+"H"
+]
+],
+"n": 5,
+"id": 129
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"....B",
+".....",
+".....",
+".....",
+"....."
+],
+"sol": [
+"BBWWB",
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"BBWWB"
+],
+"m": {
+"steps": 24,
+"diag": 9,
+"bocchi": 2,
+"onepath": 6,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 24,
+"ponds": 0,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 22.9
+},
+"marks": [
+[
+0,
+4,
+1,
+4,
+"L"
+],
+[
+0,
+3,
+0,
+4,
+"L"
+],
+[
+1,
+2,
+1,
+3,
+"H"
+]
+],
+"n": 5,
+"id": 130
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"WB.BBP",
+"WBWPW.",
+"BWB.B.",
+"BW.WBW",
+"WB...B",
+"B..B.B"
+],
+"sol": [
+"WBWBBP",
+"WBWPWB",
+"BWBWBW",
+"BWPWBW",
+"WBWBWB",
+"BBWBWB"
+],
+"m": {
+"steps": 11,
+"diag": 2,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 23,
+"empty": 11,
+"ponds": 2,
+"hidden": 1,
+"score": 7.1
+},
+"hidden": 1,
+"n": 6,
+"id": 131
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"B.BWBB",
+"B..W.W",
+"WB.BW.",
+".BWBW.",
+".WB.BW",
+"B...BW"
+],
+"sol": [
+"BWBWBB",
+"BWBWPW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWBW"
+],
+"m": {
+"steps": 13,
+"diag": 4,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 23,
+"empty": 13,
+"ponds": 0,
+"hidden": 1,
+"score": 8.3
+},
+"hidden": 1,
+"n": 6,
+"id": 132
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"B.BWB.",
+"PBW.WB",
+"......",
+"..BWB.",
+".P.W.B",
+"BWW.WW"
+],
+"sol": [
+"BWBWBW",
+"PBWBWB",
+"WBWPWB",
+"WWBWBW",
+"BPBWBB",
+"BWWBWW"
+],
+"m": {
+"steps": 16,
+"diag": 7,
+"bocchi": 1,
+"onepath": 1,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 18,
+"empty": 16,
+"ponds": 2,
+"hidden": 1,
+"score": 10.1
+},
+"hidden": 1,
+"n": 6,
+"id": 133
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".W.BBW",
+"B.BW..",
+".W.PB.",
+".BW.B.",
+".W.BW.",
+"B.WWBB"
+],
+"sol": [
+"BWWBBW",
+"BPBWWB",
+"WWBPBW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB"
+],
+"m": {
+"steps": 15,
+"diag": 4,
+"bocchi": 0,
+"onepath": 3,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 20,
+"empty": 15,
+"ponds": 1,
+"hidden": 1,
+"score": 10.5
+},
+"hidden": 1,
+"n": 6,
+"id": 134
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"BBP.B",
+".WW.W",
+"..BBW",
+"PBWWB",
+"...BW"
+],
+"sol": [
+"BBPBB",
+"BWWPW",
+"WWBBW",
+"PBWWB",
+"WWBBW"
+],
+"m": {
+"steps": 8,
+"diag": 2,
+"bocchi": 1,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 8,
+"ponds": 2,
+"hidden": 1,
+"score": 8.8
+},
+"hidden": 1,
+"n": 5,
+"id": 135
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".W.PB",
+"..B.W",
+"WBWP.",
+".BW.B",
+"W.BWW"
+],
+"sol": [
+"BWBPB",
+"BWBBW",
+"WBWPW",
+"PBWBB",
+"WWBWW"
+],
+"m": {
+"steps": 9,
+"diag": 3,
+"bocchi": 3,
+"onepath": 1,
+"first": "bocchi",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 14,
+"empty": 9,
+"ponds": 2,
+"hidden": 1,
+"score": 11.4
+},
+"hidden": 1,
+"n": 5,
+"id": 136
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"..WW.",
+"WPB.W",
+".BWWB",
+"...WW",
+".BP.B"
+],
+"sol": [
+"WBWWB",
+"WPBBW",
+"BBWWB",
+"WWPWW",
+"BBPBB"
+],
+"m": {
+"steps": 10,
+"diag": 2,
+"bocchi": 1,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 2,
+"givens": 13,
+"empty": 10,
+"ponds": 2,
+"hidden": 1,
+"score": 13.0
+},
+"hidden": 1,
+"n": 5,
+"id": 137
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"WW######",
+"BW####..",
+"...B...W",
+"..BB.BB."
+],
+"sol": [
+"WW######",
+"BW####BB",
+"BPBBWBWW",
+"WWBBWBBW"
+],
+"m": {
+"steps": 12,
+"diag": 2,
+"bocchi": 2,
+"onepath": 3,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 12,
+"ponds": 0,
+"hidden": 1,
+"score": 13.2
+},
+"hidden": 1,
+"n": 8,
+"id": 138
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"#####.B",
+"#####W.",
+"#####B.",
+"W.BW.W.",
+"B.BBW.W"
+],
+"sol": [
+"#####BB",
+"#####WW",
+"#####BB",
+"WBBWPWB",
+"BWBBWBW"
+],
+"m": {
+"steps": 8,
+"diag": 1,
+"bocchi": 3,
+"onepath": 4,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 12,
+"empty": 8,
+"ponds": 0,
+"hidden": 1,
+"score": 16.3
+},
+"hidden": 1,
+"n": 7,
+"id": 139
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"WW..B",
+"...WW",
+"....B",
+".....",
+"W.P.."
+],
+"sol": [
+"WWPBB",
+"WBBWW",
+"BWWBB",
+"WBBWW",
+"WWPBB"
+],
+"m": {
+"steps": 17,
+"diag": 6,
+"bocchi": 2,
+"onepath": 10,
+"first": "bocchi",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 17,
+"ponds": 1,
+"hidden": 1,
+"score": 29.7
+},
+"hidden": 1,
+"n": 5,
+"id": 140
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"W...B.",
+"WBWBWB",
+"..W.WB",
+"BW.WB.",
+"BW.WBW",
+"W..BWB"
+],
+"sol": [
+"WWBWBW",
+"WBWBWB",
+"PBWBWB",
+"BWBWBW",
+"BWBWBW",
+"WBWBWB"
+],
+"m": {
+"steps": 12,
+"diag": 0,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 24,
+"empty": 12,
+"ponds": 0,
+"hidden": 1,
+"score": 6.2
+},
+"hidden": 1,
+"n": 6,
+"id": 141
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".WBPBB",
+"BW..B.",
+".BW.WB",
+"WB.BW.",
+".W.W.W",
+"P....W"
+],
+"sol": [
+"BWBPBB",
+"BWBWBW",
+"WBWPWB",
+"WBWBWB",
+"BWBWBW",
+"PWBWBW"
+],
+"m": {
+"steps": 15,
+"diag": 4,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 19,
+"empty": 15,
+"ponds": 2,
+"hidden": 1,
+"score": 8.5
+},
+"hidden": 1,
+"n": 6,
+"id": 142
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"BW..B",
+"B..BW",
+".BW..",
+"BB.PB",
+"..WPB"
+],
+"sol": [
+"BWBWB",
+"BWWBW",
+"WBWBW",
+"BBPPB",
+"BWWPB"
+],
+"m": {
+"steps": 10,
+"diag": 1,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 13,
+"empty": 10,
+"ponds": 2,
+"hidden": 1,
+"score": 6.5
+},
+"hidden": 1,
+"n": 5,
+"id": 143
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"W.WB.B",
+"W...WB",
+"B.BWBW",
+"...WPW",
+"W.WBB.",
+".P.B.W"
+],
+"sol": [
+"WBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BWBWPW",
+"WBWBBP",
+"WPWBWW"
+],
+"m": {
+"steps": 14,
+"diag": 4,
+"bocchi": 1,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 20,
+"empty": 14,
+"ponds": 2,
+"hidden": 1,
+"score": 10.4
+},
+"hidden": 1,
+"n": 6,
+"id": 144
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"W.B#",
+"B.B#",
+"BW##",
+"..B.",
+"B..B",
+"##B.",
+"W.WB",
+".B.."
+],
+"sol": [
+"WBB#",
+"BWB#",
+"BW##",
+"WBBW",
+"BWWB",
+"##BW",
+"WPWB",
+"WBBW"
+],
+"m": {
+"steps": 12,
+"diag": 1,
+"bocchi": 2,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 14,
+"empty": 12,
+"ponds": 0,
+"hidden": 1,
+"score": 10.7
+},
+"hidden": 1,
+"n": 8,
+"id": 145
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"#####.P",
+".#.W..B",
+"B.BW..#",
+"BWB.W.#",
+".##WW.#",
+"####B##"
+],
+"sol": [
+"#####WP",
+"W#PWBWB",
+"BWBWBB#",
+"BWBBWW#",
+"W##WWB#",
+"####B##"
+],
+"m": {
+"steps": 12,
+"diag": 2,
+"bocchi": 1,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 1,
+"givens": 12,
+"empty": 12,
+"ponds": 1,
+"hidden": 1,
+"score": 12.2
+},
+"hidden": 1,
+"n": 7,
+"id": 146
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"..B...",
+"......",
+".WB...",
+"......",
+".WB...",
+"W....."
+],
+"sol": [
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBPWBB",
+"WWBBWW",
+"WBWWBB"
+],
+"m": {
+"steps": 30,
+"diag": 15,
+"bocchi": 0,
+"onepath": 5,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 30,
+"ponds": 0,
+"hidden": 1,
+"score": 21.5
+},
+"hidden": 1,
+"n": 6,
+"id": 147
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"B.....B",
+"#BW...#",
+"#.....#",
+"WB.W...",
+"W......"
+],
+"sol": [
+"BWBWBWB",
+"#BWBWB#",
+"#PWBWB#",
+"WBBWBWB",
+"WWBWBWB"
+],
+"m": {
+"steps": 23,
+"diag": 11,
+"bocchi": 1,
+"onepath": 4,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 23,
+"ponds": 0,
+"hidden": 1,
+"score": 18.8
+},
+"hidden": 1,
+"n": 7,
+"id": 148
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"WW...",
+".....",
+"W....",
+".W.PW",
+"W...B"
+],
+"sol": [
+"WWBBW",
+"BBWWB",
+"WWBBW",
+"BWWPW",
+"WBPBB"
+],
+"m": {
+"steps": 17,
+"diag": 4,
+"bocchi": 1,
+"onepath": 6,
+"first": "bocchi",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 17,
+"ponds": 1,
+"hidden": 1,
+"score": 18.7
+},
+"hidden": 1,
+"n": 5,
+"id": 149
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+"..B..",
+".W..P",
+"W.BBW"
+],
+"sol": [
+"WBBWW",
+"BWWBB",
+"WBBWW",
+"BWPWP",
+"WWBBW"
+],
+"m": {
+"steps": 18,
+"diag": 5,
+"bocchi": 1,
+"onepath": 10,
+"first": "bocchi",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 18,
+"ponds": 1,
+"hidden": 1,
+"score": 27.3
+},
+"hidden": 1,
+"n": 5,
+"id": 150
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"WBWPW.",
+"WWB..B",
+"BWP.B.",
+"B.BWBW",
+"..WB.B",
+"WBW.W."
+],
+"sol": [
+"WBWPWB",
+"WWBBWB",
+"BWPWBW",
+"BPBWBW",
+"WBWBWB",
+"WBWBWB"
+],
+"m": {
+"steps": 11,
+"diag": 3,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 23,
+"empty": 11,
+"ponds": 2,
+"hidden": 1,
+"score": 7.6
+},
+"hidden": 1,
+"n": 6,
+"id": 151
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".WBB..",
+".BW..B",
+"WWBB.W",
+"BB.WBP",
+".WB...",
+"..WWBW"
+],
+"sol": [
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBP",
+"WWBBPW",
+"BBWWBW"
+],
+"m": {
+"steps": 14,
+"diag": 5,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 21,
+"empty": 14,
+"ponds": 1,
+"hidden": 1,
+"score": 8.9
+},
+"hidden": 1,
+"n": 6,
+"id": 152
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".WWBB",
+".B...",
+"BWWB.",
+"W.BWW",
+"W.WB."
+],
+"sol": [
+"BWWBB",
+"WBBWW",
+"BWWBB",
+"WBBWW",
+"WPWBB"
+],
+"m": {
+"steps": 9,
+"diag": 3,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 16,
+"empty": 9,
+"ponds": 0,
+"hidden": 1,
+"score": 7.4
+},
+"hidden": 1,
+"n": 5,
+"id": 153
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"..B.B",
+".WW.B",
+"WBBW.",
+"BW.BB",
+"WB..."
+],
+"sol": [
+"WBBWB",
+"BWWPB",
+"WBBWW",
+"BWWBB",
+"WBBWW"
+],
+"m": {
+"steps": 10,
+"diag": 3,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 10,
+"ponds": 0,
+"hidden": 1,
+"score": 7.5
+},
+"hidden": 1,
+"n": 5,
+"id": 154
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+".W.P.B",
+"W.B.W.",
+".....W",
+"W.BW.B",
+"B.W.BP",
+"B.WWB."
+],
+"sol": [
+"BWWPBB",
+"WBBWWB",
+"BWWBBW",
+"WBBWWB",
+"BPWPBP",
+"BBWWBB"
+],
+"m": {
+"steps": 17,
+"diag": 4,
+"bocchi": 1,
+"onepath": 3,
+"first": "pond",
+"mark": 0,
+"pond": 2,
+"pondcount": 0,
+"nopond": 0,
+"givens": 17,
+"empty": 17,
+"ponds": 2,
+"hidden": 2,
+"score": 13.7
+},
+"hidden": 2,
+"n": 6,
+"id": 155
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+"BB.B##",
+"P.WW.B",
+"#BB...",
+"#..W.."
+],
+"sol": [
+"BBWB##",
+"PPWWBB",
+"#BBPBW",
+"#BBWWB"
+],
+"m": {
+"steps": 10,
+"diag": 1,
+"bocchi": 1,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 2,
+"pondcount": 0,
+"nopond": 0,
+"givens": 9,
+"empty": 10,
+"ponds": 1,
+"hidden": 2,
+"score": 9.5
+},
+"hidden": 2,
+"n": 6,
+"id": 156
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"W..W..",
+"B.WB..",
+"......",
+"P.B...",
+".....P",
+"B..B.B"
+],
+"sol": [
+"WWBWBW",
+"BBWBWB",
+"WPWBWB",
+"PWBWBW",
+"BWBWBP",
+"BBWBWB"
+],
+"m": {
+"steps": 25,
+"diag": 9,
+"bocchi": 4,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 9,
+"empty": 25,
+"ponds": 2,
+"hidden": 1,
+"score": 20.0
+},
+"hidden": 1,
+"n": 6,
+"id": 157
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"WB#####",
+"..#####",
+".W#####",
+"BW#####",
+"..#####",
+"W.#####",
+"B.BWB.W",
+".B.BB.B"
+],
+"sol": [
+"WB#####",
+"WB#####",
+"BW#####",
+"BW#####",
+"WB#####",
+"WW#####",
+"BPBWBBW",
+"BBWBBWB"
+],
+"m": {
+"steps": 11,
+"diag": 1,
+"bocchi": 3,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 1,
+"givens": 15,
+"empty": 11,
+"ponds": 0,
+"hidden": 1,
+"score": 15.6
+},
+"hidden": 1,
+"n": 8,
+"id": 158
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"..B..B",
+".B....",
+"......",
+".P.P..",
+"WW.W.W",
+"W.WWBW"
+],
+"sol": [
+"BWBWBB",
+"WBWBWW",
+"WBWBWB",
+"BPBPPB",
+"WWBWBW",
+"WBWWBW"
+],
+"m": {
+"steps": 22,
+"diag": 7,
+"bocchi": 2,
+"onepath": 7,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 1,
+"givens": 12,
+"empty": 22,
+"ponds": 2,
+"hidden": 1,
+"score": 25.7
+},
+"hidden": 1,
+"n": 6,
+"id": 159
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"..W.B",
+"P.BB.",
+"W....",
+"...PW",
+"....."
+],
+"sol": [
+"BBWWB",
+"PPBBW",
+"WBWWB",
+"WBBPW",
+"BWBWW"
+],
+"m": {
+"steps": 17,
+"diag": 6,
+"bocchi": 3,
+"onepath": 9,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 17,
+"ponds": 2,
+"hidden": 1,
+"score": 29.7
+},
+"hidden": 1,
+"n": 5,
+"id": 160
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"WBW..B.",
+"WW.BWWB",
+".BPW.BW",
+"W.....B",
+".BWW.BW",
+"WWBBWW.",
+"BBWWB.W"
+],
+"sol": [
+"WBWWBBW",
+"WWBBWWB",
+"BBPWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW"
+],
+"m": {
+"steps": 15,
+"diag": 2,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 33,
+"empty": 15,
+"ponds": 1,
+"score": 4.5
+},
+"n": 7,
+"id": 161
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"..BB.W",
+"BPWW..",
+"WWBB.W",
+"BBW.B.",
+"W.BBW.",
+"BBW..B"
+],
+"sol": [
+"BWBBWW",
+"BPWWBB",
+"WWBBWW",
+"BBWWBB",
+"WWBBWW",
+"BBWWBB"
+],
+"m": {
+"steps": 12,
+"diag": 1,
+"bocchi": 2,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 23,
+"empty": 12,
+"ponds": 1,
+"score": 7.7
+},
+"n": 6,
+"id": 162
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"....W..",
+"#..B.WW",
+"#.BW..#",
+"...B...",
+".B....."
+],
+"sol": [
+"WBBWWBB",
+"#WWBBWW",
+"#BBWWB#",
+"BWWBBWW",
+"WBBWWBB"
+],
+"m": {
+"steps": 24,
+"diag": 10,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 24,
+"ponds": 0,
+"score": 9.4
+},
+"n": 7,
+"id": 163
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"W.BB...",
+".BWW...",
+"......B",
+"..WW..W",
+"..B..PB",
+".B.W..P",
+"W....W."
+],
+"sol": [
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWPB",
+"BBWWBBP",
+"WWBBWWB"
+],
+"m": {
+"steps": 31,
+"diag": 10,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 16,
+"empty": 31,
+"ponds": 2,
+"score": 14.1
+},
+"n": 7,
+"id": 164
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"...W...",
+".......",
+".BW...W",
+".P..WWB",
+"WP....W",
+"...WP.B",
+"...P..."
+],
+"sol": [
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WPBBWWB",
+"WPWWBBW",
+"BWBWPWB",
+"BWBPBBW"
+],
+"m": {
+"steps": 34,
+"diag": 16,
+"bocchi": 1,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 11,
+"empty": 34,
+"ponds": 4,
+"score": 19.4
+},
+"n": 7,
+"id": 165
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"...P..",
+"......",
+"......",
+"P.....",
+"...W.W",
+"....BW"
+],
+"sol": [
+"BWBPBW",
+"BWBWBW",
+"WBWBWB",
+"PBWBWB",
+"BWBWBW",
+"BWBWBW"
+],
+"m": {
+"steps": 30,
+"diag": 13,
+"bocchi": 2,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 30,
+"ponds": 2,
+"score": 17.5
+},
+"n": 6,
+"id": 166
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"..B....",
+".......",
+".......",
+".......",
+".......",
+".......",
+".P....."
+],
+"sol": [
+"BWBWBWB",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW",
+"BWBWBWB",
+"BWBWBWB",
+"WPWBWBW"
+],
+"m": {
+"steps": 47,
+"diag": 20,
+"bocchi": 2,
+"onepath": 5,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 47,
+"ponds": 1,
+"marks": 3,
+"hearts": 2,
+"starts": 0,
+"score": 28.7
+},
+"marks": [
+[
+0,
+2,
+1,
+2,
+"H"
+],
+[
+2,
+2,
+3,
+2,
+"H"
+],
+[
+2,
+1,
+2,
+2,
+"L"
+]
+],
+"n": 7,
+"id": 167
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"....BP",
+".P..B.",
+"......",
+".B....",
+"B.....",
+".P...."
+],
+"sol": [
+"WWBWBP",
+"BPBWBW",
+"WBWBWB",
+"WBWBWB",
+"BWBWBW",
+"BPBWBW"
+],
+"m": {
+"steps": 29,
+"diag": 14,
+"bocchi": 1,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 29,
+"ponds": 3,
+"score": 19.9
+},
+"n": 6,
+"id": 168
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"BBPW..BB",
+"BW..B..B",
+"######..",
+"######.."
+],
+"sol": [
+"BBPWBWBB",
+"BWWBBWBB",
+"######WW",
+"######BB"
+],
+"m": {
+"steps": 10,
+"diag": 2,
+"bocchi": 2,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 9,
+"empty": 10,
+"ponds": 1,
+"score": 14.0
+},
+"n": 8,
+"id": 169
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"B..B.",
+".W.PB",
+"...P.",
+"..P..",
+"W...."
+],
+"sol": [
+"BBWBB",
+"WWBPB",
+"BWWPW",
+"WBPBW",
+"WBWWB"
+],
+"m": {
+"steps": 17,
+"diag": 5,
+"bocchi": 5,
+"onepath": 8,
+"first": "bocchi",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 17,
+"ponds": 3,
+"score": 30.2
+},
+"n": 5,
+"id": 170
+},
+{
+"stage": "8×8",
+"tut": null,
+"rows": [
+"BW.W..B.",
+"..BW..BW",
+"W.W..BW.",
+"W.W..B.B",
+"B.BWBWBW",
+".W...WB.",
+"W.WB...B",
+"..WBP.WB"
+],
+"sol": [
+"BWBWBWBW",
+"BWBWBWBW",
+"WBWBWBWB",
+"WBWBWBWB",
+"BWBWBWBW",
+"BWBWBWBW",
+"WBWBWBWB",
+"WBWBPBWB"
+],
+"m": {
+"steps": 29,
+"diag": 5,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 34,
+"empty": 29,
+"ponds": 1,
+"score": 7.4
+},
+"n": 8,
+"id": 171
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+".BBWW.W",
+"...B..W",
+"W.B.P..",
+"......W",
+"WBBW...",
+"BW.....",
+"WBB...."
+],
+"sol": [
+"WBBWWBW",
+"BWWBBWW",
+"WBBWPBB",
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB"
+],
+"m": {
+"steps": 29,
+"diag": 8,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 19,
+"empty": 29,
+"ponds": 1,
+"score": 10.9
+},
+"n": 7,
+"id": 172
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+".W..PW",
+"..B...",
+".W##BB",
+"..B..B",
+"WBBWW."
+],
+"sol": [
+"BWBWPW",
+"WBBWBW",
+"WW##BB",
+"BWBWWB",
+"WBBWWP"
+],
+"m": {
+"steps": 14,
+"diag": 3,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 13,
+"empty": 14,
+"ponds": 1,
+"hidden": 1,
+"score": 7.9
+},
+"hidden": 1,
+"n": 6,
+"id": 173
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"W.B.W..",
+"B....BW",
+".W.....",
+".B.....",
+"W.BB...",
+"P.W.B..",
+"W.BPWPW"
+],
+"sol": [
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"PBWWBBW",
+"WWBPWPW"
+],
+"m": {
+"steps": 29,
+"diag": 10,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 17,
+"empty": 29,
+"ponds": 3,
+"score": 13.9
+},
+"n": 7,
+"id": 174
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"WB..BB.",
+"B.W..P.",
+"WBB.W..",
+"B......",
+"......B",
+"..W.BW.",
+".....B."
+],
+"sol": [
+"WBBWBBW",
+"BWWPBPW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB",
+"BWWBBWW",
+"WBBWWBB"
+],
+"m": {
+"steps": 32,
+"diag": 12,
+"bocchi": 1,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 1,
+"givens": 16,
+"empty": 32,
+"ponds": 1,
+"hidden": 1,
+"score": 19.2
+},
+"hidden": 1,
+"n": 7,
+"id": 175
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"......",
+".....B",
+"......",
+"P.....",
+"......",
+"....P."
+],
+"sol": [
+"BWWBBW",
+"WBBWWB",
+"BWWBBW",
+"PBBWWB",
+"BWWBBW",
+"WBBWPB"
+],
+"m": {
+"steps": 33,
+"diag": 11,
+"bocchi": 0,
+"onepath": 4,
+"first": "mark",
+"mark": 6,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 33,
+"ponds": 2,
+"marks": 6,
+"hearts": 2,
+"starts": 0,
+"score": 16.8
+},
+"marks": [
+[
+1,
+4,
+1,
+5,
+"L"
+],
+[
+1,
+3,
+1,
+4,
+"H"
+],
+[
+1,
+2,
+2,
+2,
+"L"
+],
+[
+2,
+2,
+3,
+2,
+"L"
+],
+[
+5,
+1,
+5,
+2,
+"H"
+],
+[
+4,
+5,
+5,
+5,
+"L"
+]
+],
+"n": 6,
+"id": 176
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+".B.P.#",
+".....#",
+".....#",
+"......",
+"......",
+".....P"
+],
+"sol": [
+"BBWPW#",
+"WWBBW#",
+"BBWWB#",
+"WWBBWW",
+"BBWWBB",
+"WWBBWP"
+],
+"m": {
+"steps": 30,
+"diag": 11,
+"bocchi": 1,
+"onepath": 4,
+"first": "mark",
+"mark": 6,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 30,
+"ponds": 2,
+"marks": 6,
+"hearts": 4,
+"starts": 0,
+"score": 18.5
+},
+"marks": [
+[
+0,
+0,
+0,
+1,
+"H"
+],
+[
+2,
+3,
+3,
+3,
+"L"
+],
+[
+0,
+0,
+1,
+0,
+"L"
+],
+[
+1,
+0,
+1,
+1,
+"H"
+],
+[
+2,
+0,
+2,
+1,
+"H"
+],
+[
+0,
+4,
+1,
+4,
+"H"
+]
+],
+"n": 6,
+"id": 177
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+".....B.",
+".......",
+".......",
+".......",
+".......",
+".......",
+"......."
+],
+"sol": [
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW"
+],
+"m": {
+"steps": 48,
+"diag": 23,
+"bocchi": 1,
+"onepath": 6,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 48,
+"ponds": 0,
+"marks": 3,
+"hearts": 0,
+"starts": 0,
+"score": 30.3
+},
+"marks": [
+[
+0,
+5,
+1,
+5,
+"L"
+],
+[
+1,
+5,
+1,
+6,
+"L"
+],
+[
+1,
+6,
+2,
+6,
+"L"
+]
+],
+"n": 7,
+"id": 178
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".W.P.",
+".....",
+".....",
+"...P."
+],
+"sol": [
+"BWBWW",
+"BWBPB",
+"WBWBW",
+"WBWBW",
+"BWBPB"
+],
+"m": {
+"steps": 22,
+"diag": 8,
+"bocchi": 2,
+"onepath": 3,
+"first": "mark",
+"mark": 2,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 22,
+"ponds": 2,
+"marks": 2,
+"hearts": 1,
+"starts": 0,
+"score": 16.2
+},
+"marks": [
+[
+0,
+1,
+1,
+1,
+"H"
+],
+[
+1,
+1,
+1,
+2,
+"L"
+]
+],
+"n": 5,
+"id": 179
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".W.P.",
+"WB...",
+".....",
+"W.P.."
+],
+"sol": [
+"WBBWB",
+"BWWPB",
+"WBBWW",
+"BWWBB",
+"WBPWW"
+],
+"m": {
+"steps": 19,
+"diag": 8,
+"bocchi": 2,
+"onepath": 10,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 4,
+"empty": 19,
+"ponds": 2,
+"score": 29.9
+},
+"n": 5,
+"id": 180
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"B.WB.BW",
+"WB.B..W",
+"BWP..WB",
+"B.B.B..",
+".BW..B.",
+"..W..BW",
+".PB.B.B"
+],
+"sol": [
+"BBWBWBW",
+"WBWBWBW",
+"BWPWBWB",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW",
+"BPBWBWB"
+],
+"m": {
+"steps": 22,
+"diag": 4,
+"bocchi": 0,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 25,
+"empty": 22,
+"ponds": 2,
+"score": 6.2
+},
+"n": 7,
+"id": 181
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+".B..####",
+"..BB####",
+".BW.####",
+"W.BB####",
+"##WWBBW.",
+"##..WW.B",
+"##WWB..W"
+],
+"sol": [
+"BBWW####",
+"WWBB####",
+"BBWW####",
+"WWBB####",
+"##WWBBWW",
+"##BBWWBB",
+"##WWBBWW"
+],
+"m": {
+"steps": 14,
+"diag": 4,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 20,
+"empty": 14,
+"ponds": 0,
+"score": 7.4
+},
+"n": 8,
+"id": 182
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"###BW.#",
+"BBWW.B#",
+"#.B...#",
+"#.W.WB#",
+"#WW..W#",
+"#B.WB.B",
+"######B"
+],
+"sol": [
+"###BWW#",
+"BBWWBB#",
+"#WBBWW#",
+"#BWPWB#",
+"#WWBBW#",
+"#BBWBWB",
+"######B"
+],
+"m": {
+"steps": 12,
+"diag": 2,
+"bocchi": 0,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 2,
+"givens": 19,
+"empty": 12,
+"ponds": 0,
+"hidden": 1,
+"score": 9.2
+},
+"hidden": 1,
+"n": 7,
+"id": 183
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+"###.W.WW",
+".....WBW",
+"BWBW..BB",
+"...BWBWW",
+"##...###",
+"##..B###",
+"##.P.###"
+],
+"sol": [
+"###BWPWW",
+"BWBWBWBW",
+"BWBWBWBB",
+"WBWBWBWW",
+"##WBW###",
+"##BWB###",
+"##BPB###"
+],
+"m": {
+"steps": 19,
+"diag": 9,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 18,
+"empty": 19,
+"ponds": 1,
+"hidden": 1,
+"score": 11.4
+},
+"hidden": 1,
+"n": 8,
+"id": 184
+},
+{
+"stage": "6×6",
+"tut": null,
+"rows": [
+"PW....",
+"WBWW..",
+".P...W",
+".BW...",
+"PWB..P",
+"B.W..B"
+],
+"sol": [
+"PWBBWW",
+"WBWWBB",
+"WPBBWW",
+"BBWWBB",
+"PWBBWP",
+"BBWWBB"
+],
+"m": {
+"steps": 19,
+"diag": 7,
+"bocchi": 2,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 13,
+"empty": 19,
+"ponds": 4,
+"score": 13.4
+},
+"n": 6,
+"id": 185
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+".......",
+".......",
+".......",
+".......",
+".......",
+"......P",
+".W....."
+],
+"sol": [
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB",
+"BBWWBBP",
+"WWBBWWB"
+],
+"m": {
+"steps": 47,
+"diag": 21,
+"bocchi": 0,
+"onepath": 4,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 47,
+"ponds": 1,
+"marks": 3,
+"hearts": 1,
+"starts": 0,
+"score": 23.2
+},
+"marks": [
+[
+5,
+1,
+6,
+1,
+"L"
+],
+[
+6,
+1,
+6,
+2,
+"L"
+],
+[
+4,
+0,
+4,
+1,
+"H"
+]
+],
+"n": 7,
+"id": 186
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+"..#####",
+"..#####",
+".......",
+".......",
+"W......",
+".......",
+".......",
+"P....##"
+],
+"sol": [
+"WB#####",
+"BW#####",
+"BWBWBWB",
+"WBWBWBW",
+"WBWBWBW",
+"BWBWBWB",
+"BWBWBWB",
+"PBWBW##"
+],
+"m": {
+"steps": 42,
+"diag": 18,
+"bocchi": 0,
+"onepath": 6,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 42,
+"ponds": 1,
+"marks": 3,
+"hearts": 2,
+"starts": 0,
+"score": 25.2
+},
+"marks": [
+[
+3,
+0,
+4,
+0,
+"H"
+],
+[
+1,
+0,
+2,
+0,
+"H"
+],
+[
+1,
+0,
+1,
+1,
+"L"
+]
+],
+"n": 8,
+"id": 187
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"#B..B.#",
+"#W.B..#",
+"W......",
+"#.BW..#",
+"#W.W..#",
+"#.B#..#"
+],
+"sol": [
+"#BBWBW#",
+"#WWBWB#",
+"WBPBWBW",
+"#WBWBW#",
+"#WPWBW#",
+"#BB#WB#"
+],
+"m": {
+"steps": 21,
+"diag": 9,
+"bocchi": 2,
+"onepath": 3,
+"first": "pond",
+"mark": 0,
+"pond": 2,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 21,
+"ponds": 0,
+"hidden": 2,
+"score": 18.6
+},
+"hidden": 2,
+"n": 7,
+"id": 188
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"BWP..",
+"..B..",
+"...B.",
+"W.B..",
+"B...."
+],
+"sol": [
+"BWPBB",
+"WBBWW",
+"BWWBB",
+"WBBWW",
+"BWWBB"
+],
+"m": {
+"steps": 17,
+"diag": 7,
+"bocchi": 2,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 7,
+"empty": 17,
+"ponds": 1,
+"score": 17.2
+},
+"n": 5,
+"id": 189
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+"#W.##",
+"..###",
+"#.BW#",
+"W....",
+"##.W#"
+],
+"sol": [
+"#WW##",
+"WW###",
+"#BBW#",
+"WWBBW",
+"##WW#"
+],
+"m": {
+"steps": 9,
+"diag": 2,
+"bocchi": 2,
+"onepath": 5,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 9,
+"ponds": 0,
+"score": 15.9
+},
+"n": 5,
+"id": 190
+},
+{
+"stage": "8×8",
+"tut": null,
+"rows": [
+"PPB.BWBW",
+"...WB.BW",
+"WBWBW...",
+"..WBW..B",
+"BW.W..BW",
+"B.B.BWBW",
+"WP.BWBPB",
+"BBWBWBW."
+],
+"sol": [
+"PPBWBWBW",
+"BWBWBWBW",
+"WBWBWBWB",
+"WBWBWBWB",
+"BWBWBWBW",
+"BWBWBWBW",
+"WPWBWBPB",
+"BBWBWBWW"
+],
+"m": {
+"steps": 19,
+"diag": 0,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 41,
+"empty": 19,
+"ponds": 4,
+"score": 5.9
+},
+"n": 8,
+"id": 191
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"WWB.B",
+"B..BW",
+"WP.B.",
+".BBW.",
+"B.B.B"
+],
+"sol": [
+"WWBWB",
+"BBWBW",
+"WPWBW",
+"WBBWB",
+"BWBWB"
+],
+"m": {
+"steps": 9,
+"diag": 1,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 9,
+"ponds": 1,
+"score": 5.4
+},
+"n": 5,
+"id": 192
+},
+{
+"stage": "7×7",
+"tut": null,
+"rows": [
+"..BB..B",
+"...P...",
+"W.....P",
+"B.WW.PB",
+"W.B..W.",
+"....BB.",
+"W...W.."
+],
+"sol": [
+"WWBBWWB",
+"BBWPBBW",
+"WWBBWWP",
+"BBWWBPB",
+"WWBBWWB",
+"BBWWBBW",
+"WWBBWWB"
+],
+"m": {
+"steps": 31,
+"diag": 9,
+"bocchi": 1,
+"onepath": 2,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 15,
+"empty": 31,
+"ponds": 3,
+"score": 13.6
+},
+"n": 7,
+"id": 193
+},
+{
+"stage": "くねくね",
+"tut": null,
+"rows": [
+"##.W..B",
+"##B..W.",
+"##.W###",
+"##P.###",
+".P.B###",
+"WW.B###"
+],
+"sol": [
+"##BWWBB",
+"##BBWWB",
+"##WW###",
+"##PW###",
+"WPBB###",
+"WWBB###"
+],
+"m": {
+"steps": 11,
+"diag": 2,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 9,
+"empty": 11,
+"ponds": 2,
+"score": 6.1
+},
+"n": 7,
+"id": 194
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"WBWB.",
+"W....",
+"B.WB.",
+"...WW",
+"....."
+],
+"sol": [
+"WBWBB",
+"WBPWW",
+"BWWBB",
+"WBBWW",
+"BWWBB"
+],
+"m": {
+"steps": 15,
+"diag": 7,
+"bocchi": 0,
+"onepath": 2,
+"first": "pond",
+"mark": 0,
+"pond": 1,
+"pondcount": 0,
+"nopond": 0,
+"givens": 10,
+"empty": 15,
+"ponds": 0,
+"hidden": 1,
+"score": 10.0
+},
+"hidden": 1,
+"n": 5,
+"id": 195
+},
+{
+"stage": "でこぼこ",
+"tut": null,
+"rows": [
+".W..",
+"....",
+"WW..",
+"....",
+"PW..",
+"....",
+".W.."
+],
+"sol": [
+"WWBB",
+"BBWW",
+"WWBB",
+"BBWW",
+"PWBB",
+"BBWW",
+"WWBB"
+],
+"m": {
+"steps": 22,
+"diag": 11,
+"bocchi": 0,
+"onepath": 3,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 5,
+"empty": 22,
+"ponds": 1,
+"score": 13.7
+},
+"n": 7,
+"id": 196
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+"WBWP.",
+"B.P..",
+"..B..",
+"...B.",
+"WP.BP"
+],
+"sol": [
+"WBWPW",
+"BWPWB",
+"BWBWB",
+"WBWBW",
+"WPWBP"
+],
+"m": {
+"steps": 13,
+"diag": 6,
+"bocchi": 0,
+"onepath": 4,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 8,
+"empty": 13,
+"ponds": 4,
+"score": 12.3
+},
+"n": 5,
+"id": 197
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+"......",
+"......",
+".....#",
+".....#",
+"....##",
+"....##",
+"..WP##"
+],
+"sol": [
+"BBWWBB",
+"WWBBWW",
+"BBWWB#",
+"WWBBW#",
+"BBWW##",
+"WWBB##",
+"BBWP##"
+],
+"m": {
+"steps": 32,
+"diag": 11,
+"bocchi": 2,
+"onepath": 4,
+"first": "mark",
+"mark": 5,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 32,
+"ponds": 1,
+"marks": 5,
+"hearts": 3,
+"starts": 0,
+"score": 20.7
+},
+"marks": [
+[
+5,
+2,
+6,
+2,
+"L"
+],
+[
+5,
+2,
+5,
+3,
+"H"
+],
+[
+4,
+0,
+5,
+0,
+"L"
+],
+[
+4,
+0,
+4,
+1,
+"H"
+],
+[
+3,
+2,
+3,
+3,
+"H"
+]
+],
+"n": 7,
+"id": 198
+},
+{
+"stage": "かさね",
+"tut": null,
+"rows": [
+"WP.B",
+"B...",
+"W...",
+"....",
+".PB.",
+"....",
+"#.B#"
+],
+"sol": [
+"WPBB",
+"BWWB",
+"WBBW",
+"BWWB",
+"WPBW",
+"BWWB",
+"#BB#"
+],
+"m": {
+"steps": 18,
+"diag": 6,
+"bocchi": 2,
+"onepath": 5,
+"first": "orth",
+"mark": 0,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 6,
+"empty": 18,
+"ponds": 2,
+"score": 18.8
+},
+"n": 7,
+"id": 199
+},
+{
+"stage": "5×5",
+"tut": null,
+"rows": [
+".....",
+".....",
+"....P",
+".....",
+"...W."
+],
+"sol": [
+"BBWWB",
+"WWBBW",
+"BBWWP",
+"WWBBW",
+"BBWWB"
+],
+"m": {
+"steps": 23,
+"diag": 5,
+"bocchi": 1,
+"onepath": 10,
+"first": "mark",
+"mark": 3,
+"pond": 0,
+"pondcount": 0,
+"nopond": 0,
+"givens": 1,
+"empty": 23,
+"ponds": 1,
+"marks": 3,
+"hearts": 2,
+"starts": 0,
+"score": 26.8
+},
+"marks": [
+[
+4,
+2,
+4,
+3,
+"H"
+],
+[
+4,
+0,
+4,
+1,
+"H"
+],
+[
+3,
+1,
+4,
+1,
+"L"
+]
+],
+"n": 5,
+"id": 200
 }
 ]

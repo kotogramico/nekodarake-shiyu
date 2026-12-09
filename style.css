@@ -171,6 +171,7 @@ img{-webkit-user-drag:none}
 .mini{display:grid; gap:2px; padding:5px; border-radius:10px; background:#AAB98F url(assets/img/felt_sheet_grass.jpg); background-size:300px}
 .mini i{width:34px; height:34px; border-radius:5px; background:var(--grass); position:relative; display:block}
 .mini i.p{background:var(--pond)}
+.mini i.o{visibility:hidden}
 .mini i.r{background:#F2A08F}
 .mini i.b{background:#9CC7EE}
 .mini i.g{background:#FBE59C}

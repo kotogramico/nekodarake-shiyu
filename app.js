@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-13';
+const VERSION = 'trial-14';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -411,6 +411,7 @@ const DEMO = {
     return `<div class="demo-grid">${pair(1, 'H', 1)}${pair(2, 'L', 1)}
       <span class="demo-h" style="margin-right:0">同じ色</span><span class="demo-h" style="margin-right:0">ちがう色</span></div>`;
   },
+  shape: () => `<div class="demo-row">${mini(4, [['', 1], ['', 1], ['o'], ['o'], ['', 2], ['g'], ['', 1], ['o'], ['o'], ['', 1], ['', 2], ['', 2]], 30)}</div>`,
   hidden1: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['p'], ['', 2], ['', 2]], 30)}</div>`,
   hidden: () => `<div class="demo-row">${mini(5, [['', 1], ['', 1], ['g'], ['', 2], ['', 2]], 30)}<span class="mark">→</span>${mini(1, [['p']], 30)}</div>`,
 };
@@ -422,6 +423,7 @@ const TUT = {
   bocchi: { title: 'ぼっちはさみしい', lines: ['まわり8マスに同じ色の猫がいないと、', 'ひとりぼっちでさみしくなっちゃう。', '角の猫に気をつけて！'] },
   pond: { title: '池があるよ', lines: ['池には猫を置けないよ。', '池をはさむと並びは切れる。', '池は仲間にも数えないよ。'] },
   marks: { title: 'ハートと稲妻', lines: ['ハートでつながったマスは同じ色。', '稲妻でつながったマスはちがう色。', 'ほかのルールはいつもどおりだよ。'] },
+  shape: { title: 'いろんな形の盤面', lines: ['盤面の形がかわっても、ルールは同じ。', '盤面の外は池と同じで、並びを区切るよ。', '曲がり角のナナメも見てね。'] },
   hidden1: { title: '池が隠れているよ', lines: ['この問題には、見えない池があるよ。', '下の「池」ボタンで池を置いて、', '隠れた池をぜんぶ見つけよう。'] },
   hidden: { title: '白も黒もダメなら池', lines: ['白猫でも黒猫でもケンカになるマスは、', '隠れた池！', '残りの数は「池」ボタンに出るよ。'] },
 };
@@ -708,6 +710,10 @@ const Game = {
       this.glow = { marks: g.marks.map(m => m.k) };
     } else if (kind === 'hidden') {
       const d = g.deductions(v).find(d => d.why.kind === 'pond');
+      if (!d) return;
+      this.glow = { tgt: [d.i], src: d.why.src };
+    } else if (kind === 'shape') {
+      const d = g.deductions(v).find(d => d.why.kind === 'diag') || g.deductions(v)[0];
       if (!d) return;
       this.glow = { tgt: [d.i], src: d.why.src };
     } else if (kind === 'pond') {

@@ -364,11 +364,13 @@ def main():
         q['id'] = k + 1
 
     # 追加問題（ハートと稲妻・隠れた池）：make_extra.py が作った extra.json を後ろにつなげる
-    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.json')
-    if os.path.exists(extra):
-        for q in json.load(open(extra, encoding='utf-8')):
-            q['id'] = len(out) + 1
-            out.append(q)
+    # 続き（第29〜200問）：make_more.py が作った more.json
+    for fn in ('extra.json', 'more.json'):
+        extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), fn)
+        if os.path.exists(extra):
+            for q in json.load(open(extra, encoding='utf-8')):
+                q['id'] = len(out) + 1
+                out.append(q)
 
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'puzzles.json')
     for q in out:
