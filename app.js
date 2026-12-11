@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-17';
+const VERSION = 'trial-18';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -154,8 +154,15 @@ function roundedPath(pts, r) {
   return s + 'Z';
 }
 let feltId = 0;
+/* 変形の種類ごとのフェルトの色（草色の写真に色をかける）。青＝池、赤＝違反、薄い緑＝マス と紛れない色 */
+const FELT = { くねくね: '#BFA463', でこぼこ: '#A99CC0', かさね: '#C7B492' };
+function feltTint(id, hex) {
+  const n = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255 / 0.69); // 草色フェルトの明るさ ≒ 0.69
+  const row = (k) => `${(0.3 * k).toFixed(3)} ${(0.59 * k).toFixed(3)} ${(0.11 * k).toFixed(3)} 0 0`;
+  return `<filter id="${id}t" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${row(n[0])} ${row(n[1])} ${row(n[2])} 0 0 0 1 0"/></filter>`;
+}
 /* rows: ['W.P#', ...]  # = 盤面の外, P = 池 */
-function buildBoard(rows, width) {
+function buildBoard(rows, width, stage) {
   const R = rows.length, C = rows[0].length;
   const pad = Math.max(14, Math.min(20, width * 0.055)), g = 2;
   const s = Math.floor(((width - 2 * pad - (C - 1) * g) / C) * 2) / 2;
@@ -167,8 +174,9 @@ function buildBoard(rows, width) {
   const base = pad - g / 2;
   const id = 'felt' + (++feltId);
   const sd = Math.max(6, pad * 0.47);
-  el.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="420" height="420"><image href="${IMG}felt_sheet_grass.jpg" width="420" height="420"/></pattern></defs>
-    <path d="${roundedPath(offsetPoly(loop, base - 1.5), 18)}" fill="#AAB98F"/>
+  const tint = FELT[stage];
+  el.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><defs>${tint ? feltTint(id, tint) : ''}<pattern id="${id}" patternUnits="userSpaceOnUse" width="420" height="420"><image href="${IMG}felt_sheet_grass.jpg" width="420" height="420"${tint ? ` filter="url(#${id}t)"` : ''}/></pattern></defs>
+    <path d="${roundedPath(offsetPoly(loop, base - 1.5), 18)}" fill="${tint || '#AAB98F'}"/>
     <path d="${roundedPath(offsetPoly(loop, base - 1.5), 18)}" fill="url(#${id})"/>
     <path d="${roundedPath(offsetPoly(loop, base - sd), 11)}" fill="none" stroke="#6B4A30" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round"/></svg>`;
   const cells = [];
@@ -554,7 +562,7 @@ const Game = {
     const R = this.geo.R, C = this.geo.C;
     const size = Math.max(200, Math.min(w, h * C / R));
     if (this.board && this.board.w === size) return;
-    this.board = buildBoard(this.q.rows, size); this.board.w = size;
+    this.board = buildBoard(this.q.rows, size, this.q.stage); this.board.w = size;
     addMarks(this.board, this.q.marks, C);
     const host = $('#gBoard'); host.innerHTML = ''; host.appendChild(this.board.el);
     this.board.cells.forEach((c, i) => c && c.addEventListener('pointerdown', (e) => { e.preventDefault(); this.tap(i); }));
@@ -888,7 +896,7 @@ function showClear(G) {
   $('#cPt').textContent = `+${res.pt} pt`;
   $('#cPtSub').textContent = `ごうけい ${S.pt} pt`;
   $('#cKoban').classList.toggle('off', !res.koban);
-  const b = buildBoard(q.sol, 264);
+  const b = buildBoard(q.sol, 264, q.stage);
   const vals = { W: 1, B: 2 };
   q.sol.forEach((row, r) => [...row].forEach((ch, c) => {
     const cell = b.cells[r * row.length + c];
