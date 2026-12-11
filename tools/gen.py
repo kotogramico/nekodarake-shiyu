@@ -365,8 +365,8 @@ def main():
         q['id'] = k + 1
 
     # 追加問題（ハートと稲妻・隠れた池）：make_extra.py が作った extra.json を後ろにつなげる
-    # 続き（第29〜200問）：make_more.py が作った more.json
-    for fn in ('extra.json', 'more.json'):
+    # 続き（第29〜200問）：make_more.py が作った more.json、第201〜500問：make_rand.py が作った rand.json
+    for fn in ('extra.json', 'more.json', 'rand.json'):
         extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), fn)
         if os.path.exists(extra):
             for q in json.load(open(extra, encoding='utf-8')):
