@@ -1,7 +1,7 @@
 // ネコだらけ 試遊版：オフラインでも遊べるようにするキャッシュ
 // 中身を更新したら VERSION を上げる
-const VERSION = 'nekodarake-trial-20';
-const CORE = ['./', 'index.html', 'style.css?v=20', 'app.js?v=20', 'puzzles.js?v=20', 'manifest.webmanifest'];
+const VERSION = 'nekodarake-trial-21';
+const CORE = ['./', 'index.html', 'style.css?v=21', 'app.js?v=21', 'puzzles.js?v=21', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

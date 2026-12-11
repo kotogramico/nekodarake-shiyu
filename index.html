@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <div id="app">
@@ -35,7 +35,7 @@
         <button data-act="records"><img src="assets/img/btn_records.png" alt="きろく" style="width:66px"></button>
         <button data-act="settings"><img src="assets/img/btn_settings.png" alt="せってい" style="width:70px"></button>
       </nav>
-      <p class="h-trial">テスト版</p>
+      <button class="h-trial">テスト版</button>
     </div>
   </section>
 
@@ -56,7 +56,7 @@
     </div>
     <div class="g-tools">
       <button class="tool" id="gUndo"><img src="assets/img/icon_undo.png" alt=""><span>もどす</span></button>
-      <button class="tool" id="gHint"><img src="assets/img/icon_hint.png" alt=""><span>ヒント</span></button>
+      <button class="tool" id="gHint"><img src="assets/img/icon_hint.png" alt=""><span>ヒント</span><i class="koban-n" id="gKoban"><img src="assets/img/koban.png" alt="小判"><span>3</span></i></button>
       <button class="tool" id="gRestart"><img src="assets/img/icon_restart.png" alt=""><span>さいしょから</span></button>
     </div>
   </section>
@@ -106,6 +106,10 @@
       <button class="row link" id="sReset"><span>記録をぜんぶ消す</span><span class="arr">›</span></button>
       <a class="row link" href="https://kotogramico.com/apps/nekodarake/privacy/" target="_blank" rel="noopener"><span>プライバシーポリシー</span><span class="arr">›</span></a>
     </section>
+    <section class="page s-page" id="sShop" hidden>
+      <button class="row link" id="sNoAds"><span>広告を消す</span><span class="arr">›</span></button>
+      <button class="row link" id="sRestore"><span>購入を復元</span><span class="arr">›</span></button>
+    </section>
     <p class="s-note">iPhoneのマナーモード中は音が出ません</p>
   </section>
 
@@ -132,7 +136,7 @@
   <div id="toast"></div>
   <div id="iris"><div class="hole"></div></div>
 </div>
-<script src="puzzles.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="puzzles.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

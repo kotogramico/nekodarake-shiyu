@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ（クローズドテスト版） */
-const VERSION = 'trial-20';
+const VERSION = 'trial-21';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -15,7 +15,7 @@ function load() {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && s.v === 1) return s;
   } catch (e) {}
-  return { v: 1, settings: { bgm: true, se: true }, cur: 0, rec: {}, play: {}, seen: {}, pt: 0, koban: 0, firstOpen: Date.now() };
+  return { v: 1, settings: { bgm: true, se: true }, cur: 0, rec: {}, play: {}, seen: {}, pt: 0, koban: 3, kobanV: 1, firstOpen: Date.now() };
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function rec(id) {
@@ -48,7 +48,7 @@ const Snd = {
   },
   updateBgm() {
     if (!this.bgm) return;
-    if (S.settings.bgm && !document.hidden) { const p = this.bgm.play(); if (p) p.catch(() => {}); }
+    if (S.settings.bgm && !document.hidden && !Ads.busy) { const p = this.bgm.play(); if (p) p.catch(() => {}); }
     else this.bgm.pause();
   },
   play(n, vol = 1) {
@@ -335,6 +335,7 @@ function show(name) {
   const prev = screen; screen = name;
   if (prev === 'game' && name !== 'game') Game.leave();
   closePop();
+  if (typeof Ads !== 'undefined') Ads.update();
   fitScreens();
 }
 function fitScreens() {
@@ -513,6 +514,7 @@ const Game = {
 
   open(idx) {
     this.idx = idx; this.q = P[idx]; this.geo = new Geo(this.q); this.cleared = false;
+    updateHintBadge();
     const id = this.q.id;
     // 問題を作り直したとき、前の問題のとちゅうの盤面を持ち込まない
     const sig = this.q.rows.join('/'), old = S.play[id];
@@ -686,9 +688,13 @@ const Game = {
   },
 
   /* ---------- ヒント ---------- */
-  hint() {
+  hint(paid) {
     if (this.cleared) return;
     const r = rec(this.q.id), v = this.st.v, g = this.geo;
+    // 小判を使うのは「新しいヒント」と「まちがい探し」のとき。光ったマスに猫を座らせる2回目は無料
+    const h0 = this.st.hint;
+    const isNew = g.cells.some(i => v[i] && v[i] !== g.sol[i]) || !(h0 && !v[h0.i]);
+    if (isNew && !paid && !payHint(r, () => this.hint(true))) return;
     this.act('ヒント');
     r.hints++;
     // 1. 間違いがあれば先に教える
@@ -829,7 +835,7 @@ const Game = {
     const firstClear = !r.cleared;
     r.cleared = true; r.clears++; r.time = Math.round(t / 1000); r.clearedAt = new Date().toISOString();
     const pt = 10 + (r.viols === 0 ? 10 : 0) + (r.hints === 0 ? 5 : 0) + Math.max(0, g.R - 4) * 2;
-    const koban = r.nomiss ? 1 : 0;
+    const koban = firstClear && r.nomiss && S.koban < KOBAN_MAX ? 1 : 0;
     if (firstClear) { S.pt += pt; S.koban += koban; }
     this.result = { t, pt, koban, viols: r.viols, hints: r.hints, nomiss: r.nomiss };
     delete S.play[this.q.id];
@@ -906,8 +912,11 @@ function showClear(G) {
   $('#cBoard').innerHTML = ''; $('#cBoard').appendChild(b.el);
   $('#cNext').textContent = G.idx + 1 < P.length ? 'つぎへ' : 'おわり';
   show('clear');
+  Ads.preInter();
 }
-$('#cNext').onclick = () => {
+$('#cNext').onclick = async () => {
+  if (Ads.busy) return;
+  await Ads.inter(); // クリアのあと、前の広告から3分以上たっていれば
   if (S.cur < P.length) Iris.run($('#cBoard'), () => Game.open(S.cur), () => $('#gBoard'));
   else goHome();
 };
@@ -933,7 +942,7 @@ $('#btnPlay').onclick = () => {
 };
 $$('.h-nav button').forEach(b => b.onclick = () => {
   Snd.unlock(); Snd.meow();
-  if (b.dataset.act === 'settings') { syncSwitches(); show('settings'); }
+  if (b.dataset.act === 'settings') { syncSwitches(); Shop.render(); show('settings'); }
   else toast('テスト版ではまだ使えないよ');
 });
 
@@ -942,7 +951,7 @@ $('#sHome').onclick = () => goHome();
 $('#sLog').onclick = () => { $('#logText').value = buildLog(); show('log'); };
 $('#lBack').onclick = () => { syncSwitches(); show('settings'); };
 $('#sReset').onclick = () => confirmBox('記録を消す？', '進み具合とログがぜんぶ消えるよ', '消す', () => {
-  const keep = S.settings; localStorage.removeItem(KEY); S = load(); S.settings = keep;
+  const keep = S.settings, noads = S.noads; localStorage.removeItem(KEY); S = load(); S.settings = keep; S.noads = noads;
   save(); toast('消したよ');
 });
 function logWithMemo() {
@@ -980,7 +989,7 @@ function buildLog() {
   const ua = navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/);
   const app = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? `・アプリ(${Capacitor.getPlatform()})` : '';
   const out = [`ネコだらけ テストログ ${VERSION}${app}`, `書き出し ${ds(d)}　端末 ${ua ? ua[0] : 'PC'}${matchMedia('(display-mode: standalone)').matches ? '（ホーム画面）' : ''}`,
-    `クリア ${P.filter(q => S.rec[q.id] && S.rec[q.id].cleared).length}/${P.length}問　ポイント ${S.pt}　小判 ${S.koban}`, ''];
+    `クリア ${clearedCount()}/${P.length}問　ポイント ${S.pt}　小判 ${S.koban}　動画ヒント ${S.adHints || 0}回${S.noads ? '　広告なし購入済み' : ''}`, ''];
   P.forEach((q, k) => {
     const r = S.rec[q.id]; const pl = S.play[q.id];
     if (!r || (!r.cleared && (!pl || pl.start == null) && !r.hints)) return;
@@ -998,6 +1007,190 @@ function buildLog() {
   out.push('', '盤面の見方: W=白 B=黒 P=池 p=見つけた隠れた池 .=空き（行を/で区切り）');
   return out.join('\n');
 }
+
+/* ================= 小判・広告・課金 ================= */
+// 設計書：ヒントは小判1枚。小判がなければ動画広告1本で1回。「広告なし」を買った人は小判なしで使い放題。
+// 練習（第1〜5問）のヒントは無料。バナーと全画面広告は10問クリアするまで出さない。
+const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const PLAT = NATIVE ? Capacitor.getPlatform() : 'web';
+const KOBAN_MAX = 10, FREE_HINT_UPTO = 5, AD_FREE_UPTO = 10, INTER_GAP = 3 * 60 * 1000;
+const NOADS_ID = 'com.kotogramico.nekodarake.remove_ads';
+const AD_TESTING = true; // 本番に出すときは false にして、下の広告IDを自分のものに差しかえる
+const AD_IDS = { // いまは Google のテスト広告ID
+  ios: { banner: 'ca-app-pub-3940256099942544/2435281174', inter: 'ca-app-pub-3940256099942544/4411468910', reward: 'ca-app-pub-3940256099942544/1712485313' },
+  android: { banner: 'ca-app-pub-3940256099942544/9214589741', inter: 'ca-app-pub-3940256099942544/1033173712', reward: 'ca-app-pub-3940256099942544/5224354917' },
+};
+function clearedCount() { return P.filter(q => S.rec[q.id] && S.rec[q.id].cleared).length; }
+function today() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+function loginBonus() {
+  if (S.kobanV !== 1) { S.kobanV = 1; S.koban = Math.max(S.koban || 0, 3); } // 前からの人にも最初の3枚
+  const t = today();
+  if (S.lastLogin === t) return;
+  const first = !S.lastLogin; S.lastLogin = t;
+  if (!first && S.koban < KOBAN_MAX) { S.koban++; setTimeout(() => toast('ログインボーナス　小判を1枚もらったよ'), 700); }
+  save();
+}
+function hintFree() { return S.noads || Game.idx < FREE_HINT_UPTO; }
+function updateHintBadge() {
+  const e = $('#gKoban'); if (!e) return;
+  e.classList.toggle('free', hintFree());
+  e.querySelector('span').textContent = hintFree() ? (S.noads ? '∞' : '無料') : S.koban;
+}
+// ヒントを使ってよければ true。小判がないときは動画の案内を出して false（見終わったら go を呼ぶ）
+function payHint(r, go) {
+  if (hintFree()) return true;
+  if (S.koban > 0) { S.koban--; r.kobanUsed = (r.kobanUsed || 0) + 1; save(); updateHintBadge(); return true; }
+  const extra = NATIVE ? '<br><small>「せってい」で広告を消すと<br>ヒントは使い放題になるよ。</small>' : '';
+  modal(`<p class="m-title"><img src="${IMG}koban.png" alt="" style="width:28px;vertical-align:-6px"> 小判がないよ</p>
+    <div class="m-line">動画を1本見ると、ヒントを1回使えるよ。<br><small>小判は、毎日のログインと<br>お手付きなしのクリアでもらえるよ。</small>${extra}</div>`,
+    [{ label: 'やめる' }, { label: '動画を見る', main: true, fn: async () => {
+      if (await Ads.reward()) { r.adHints = (r.adHints || 0) + 1; S.adHints = (S.adHints || 0) + 1; save(); go(); }
+    } }]);
+  return false;
+}
+
+const Ads = {
+  ready: false, bannerOn: false, shown: false, h: 0, busy: false, lastInter: Date.now(), interP: null,
+  get P() { return NATIVE && Capacitor.Plugins.AdMob; },
+  ids() { return AD_IDS[PLAT]; },
+  async init() {
+    if (!this.P) return;
+    try {
+      await this.P.initialize({ initializeForTesting: AD_TESTING, maxAdContentRating: 'General', tagForChildDirectedTreatment: false, tagForUnderAgeOfConsent: false });
+      try { // ヨーロッパなどで必要な同意画面
+        const c = await this.P.requestConsentInfo();
+        if (c.isConsentFormAvailable && c.status === 'REQUIRED') await this.P.showConsentForm();
+      } catch (e) {}
+      this.P.addListener('bannerAdSizeChanged', (s) => { this.h = (s && s.height) || 0; this.pad(); });
+      this.ready = true;
+      this.update();
+    } catch (e) { console.log('AdMob init', e); }
+  },
+  want() { return this.ready && !S.noads && (screen === 'home' || screen === 'game') && clearedCount() >= AD_FREE_UPTO; },
+  pad() {
+    const v = this.bannerOn && this.h ? this.h + 'px' : '0px';
+    if (document.documentElement.style.getPropertyValue('--ad') === v) return;
+    document.documentElement.style.setProperty('--ad', v);
+    fitScreens();
+  },
+  async update() {
+    if (!this.P || !this.ready) return;
+    const want = this.want();
+    if (want === this.bannerOn) return;
+    this.bannerOn = want;
+    this.pad();
+    try {
+      if (!want) await this.P.hideBanner();
+      else if (this.shown) await this.P.resumeBanner();
+      else { this.shown = true; await this.P.showBanner({ adId: this.ids().banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0, isTesting: AD_TESTING }); }
+    } catch (e) { console.log('banner', e); }
+  },
+  wantInter() { return this.ready && !S.noads && clearedCount() > AD_FREE_UPTO && Date.now() - this.lastInter >= INTER_GAP; },
+  preInter() { // クリア画面を見ている間に読みこんでおく
+    if (!this.wantInter() || this.interP) return;
+    this.interP = this.P.prepareInterstitial({ adId: this.ids().inter, isTesting: AD_TESTING }).then(() => true, () => false);
+  },
+  async inter() {
+    if (!this.wantInter() || !this.interP) return;
+    const ok = await this.interP; this.interP = null;
+    if (!ok) return;
+    await this.full(() => this.P.showInterstitial(), ['interstitialAdDismissed', 'interstitialAdFailedToShow']);
+    this.lastInter = Date.now();
+  },
+  // 全画面の広告を出して、閉じられるまで待つ（その間はBGMを止める）
+  async full(showFn, endEvents, extra) {
+    this.busy = true; Snd.updateBgm(); if (screen === 'game') Game.clockRun(false);
+    const hs = [];
+    try {
+      await new Promise(async (done) => {
+        for (const ev of endEvents) hs.push(await this.P.addListener(ev, () => done()));
+        for (const [ev, fn] of extra || []) hs.push(await this.P.addListener(ev, fn));
+        try { await showFn(); } catch (e) { done(); }
+      });
+    } finally {
+      hs.forEach(h => h.remove());
+      this.busy = false; Snd.updateBgm(); if (screen === 'game') Game.clockRun(!document.hidden);
+    }
+  },
+  async reward() {
+    if (!this.P) { // Web版（試遊）は動画のかわりにお知らせだけ
+      return new Promise(ok => modal('<p class="m-title">動画広告</p><div class="m-line">アプリ版では、ここで<br>動画広告が流れるよ。<br><small>テスト版なので、このままヒントを使えるよ。</small></div>',
+        [{ label: 'ヒントを使う', main: true, fn: () => ok(true) }]));
+    }
+    if (!this.ready) { toast('動画を読みこめなかったよ。通信を確かめてね'); return false; }
+    toast('動画を読みこみ中…');
+    try { await this.P.prepareRewardVideoAd({ adId: this.ids().reward, isTesting: AD_TESTING }); }
+    catch (e) { toast('動画を読みこめなかったよ。少したってからためしてね'); return false; }
+    let got = false;
+    await this.full(async () => { const r = await this.P.showRewardVideoAd(); if (r) got = true; },
+      ['onRewardedVideoAdDismissed', 'onRewardedVideoAdFailedToShow'], [['onRewardedVideoAdReward', () => { got = true; }]]);
+    if (!got) toast('最後まで見るとヒントが使えるよ');
+    return got;
+  },
+};
+
+const Shop = {
+  price: '', ok: false,
+  get P() { return NATIVE && Capacitor.Plugins.NativePurchases; },
+  async init() {
+    if (!this.P) return;
+    $('#sShop').hidden = false;
+    try {
+      const r = await this.P.getProducts({ productIdentifiers: [NOADS_ID], productType: 'inapp' });
+      const p = r && r.products && r.products[0];
+      if (p) { this.price = p.priceString; this.ok = true; }
+    } catch (e) { console.log('products', e); }
+    try { this.P.addListener('transactionUpdated', (t) => { if (this.owns([t])) this.grant(true); }); } catch (e) {}
+    await this.check();
+    this.render();
+  },
+  owns(list) {
+    return (list || []).some(t => t && t.productIdentifier === NOADS_ID &&
+      (PLAT !== 'android' || t.purchaseState == null || String(t.purchaseState) === '1') && !t.revocationDate);
+  },
+  async check() {
+    try { const r = await this.P.getPurchases({ productType: 'inapp' }); if (this.owns(r && r.purchases)) this.grant(false); } catch (e) {}
+  },
+  grant(say) {
+    const was = S.noads; S.noads = true; save();
+    Ads.update(); updateHintBadge(); this.render();
+    if (say && !was) toast('ありがとう！ 広告を消したよ');
+  },
+  render() {
+    const e = $('#sNoAds'); if (!e) return;
+    e.querySelector('span').innerHTML = S.noads ? '広告なし <small>（ありがとう！）</small>' : `広告を消す <small>${this.price || ''}</small>`;
+  },
+  ask() {
+    if (S.noads) { toast('もう広告は消えているよ。ありがとう！'); return; }
+    if (!this.ok) { toast('いまは買えないよ。少したってからためしてね'); return; }
+    modal(`<p class="m-title">広告を消す</p><div class="m-line">バナーとクリア後の広告が出なくなるよ。<br>ヒントも、小判なしで使い放題に。<br><small>1回買えば、ずっとそのまま（買い切り）。</small></div>`,
+      [{ label: 'やめる' }, { label: `${this.price}で買う`, main: true, fn: () => this.buy() }]);
+  },
+  async buy() {
+    try {
+      const t = await this.P.purchaseProduct({ productIdentifier: NOADS_ID, productType: 'inapp', quantity: 1 });
+      if (this.owns([t])) this.grant(true); else toast('お支払いの確認を待っているよ');
+    } catch (e) { if (!/cancel/i.test(String(e && (e.message || e)))) toast('買えなかったよ。少したってからためしてね'); }
+  },
+  async restore() {
+    try { await this.P.restorePurchases(); } catch (e) {}
+    await this.check();
+    toast(S.noads ? '購入を復元したよ' : '復元できる購入が見つからなかったよ');
+  },
+};
+// 広告のテスト用（AD_TESTING のときだけ）：「テスト版」の文字を5回たたくと、10問クリアした状態にして小判を0枚にする
+let devTaps = [];
+$('.h-trial').onclick = () => {
+  if (!AD_TESTING) return;
+  devTaps = devTaps.filter(t => Date.now() - t < 10000).concat(Date.now());
+  if (devTaps.length < 5) return;
+  devTaps = [];
+  P.slice(0, AD_FREE_UPTO).forEach(q => { rec(q.id).cleared = true; });
+  S.cur = Math.max(S.cur, AD_FREE_UPTO); S.koban = 0; Ads.lastInter = 0; save();
+  goHome(); toast('広告テスト：10問クリア・小判0枚にしたよ');
+};
+$('#sNoAds').onclick = () => Shop.ask();
+$('#sRestore').onclick = () => Shop.restore();
 
 /* ================= アプリの裏表 ================= */
 document.addEventListener('visibilitychange', () => {
@@ -1017,6 +1210,8 @@ addEventListener('pagehide', () => { if (screen === 'game') Game.clockRun(false)
   }
   const m = location.search.match(/[?&]q=(\d+)/); // 作者の確認用: ?q=5 で第5問へ
   if (m) { const k = Math.max(1, Math.min(P.length, +m[1])) - 1; S.cur = k; save(); history.replaceState(null, '', location.pathname); }
+  loginBonus();
   goHome();
+  Ads.init(); Shop.init();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
