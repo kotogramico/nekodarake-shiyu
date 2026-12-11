@@ -73,12 +73,13 @@ def density(r):
 
 def main():
     rng = random.Random(2900)
+    rng2 = random.Random(2901)  # やさしい変形用（正方形の問題が変わらないよう別の乱数）
     path = os.path.join(HERE, '..', 'puzzles.json')
     seen = set()
     for f in ('puzzles.json',):
         p = os.path.join(HERE, '..', f)
         if os.path.exists(p):
-            seen |= {make.key_of(q) for q in json.load(open(p, encoding='utf-8'))}
+            seen |= {make.key_of(q) for q in json.load(open(p, encoding='utf-8')) if q['id'] <= 28}  # 第29問以降は自分が作るもの
     out = []
     want = {'やさしい': 3, 'ふつう': 4, 'むずかしい': 3}
     with Pool() as P:
@@ -112,6 +113,36 @@ def main():
                 pick += rest[len(rest) // 3: len(rest) // 3 + (10 - len(pick))]
             else:
                 pick = [cands[len(cands) // 4], cands[len(cands) // 2]]
+            # 四角ばかりで見た目に飽きないよう、やさしい変形を早めから混ぜる（試遊の感想 12/11）
+            #   第29問：最初の変形（案内つき）、第31〜60問：10問に1問、第61〜100問：10問に2問以上
+            if first < 101:
+                need = 1 if first < 61 else 2
+                have = sum(1 for r in pick if r['shape'] in SHAPES and r['level'] == 'やさしい')
+                if need > have:
+                    jobs = [(rng2.choice(SHAPES), ('auto',), (0, 2), -1, rng2.randrange(1 << 30), {}) for _ in range(40)]
+                    easy = []
+                    for r in P.imap_unordered(make.worker, jobs):
+                        if not r or r['qa']['answers'] != 1:
+                            continue
+                        k = make.key_of(r)
+                        if k in seen:
+                            continue
+                        r['level'] = make.level_name(r['m'], len(''.join(r['rows']).replace('#', '').replace('P', '')))
+                        if r['level'] == 'やさしい':
+                            easy.append((k, r))
+                    easy.sort(key=lambda kr: density(kr[1]))
+                    pick.sort(key=density)
+                    if first < 31:
+                        slots = [0]  # 第29問
+                    else:
+                        slots = [i for i, r in enumerate(pick) if r['level'] == 'やさしい' and r['shape'] not in SHAPES]
+                        slots = slots[1:] + slots[:1]  # いちばんやさしい四角は残す
+                    for j in slots[:need - have]:
+                        if not easy:
+                            break
+                        k, r = easy.pop(len(easy) // 3 if first >= 31 else 0)
+                        seen.add(k)
+                        pick[j] = r
             pick.sort(key=density)
             for r in pick:
                 q = dict(stage=r['shape'], tut=None, rows=r['rows'], sol=r['sol'], m=r['m'])
