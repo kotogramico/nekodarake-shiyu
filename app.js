@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ（クローズドテスト版） */
-const VERSION = 'trial-22';
+const VERSION = 'trial-23';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -460,11 +460,11 @@ const TUT = {
   diag1: { title: 'ナナメもなかよし', lines: ['同じ色の猫がナナメにとなり合うのも、', 'なかよしのペアだよ。'] },
   diag: { title: 'ナナメ3匹もケンカ！', lines: ['でも、ナナメに3匹並ぶとケンカ。', 'ナナメの並びも見てね。'] },
   bocchi: { title: 'ぼっちはさみしい', lines: ['まわり8マスに同じ色の猫がいないと、', 'ひとりぼっちでさみしくなっちゃう。', '角の猫に気をつけて！'] },
-  pond: { title: '池があるよ', lines: ['池には猫を置けないよ。', '池をはさむと並びは切れる。', '池は仲間にも数えないよ。'] },
+  pond: { title: '池があるよ', lines: ['池に猫は置けないよ。', '池を挟んだら並びは切れるよ。'] },
   marks: { title: 'ハートと稲妻', lines: ['ハートでつながったマスは同じ色。', '稲妻でつながったマスはちがう色。', 'ほかのルールはいつもどおりだよ。'] },
   shape: { title: 'いろんな形の盤面', lines: ['盤面の形がかわっても、ルールは同じ。', '盤面の外は池と同じで、並びを区切るよ。', '曲がり角のナナメも見てね。'] },
   hidden1: { title: '池が隠れているよ', lines: ['この問題には、見えない池があるよ。', '下の「池」ボタンで池を置いて、', '隠れた池をぜんぶ見つけよう。'] },
-  hidden: { title: '白も黒もダメなら池', lines: ['白猫でも黒猫でもケンカになるマスは、', '隠れた池！', '残りの数は「池」ボタンに出るよ。'] },
+  hidden: { title: '白も黒もダメなら池', lines: ['白猫でも黒猫でもケンカになるマスは、', '隠れた池！', '置く池の数は、「池」ボタンに出るよ。'] },
 };
 function showTutorial(kind, then) {
   const t = TUT[kind], t0 = Date.now();
@@ -479,7 +479,7 @@ function showRules() {
   const sm = (h) => h.replace(/34px/g, '22px').replace('class="mini"', 'class="mini sm"');
   let items = `<div class="rule-item">${mini(3, [['r', 1, 'angry'], ['r', 1, 'angry'], ['r', 1, 'angry']])}<div class="txt"><span class="t1">3匹並ぶとケンカ</span><span class="t2">${k.has('diag') ? 'タテ・ヨコ・ナナメ' : 'タテ・ヨコ'}</span></div></div>`;
   if (k.has('bocchi')) items += `<div class="rule-item">${sm(mini(3, [['', 2], ['', 2], ['', 2], ['', 2], ['b', 1, 'sad'], ['', 2], ['', 2], ['', 2], ['', 2]]))}<div class="txt"><span class="t1">ぼっちはさみしい</span><span class="t2">まわり8マスに仲間を</span></div></div>`;
-  if (pond) items += `<div class="rule-item">${mini(3, [['', 1], ['p'], ['', 1]])}<div class="txt"><span class="t1">池には置けない</span><span class="t2">並びを切る・仲間じゃない</span></div></div>`;
+  if (pond) items += `<div class="rule-item">${mini(3, [['', 1], ['p'], ['', 1]])}<div class="txt"><span class="t1">池には置けない</span><span class="t2">並びを切る</span></div></div>`;
   if (S.seen.marks || (Game.q && Game.q.marks)) items += `<div class="rule-item"><div class="mk-pair">${mini(1, [['', 1]], 26)}<span class="mk-demo">${MARK_SVG.H}</span>${mini(1, [['', 1]], 26)}<span class="mk-demo">${MARK_SVG.L}</span>${mini(1, [['', 2]], 26)}</div><div class="txt"><span class="t1">ハートと稲妻</span><span class="t2">ハート同じ色・稲妻ちがう色</span></div></div>`;
   if (S.seen.hidden || (Game.q && Game.q.hidden)) items += `<div class="rule-item">${mini(3, [['', 1], ['p'], ['', 2]])}<div class="txt"><span class="t1">隠れた池</span><span class="t2">白も黒もダメなマスは池</span></div></div>`;
   modal(`<p class="m-title">ルール</p>
