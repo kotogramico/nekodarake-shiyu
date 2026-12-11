@@ -149,6 +149,8 @@ img{-webkit-user-drag:none}
   font:12px/1.5 ui-monospace,Menlo,monospace; color:var(--ink); padding:10px; resize:none; white-space:pre; overflow:auto;
   -webkit-user-select:text; user-select:text}
 #log .btn-next{flex:none}
+#logMemo{flex:none; height:84px; width:100%; margin:12px 0 0; border-radius:12px; border:2px dashed var(--dash); background:#fff; padding:10px; font:inherit; font-size:14px; resize:none}
+.l-copy{flex:none; margin-top:8px; background:none; border:none; color:var(--ink); text-decoration:underline; font:inherit; font-size:14px}
 
 /* ---------- 重ねもの ---------- */
 .panel{position:absolute; right:14px; top:calc(var(--st) + 60px); width:210px; padding:6px 18px; z-index:20;
@@ -215,3 +217,4 @@ img{-webkit-user-drag:none}
 .mk-demo svg{width:100%; height:100%}
 .mk-pair.sm svg{width:20px; height:20px}
 .mk-pair.sm{width:48px}
+a.row.link{color:inherit; text-decoration:none; box-sizing:border-box}

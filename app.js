@@ -1,6 +1,6 @@
 'use strict';
-/* ネコだらけ 試遊版 */
-const VERSION = 'trial-18';
+/* ネコだらけ（クローズドテスト版） */
+const VERSION = 'trial-19';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -934,7 +934,7 @@ $('#btnPlay').onclick = () => {
 $$('.h-nav button').forEach(b => b.onclick = () => {
   Snd.unlock(); Snd.meow();
   if (b.dataset.act === 'settings') { syncSwitches(); show('settings'); }
-  else toast('試遊版ではまだ使えないよ');
+  else toast('テスト版ではまだ使えないよ');
 });
 
 /* ================= せってい・ログ ================= */
@@ -945,8 +945,20 @@ $('#sReset').onclick = () => confirmBox('記録を消す？', '進み具合と�
   const keep = S.settings; localStorage.removeItem(KEY); S = load(); S.settings = keep;
   save(); toast('消したよ');
 });
+function logWithMemo() {
+  const memo = $('#logMemo').value.trim();
+  return (memo ? `【感想】\n${memo}\n\n` : '') + $('#logText').value;
+}
+$('#lSend').onclick = async () => {
+  const txt = logWithMemo();
+  if (navigator.share) {
+    try { await navigator.share({ title: 'ネコだらけ 感想とログ', text: txt }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  $('#lCopy').onclick();
+};
 $('#lCopy').onclick = async () => {
-  const txt = $('#logText').value;
+  const txt = logWithMemo();
   let ok = false;
   try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
   if (!ok) {
@@ -960,7 +972,7 @@ function buildLog() {
   const ds = (t) => `${t.getMonth() + 1}/${t.getDate()} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
   const sec = (s) => Math.floor(s / 60) + ':' + pad(s % 60);
   const ua = navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/);
-  const out = [`ネコだらけ 試遊ログ ${VERSION}`, `書き出し ${ds(d)}　端末 ${ua ? ua[0] : 'PC'}${matchMedia('(display-mode: standalone)').matches ? '（ホーム画面）' : ''}`,
+  const out = [`ネコだらけ テストログ ${VERSION}`, `書き出し ${ds(d)}　端末 ${ua ? ua[0] : 'PC'}${matchMedia('(display-mode: standalone)').matches ? '（ホーム画面）' : ''}`,
     `クリア ${P.filter(q => S.rec[q.id] && S.rec[q.id].cleared).length}/${P.length}問　ポイント ${S.pt}　小判 ${S.koban}`, ''];
   P.forEach((q, k) => {
     const r = S.rec[q.id]; const pl = S.play[q.id];

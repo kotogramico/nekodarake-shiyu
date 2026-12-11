@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>ネコだらけ 試遊版</title>
+<title>ネコだらけ</title>
 <meta name="theme-color" content="#ECE8DF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <div id="app">
@@ -35,7 +35,7 @@
         <button data-act="records"><img src="assets/img/btn_records.png" alt="きろく" style="width:66px"></button>
         <button data-act="settings"><img src="assets/img/btn_settings.png" alt="せってい" style="width:70px"></button>
       </nav>
-      <p class="h-trial">試遊版</p>
+      <p class="h-trial">テスト版</p>
     </div>
   </section>
 
@@ -102,8 +102,9 @@
       <label class="row"><span>こうかおん</span><input type="checkbox" class="sw" data-set="se"></label>
     </section>
     <section class="page s-page">
-      <button class="row link" id="sLog"><span>ログを見る</span><span class="arr">›</span></button>
+      <button class="row link" id="sLog"><span>感想とログを送る</span><span class="arr">›</span></button>
       <button class="row link" id="sReset"><span>記録をぜんぶ消す</span><span class="arr">›</span></button>
+      <a class="row link" href="https://kotogramico.com/apps/nekodarake/privacy/" target="_blank" rel="noopener"><span>プライバシーポリシー</span><span class="arr">›</span></a>
     </section>
     <p class="s-note">iPhoneのマナーモード中は音が出ません</p>
   </section>
@@ -112,12 +113,14 @@
   <section id="log" class="screen">
     <header class="s-top">
       <button class="ic" id="lBack"><img src="assets/img/icon_home.png" alt="もどる"></button>
-      <span class="s-title">ログ</span>
+      <span class="s-title">感想とログ</span>
       <span style="width:40px"></span>
     </header>
+    <textarea id="logMemo" placeholder="ひとこと感想（なくてもOK）&#10;例：第13問でナナメに気づかなかった"></textarea>
     <textarea id="logText" readonly></textarea>
-    <button class="btn-next" id="lCopy">ぜんぶコピー</button>
-    <p class="s-note">コピーしてLINEに貼りつけてね</p>
+    <button class="btn-next" id="lSend">送る</button>
+    <button class="l-copy" id="lCopy">コピーだけする</button>
+    <p class="s-note">「送る」でLINEやメールを選んで、作者に送ってね。<br>ログには名前やメールなどは入りません。</p>
   </section>
 
   <!-- 重ねて出すもの -->
@@ -129,7 +132,7 @@
   <div id="toast"></div>
   <div id="iris"><div class="hole"></div></div>
 </div>
-<script src="puzzles.js?v=18"></script>
-<script src="app.js?v=18"></script>
+<script src="puzzles.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
