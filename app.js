@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ 試遊版 */
-const VERSION = 'trial-16';
+const VERSION = 'trial-17';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -103,13 +103,41 @@ function outlineLoop(mask) { // mask[r][c] = 盤面のマスか
     return !((a[0] === v[0] && v[0] === b[0]) || (a[1] === v[1] && v[1] === b[1]));
   });
 }
+/* へこんだ角の半マスをフェルトで埋める：外のマスが、となり合う2辺だけで盤面に接していたら、
+   その角を斜めに切る（盤面の外のまま。猫は置けない。見た目だけ） */
+function cutCorners(pts, mask) {
+  const R = mask.length, C = mask[0].length, inn = (r, c) => r >= 0 && c >= 0 && r < R && c < C && mask[r][c];
+  const n = pts.length, out = [];
+  pts.forEach((v, i) => {
+    const [x, y] = v;
+    const around = [[y - 1, x - 1], [y - 1, x], [y, x - 1], [y, x]];
+    const outs = around.filter(([r, c]) => !inn(r, c));
+    if (outs.length === 1) {
+      const [r, c] = outs[0];
+      const touch = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => inn(a, b)).length;
+      if (touch === 2) {
+        const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+        const u = (p) => { const l = Math.hypot(p[0] - x, p[1] - y); return [x + (p[0] - x) / l, y + (p[1] - y) / l]; };
+        out.push(u(a), u(b));
+        return;
+      }
+    }
+    out.push(v);
+  });
+  // 重なった点・一直線上の点を間引く
+  const q = out.filter((v, i) => { const w = out[(i + 1) % out.length]; return Math.hypot(v[0] - w[0], v[1] - w[1]) > 1e-6; });
+  return q.filter((v, i) => {
+    const a = q[(i - 1 + q.length) % q.length], b = q[(i + 1) % q.length];
+    return Math.abs((v[0] - a[0]) * (b[1] - v[1]) - (v[1] - a[1]) * (b[0] - v[0])) > 1e-6;
+  });
+}
 function offsetPoly(pts, d) {
   const n = pts.length;
+  const nrm = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[1] - p[1]) / l, -(q[0] - p[0]) / l]; };
   return pts.map((v, i) => {
     const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
-    const e1 = [Math.sign(v[0] - a[0]), Math.sign(v[1] - a[1])], e2 = [Math.sign(b[0] - v[0]), Math.sign(b[1] - v[1])];
-    const n1 = [e1[1], -e1[0]], n2 = [e2[1], -e2[0]];
-    return [v[0] + d * (n1[0] + n2[0]), v[1] + d * (n1[1] + n2[1])];
+    const n1 = nrm(a, v), n2 = nrm(v, b), k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
+    return [v[0] + k * (n1[0] + n2[0]), v[1] + k * (n1[1] + n2[1])];
   });
 }
 function roundedPath(pts, r) {
@@ -135,7 +163,7 @@ function buildBoard(rows, width) {
   const el = document.createElement('div'); el.className = 'board';
   el.style.width = W + 'px'; el.style.height = H + 'px';
   const mask = rows.map(row => [...row].map(ch => ch !== '#'));
-  const loop = outlineLoop(mask).map(([k, j]) => [pad - g / 2 + k * (s + g), pad - g / 2 + j * (s + g)]);
+  const loop = cutCorners(outlineLoop(mask), mask).map(([k, j]) => [pad - g / 2 + k * (s + g), pad - g / 2 + j * (s + g)]);
   const base = pad - g / 2;
   const id = 'felt' + (++feltId);
   const sd = Math.max(6, pad * 0.47);
