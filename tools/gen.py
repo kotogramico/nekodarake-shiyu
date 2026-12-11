@@ -342,13 +342,14 @@ def main():
     easy = pool(5, (2, 3), 40, allowed=('orth', 'bocchi'), max_empty=11)
     easy = spread([r for r in easy if r[3]['bocchi'] <= 1], 2, 0.0, 0.2)
     p = [r for r in pool(5, (2, 4), 200) if r[3]['onepath'] <= 6]
-    for r in easy + spread(p, 6, 0.15, 0.85): add(r, None, '5×5')
+    # 試遊ログ（友達）：第12→13問で難しさが倍以上に跳ねて違反が増えた → いちばんやさしい側から選んで段差を小さく
+    for r in easy + spread(p, 6, 0.0, 0.8): add(r, None, '5×5')
 
     # 6×6 ×4：のこぎり歯。最初はやさしく戻し、そこから上げる
     easy = pool(6, (3, 5), 30, allowed=('orth', 'bocchi'), max_empty=18)
     easy = spread([r for r in easy if r[3]['bocchi'] <= 1], 1, 0.0, 0.0)
     p = [r for r in pool(6, (3, 6), 80) if r[3]['onepath'] <= 6]
-    for r in easy + spread(p, 3, 0.15, 0.8): add(r, None, '6×6')
+    for r in easy + spread(p, 3, 0.0, 0.75): add(r, None, '6×6')
 
     # 第2問を差し替え：最初の猫にタテヨコの同色ペアを置かず、ナナメのペアだけが目立つ問題にする
     # （ほかの問題が変わらないよう、別の乱数で作る）

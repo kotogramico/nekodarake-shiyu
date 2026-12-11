@@ -369,30 +369,30 @@
 "stage": "5×5",
 "tut": null,
 "rows": [
-"..W..",
-".....",
-".P..B",
-".BB..",
-".P.WP"
+"...W.",
+"B....",
+"PP...",
+"...B.",
+".WW.B"
 ],
 "sol": [
-"BWWBB",
-"WBBWW",
-"BPWBB",
-"WBBWW",
-"WPWWP"
+"BBWWB",
+"BWBBW",
+"PPWWB",
+"BWBBW",
+"BWWBB"
 ],
 "m": {
 "steps": 17,
-"diag": 5,
+"diag": 3,
 "bocchi": 1,
-"onepath": 3,
+"onepath": 1,
 "first": "orth",
-"corner_bocchi": 0,
+"corner_bocchi": 1,
 "empty": 17,
-"givens": 5,
-"ponds": 3,
-"score": 12.2
+"givens": 6,
+"ponds": 2,
+"score": 7.2
 }
 },
 {
@@ -401,30 +401,30 @@
 "stage": "5×5",
 "tut": null,
 "rows": [
+"P..WW",
+"BB...",
+"..P..",
 ".....",
-"W...W",
-"PPWB.",
-"..PBP",
-"W...."
+".B..W"
 ],
 "sol": [
+"PWBWW",
+"BBWWB",
+"WBPBW",
 "BWWBB",
-"WBBWW",
-"PPWBB",
-"WBPBP",
-"WBWWB"
+"WBBWW"
 ],
 "m": {
-"steps": 15,
+"steps": 17,
 "diag": 5,
-"bocchi": 3,
-"onepath": 2,
+"bocchi": 0,
+"onepath": 4,
 "first": "orth",
-"corner_bocchi": 3,
-"empty": 15,
+"corner_bocchi": 0,
+"empty": 17,
 "givens": 6,
-"ponds": 4,
-"score": 14.0
+"ponds": 2,
+"score": 12.2
 }
 },
 {
@@ -433,30 +433,30 @@
 "stage": "5×5",
 "tut": null,
 "rows": [
-"BPBB.",
-"W...W",
-".PP..",
-"...B.",
-"P...."
+".PW.W",
+"...W.",
+".....",
+"....P",
+"P...P"
 ],
 "sol": [
-"BPBBW",
-"WBBWW",
-"WPPBB",
-"BBWBW",
-"PBWWB"
+"WPWBW",
+"BWBWB",
+"BWBWB",
+"WBWBP",
+"PBWBP"
 ],
 "m": {
-"steps": 15,
-"diag": 5,
-"bocchi": 1,
-"onepath": 5,
+"steps": 18,
+"diag": 9,
+"bocchi": 0,
+"onepath": 4,
 "first": "orth",
-"corner_bocchi": 1,
-"empty": 15,
-"givens": 6,
+"corner_bocchi": 0,
+"empty": 18,
+"givens": 3,
 "ponds": 4,
-"score": 16.0
+"score": 14.3
 }
 },
 {
@@ -465,30 +465,30 @@
 "stage": "5×5",
 "tut": null,
 "rows": [
-"W....",
-"..W..",
-"W..WP",
-"...P.",
-"....."
+"PP...",
+"....W",
+"..WW.",
+"....P",
+"....P"
 ],
 "sol": [
-"WBBWW",
-"BWWBB",
-"WBBWP",
-"BWWPB",
-"WBBWB"
+"PPWWB",
+"WWBBW",
+"BBWWB",
+"WWBBP",
+"BBWWP"
 ],
 "m": {
-"steps": 19,
-"diag": 11,
-"bocchi": 2,
-"onepath": 3,
+"steps": 18,
+"diag": 9,
+"bocchi": 1,
+"onepath": 4,
 "first": "orth",
 "corner_bocchi": 1,
-"empty": 19,
-"givens": 4,
-"ponds": 2,
-"score": 17.4
+"empty": 18,
+"givens": 3,
+"ponds": 4,
+"score": 16.3
 }
 },
 {
@@ -497,30 +497,30 @@
 "stage": "5×5",
 "tut": null,
 "rows": [
-".....",
-"PB..P",
-"..B..",
-"P...P",
-"....."
+"BW...",
+"P.B..",
+"W.P..",
+"B....",
+"P..BB"
 ],
 "sol": [
-"WWBBW",
-"PBWWP",
-"WWBBW",
-"PBWWP",
-"WWBBW"
+"BWWBW",
+"PBBWB",
+"WWPWB",
+"BBWBW",
+"PBWBB"
 ],
 "m": {
-"steps": 19,
-"diag": 8,
+"steps": 15,
+"diag": 5,
 "bocchi": 2,
 "onepath": 5,
-"first": "diag",
-"corner_bocchi": 2,
-"empty": 19,
-"givens": 2,
-"ponds": 4,
-"score": 19.9
+"first": "orth",
+"corner_bocchi": 1,
+"empty": 15,
+"givens": 7,
+"ponds": 3,
+"score": 18.0
 }
 },
 {
@@ -529,30 +529,30 @@
 "stage": "5×5",
 "tut": null,
 "rows": [
-".....",
+".BB..",
 ".P...",
+".WP..",
 ".....",
-"P.WW.",
-"W...."
+"...P."
 ],
 "sol": [
-"BWBBW",
-"BPWWB",
-"WWBBW",
-"PBWWB",
-"WWBBW"
+"WBBWB",
+"WPBBW",
+"BWPWW",
+"BWBWB",
+"WBBPB"
 ],
 "m": {
-"steps": 20,
-"diag": 7,
-"bocchi": 2,
-"onepath": 6,
+"steps": 19,
+"diag": 6,
+"bocchi": 3,
+"onepath": 5,
 "first": "orth",
 "corner_bocchi": 1,
-"empty": 20,
+"empty": 19,
 "givens": 3,
-"ponds": 2,
-"score": 21.5
+"ponds": 3,
+"score": 20.9
 }
 },
 {
@@ -595,32 +595,32 @@
 "stage": "6×6",
 "tut": null,
 "rows": [
-"P....W",
-".W....",
-"..WP..",
-"..B...",
-".WP...",
-"...PPB"
+"PB..W.",
+"...P..",
+"...BPP",
+"WBP.B.",
+"......",
+"W....P"
 ],
 "sol": [
-"PBWWBW",
-"WWBBWW",
-"BBWPBB",
-"WWBBWW",
-"BWPWWB",
-"WBBPPB"
+"PBBWWB",
+"BWWPWB",
+"WBWBPP",
+"WBPBBW",
+"BWBWBW",
+"WWBWWP"
 ],
 "m": {
-"steps": 25,
-"diag": 13,
-"bocchi": 0,
-"onepath": 3,
-"first": "diag",
-"corner_bocchi": 0,
-"empty": 25,
-"givens": 6,
-"ponds": 5,
-"score": 15.0
+"steps": 23,
+"diag": 8,
+"bocchi": 1,
+"onepath": 1,
+"first": "orth",
+"corner_bocchi": 1,
+"empty": 23,
+"givens": 7,
+"ponds": 6,
+"score": 10.3
 }
 },
 {
@@ -629,32 +629,32 @@
 "stage": "6×6",
 "tut": null,
 "rows": [
-"WW.P.W",
-"...B..",
-"..BP..",
-"B.P.P.",
+"..P...",
+"PWP.W.",
+".WB...",
 "P.....",
-"..P..B"
+".W....",
+"......"
 ],
 "sol": [
-"WWBPWW",
-"BWWBBW",
-"WBBPWB",
-"BWPBPW",
-"PBBWWB",
-"WWPBWB"
+"BBPBBW",
+"PWPWWB",
+"WWBBWW",
+"PBWWBB",
+"WWBBWW",
+"BBWWBB"
 ],
 "m": {
-"steps": 23,
-"diag": 9,
-"bocchi": 1,
-"onepath": 5,
+"steps": 27,
+"diag": 11,
+"bocchi": 2,
+"onepath": 3,
 "first": "orth",
-"corner_bocchi": 0,
-"empty": 23,
-"givens": 7,
-"ponds": 6,
-"score": 18.8
+"corner_bocchi": 1,
+"empty": 27,
+"givens": 5,
+"ponds": 4,
+"score": 18.2
 }
 },
 {
@@ -663,32 +663,32 @@
 "stage": "6×6",
 "tut": null,
 "rows": [
+"...P..",
 ".....P",
-".W....",
-"BB..P.",
-"......",
 ".P....",
-"......"
+".PW...",
+"...B..",
+"..W..."
 ],
 "sol": [
-"BBWWBP",
-"WWBBWB",
-"BBWWPB",
-"WWBBWW",
+"WBWPWW",
+"WBWBBP",
+"BPBBWW",
 "BPWWBB",
-"BWBBWW"
+"WWBBWW",
+"BBWWBB"
 ],
 "m": {
-"steps": 30,
-"diag": 13,
+"steps": 29,
+"diag": 12,
 "bocchi": 3,
 "onepath": 4,
 "first": "orth",
-"corner_bocchi": 1,
-"empty": 30,
+"corner_bocchi": 2,
+"empty": 29,
 "givens": 3,
-"ponds": 3,
-"score": 23.5
+"ponds": 4,
+"score": 22.9
 }
 },
 {
