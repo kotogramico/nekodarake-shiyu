@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ（クローズドテスト版） */
-const VERSION = 'trial-21';
+const VERSION = 'trial-22';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -362,15 +362,17 @@ const Iris = {
   busy: false,
   wait: (ms) => new Promise(r => setTimeout(r, ms)),
   frame: () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))),
+  // 幕はタブレットでも画面いっぱい（position:fixed）なので、画面全体を基準にする
+  area: () => ({ left: 0, top: 0, width: innerWidth, height: innerHeight }),
   center(el) {
-    const a = $('#app').getBoundingClientRect();
+    const a = this.area();
     if (!el || !el.getBoundingClientRect) return [a.width / 2, a.height / 2];
     const r = el.getBoundingClientRect();
     if (!r.width) return [a.width / 2, a.height / 2];
     return [r.left + r.width / 2 - a.left, r.top + r.height / 2 - a.top];
   },
   radius([x, y]) { // 画面の四隅まで届く大きさ
-    const a = $('#app').getBoundingClientRect();
+    const a = this.area();
     return Math.ceil(Math.max(Math.hypot(x, y), Math.hypot(a.width - x, y), Math.hypot(x, a.height - y), Math.hypot(a.width - x, a.height - y))) + 12;
   },
   place(hole, [x, y], r, ms, ease) {

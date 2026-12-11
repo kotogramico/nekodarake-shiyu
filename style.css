@@ -157,7 +157,7 @@ img{-webkit-user-drag:none}
   background:var(--paper); border-radius:16px; box-shadow:0 4px 14px rgba(74,51,38,.25);
   outline:2px dashed var(--dash); outline-offset:-6px; display:none}
 .panel.on{display:block}
-.modal{position:absolute; inset:0; z-index:30; background:rgba(74,51,38,.35); display:none;
+.modal{position:fixed; inset:0; z-index:30; background:rgba(74,51,38,.35); display:none;
   align-items:center; justify-content:center; padding:20px}
 .modal.on{display:flex}
 .modal-card{width:100%; max-width:360px; padding:22px 20px 18px; display:flex; flex-direction:column; align-items:center}
@@ -194,7 +194,7 @@ img{-webkit-user-drag:none}
 #toast.on{opacity:1}
 
 /* ---------- アイリス ---------- */
-#iris{position:absolute; inset:0; z-index:60; overflow:hidden; display:none}
+#iris{position:fixed; inset:0; z-index:60; overflow:hidden; display:none}
 #iris.on{display:block}
 #iris .hole{position:absolute; left:50%; top:50%; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%);
   box-shadow:0 0 0 300vmax #4A3326}
