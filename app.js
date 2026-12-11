@@ -1,6 +1,6 @@
 'use strict';
 /* ネコだらけ（クローズドテスト版） */
-const VERSION = 'trial-19';
+const VERSION = 'trial-20';
 const P = window.PUZZLES;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -951,6 +951,12 @@ function logWithMemo() {
 }
 $('#lSend').onclick = async () => {
   const txt = logWithMemo();
+  // スマホアプリ（Capacitor）ではアプリの共有機能を使う（AndroidのアプリではWebの共有が動かないため）
+  const capShare = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.Share;
+  if (capShare) {
+    try { await capShare.share({ title: 'ネコだらけ 感想とログ', text: txt, dialogTitle: '感想とログを送る' }); return; }
+    catch (e) { if (/cancel/i.test(String(e && (e.message || e)))) return; }
+  }
   if (navigator.share) {
     try { await navigator.share({ title: 'ネコだらけ 感想とログ', text: txt }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
@@ -972,7 +978,8 @@ function buildLog() {
   const ds = (t) => `${t.getMonth() + 1}/${t.getDate()} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
   const sec = (s) => Math.floor(s / 60) + ':' + pad(s % 60);
   const ua = navigator.userAgent.match(/(iPhone|iPad|Android)[^;)]*/);
-  const out = [`ネコだらけ テストログ ${VERSION}`, `書き出し ${ds(d)}　端末 ${ua ? ua[0] : 'PC'}${matchMedia('(display-mode: standalone)').matches ? '（ホーム画面）' : ''}`,
+  const app = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? `・アプリ(${Capacitor.getPlatform()})` : '';
+  const out = [`ネコだらけ テストログ ${VERSION}${app}`, `書き出し ${ds(d)}　端末 ${ua ? ua[0] : 'PC'}${matchMedia('(display-mode: standalone)').matches ? '（ホーム画面）' : ''}`,
     `クリア ${P.filter(q => S.rec[q.id] && S.rec[q.id].cleared).length}/${P.length}問　ポイント ${S.pt}　小判 ${S.koban}`, ''];
   P.forEach((q, k) => {
     const r = S.rec[q.id]; const pl = S.play[q.id];
@@ -1011,5 +1018,5 @@ addEventListener('pagehide', () => { if (screen === 'game') Game.clockRun(false)
   const m = location.search.match(/[?&]q=(\d+)/); // 作者の確認用: ?q=5 で第5問へ
   if (m) { const k = Math.max(1, Math.min(P.length, +m[1])) - 1; S.cur = k; save(); history.replaceState(null, '', location.pathname); }
   goHome();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
